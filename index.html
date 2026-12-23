@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Java Interview Preparation</title><link rel="stylesheet" href="assets/style.css"><script defer src="assets/catalog.js"></script><script defer src="assets/app.js"></script></head>
+<body>
+<header><a class="brand" href="./"><span class="mark">J</span><span>Java Interview Prep<small>Study dashboard</small></span></a><nav><button id="home">All sections</button><button id="saved">Bookmarks</button><button id="theme" aria-label="Toggle dark mode">Theme</button></nav></header>
+<main id="dashboard">
+<section class="hero"><div><p class="eyebrow">JAVA FULL STACK · INTERVIEW PREPARATION</p><h1>Build confidence.<br>One section at a time.</h1><p>Review Java, Spring Boot, system design and interview scenarios in 20 original study guides.</p><button class="primary" id="resume">Start Section 01</button></div><aside><span class="muted">Your section progress</span><strong id="total">0 / 20</strong><progress id="overall" max="20" value="0"></progress><small>Mark sections complete after reviewing them.</small></aside></section>
+<section class="search"><label for="query">Search sections and question titles</label><input id="query" type="search" placeholder="Try Kafka, transaction, JWT, SOLID…"><div id="results" aria-live="polite"></div></section>
+<div class="list-head"><h2 id="heading">All sections</h2><span id="summary"></span></div><div id="cards" class="cards"></div>
+<p class="muted">Progress and bookmarks stay in this browser profile. They do not sync across devices, and can be lost when browser storage is cleared.</p>
+</main>
+<section id="reader" hidden><div class="reader-bar"><div class="reader-title"><small id="number"></small><strong id="title"></strong></div><div class="reader-actions"><button id="prev">← Previous</button><button id="next">Next →</button><button id="bookmark">☆ Bookmark</button><button id="done">Mark complete</button><a id="standalone" target="_blank" rel="noopener">Open guide ↗</a></div></div><div class="question-bar"><label for="question">Jump to question</label><select id="question"></select><button id="saveQuestion">☆ Save question</button><span id="checklist" aria-live="polite"></span></div><iframe id="guide" title="Original study guide"></iframe></section>
+<div id="notice" role="status"></div><noscript>Enable JavaScript to use the dashboard. The original HTML guides are inside the guides folder.</noscript>
+</body></html>
