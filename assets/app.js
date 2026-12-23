@@ -190,7 +190,9 @@ function voices() {
     const select = el("voice");
 
     select.replaceChildren(
-        new Option("Device default", "")
+    new Option("Device default", ""),
+    new Option("English (India) - Male style", "male-style"),
+    new Option("English (India) - Female style", "female-style")
     );
 
     const countries = [
@@ -363,6 +365,13 @@ function voices() {
     }
     utterance = new SpeechSynthesisUtterance(parts[at]);
     utterance.lang = "en-IN";
+    if (prefs.voice === "male-style") {
+      utterance.pitch = 0.75;
+    } else if (prefs.voice === "female-style") {
+      utterance.pitch = 1.35;
+    } else {
+    utterance.pitch = 1.0;
+    }
     utterance.rate = Number(prefs.rate);
     const v = synth.getVoices().find(x => x.voiceURI === prefs.voice);
     if (v) { utterance.voice = v; utterance.lang = v.lang; }
