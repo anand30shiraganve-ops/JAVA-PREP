@@ -125,3 +125,316 @@ handleRoute();if(!storageAvailable)notice('Browser storage is unavailable. Progr
         }
     });
 })();
+
+/* JAVA-PREP Listen & Learn — append once at the end of app.js */
+(function () {
+  if (document.getElementById("ll-player")) return;
+  const frame = document.getElementById("guide");
+  const jump = document.getElementById("question");
+  const catalog = window.CATALOG;
+  const synth = window.speechSynthesis;
+  if (!frame || !jump || !catalog || !synth ||
+      !window.SpeechSynthesisUtterance) return;
+
+  const key = "java-prep-audio-v1:" + new URL(".", location.href).pathname + ":";
+  const read = (k, fallback) => {
+    try { return JSON.parse(localStorage.getItem(key + k)) ?? fallback; }
+    catch (_) { return fallback; }
+  };
+  const write = (k, v) => {
+    try { localStorage.setItem(key + k, JSON.stringify(v)); } catch (_) {}
+  };
+  const section = () => catalog.find(s =>
+    s.id === Number((location.hash.match(/^#s(\d+)/) || [])[1]));
+  const prefs = read("settings", {rate: 1, voice: "", auto: true, skip: true});
+  let active = null, parts = [], at = 0, playing = false;
+  let serial = 0, pending = null, syncing = false, utterance = null;
+
+  const panel = document.createElement("details");
+  panel.id = "ll-player";
+  panel.open = true;
+  panel.style.cssText = "flex:none;padding:10px 14px;background:var(--surface,#fff);border-bottom:1px solid var(--border,#ddd);color:var(--ink,#222);font-size:13px";
+  panel.innerHTML = `<summary style="cursor:pointer;font-weight:700">🎧 Listen &amp; Learn</summary>
+    <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px">
+      <button id="ll-prev">⏮ Question</button>
+      <button id="ll-back">↶ Back</button>
+      <button id="ll-play">▶ Play</button>
+      <button id="ll-skip">Forward ↷</button>
+      <button id="ll-next">Question ⏭</button>
+      <button id="ll-stop">Stop</button>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px">
+      <label>Speed <select id="ll-rate"></select></label>
+      <label>Voice <select id="ll-voice" style="max-width:180px"></select></label>
+      <label><input type="checkbox" id="ll-auto" style="width:auto"> Auto-next</label>
+      <label><input type="checkbox" id="ll-code" style="width:auto"> Skip code</label>
+    </div>
+    <progress id="ll-progress" value="0" max="1" style="width:100%;height:6px"></progress>
+    <div id="ll-status" role="status">Open a question and press Play.</div>`;
+  frame.before(panel);
+  const el = id => document.getElementById("ll-" + id);
+  const status = msg => { el("status").textContent = msg; };
+  const resume = document.createElement("button");
+  resume.textContent = "🎧 Resume audio";
+  document.querySelector("header nav").append(resume);
+
+  for (const n of [0.75, 1, 1.25, 1.5, 1.75, 2])
+    el("rate").add(new Option(n + "x", n));
+  el("rate").value = prefs.rate;
+  el("auto").checked = prefs.auto;
+  el("code").checked = prefs.skip;
+  function voices() {
+    const list = synth.getVoices();
+    el("voice").replaceChildren(new Option("Device default", ""),
+      ...list.map(v => new Option(v.name + " (" + v.lang + ")", v.voiceURI)));
+    el("voice").value = prefs.voice;
+    if (el("voice").selectedIndex < 0) el("voice").value = "";
+  }
+  voices();
+  synth.addEventListener("voiceschanged", voices);
+
+  function docFor(s) {
+    try {
+      const d = frame.contentDocument;
+      return d && new URL(d.URL).pathname ===
+        new URL(s.file, location.href).pathname ? d : null;
+    } catch (_) { return null; }
+  }
+
+  function splitText(text) {
+    const out = [];
+    let part = "";
+    for (const word of text.trim().split(/\s+/)) {
+      if (!word) continue;
+      if (part && (part.length + word.length > 220 ||
+          (part.length > 70 && /[.!?;:]$/.test(part)))) {
+        out.push(part); part = "";
+      }
+      if (word.length > 220) {
+        if (part) { out.push(part); part = ""; }
+        for (let i = 0; i < word.length; i += 220)
+          out.push(word.slice(i, i + 220));
+      } else part += (part ? " " : "") + word;
+    }
+    if (part) out.push(part);
+    return out;
+  }
+
+  function extract(s, q) {
+    const d = docFor(s);
+    const item = s.questions.find(x => x.q === q);
+    const heading = d && item && d.getElementById(item.anchor);
+    if (!heading) return [];
+    let copy;
+    const article = heading.closest("article");
+    if (article) {
+      copy = article.cloneNode(true);
+      const h = copy.querySelector("[id='" + item.anchor + "']");
+      if (h) h.remove();
+    } else {
+      // Section 02 uses adjacent headings instead of article wrappers.
+      copy = d.createElement("div");
+      for (let node = heading.nextElementSibling; node;
+           node = node.nextElementSibling) {
+        if (/^H[123]$/.test(node.tagName)) break;
+        copy.append(node.cloneNode(true));
+      }
+    }
+    copy.querySelectorAll(
+      "script,style,button,input,select,textarea,nav,svg,label,footer"
+    ).forEach(n => n.remove());
+    if (prefs.skip) copy.querySelectorAll("pre").forEach(n => n.remove());
+
+    // Read model answers inside collapsed details.
+    const blocks = /^(H[1-6]|P|DIV|SECTION|ARTICLE|LI|DT|DD|TR|TD|TH|SUMMARY|DETAILS|PRE|FIGCAPTION|BR)$/;
+    function textOf(node) {
+      if (node.nodeType === 3) return node.nodeValue;
+      const text = Array.from(node.childNodes).map(textOf).join("");
+      return blocks.test(node.nodeName) ? " " + text + " " : text;
+    }
+    return splitText("Question " + q + ". " +
+      item.title.replace(/^Question\s+\d+[.·:\s-]*/i, "") +
+      ". " + textOf(copy));
+  }
+
+  function report() {
+    el("play").textContent = playing ? "⏸ Pause" : "▶ Play";
+    el("progress").max = Math.max(1, parts.length);
+    el("progress").value = at;
+    if (active) status("Section " + active.s.id + " · Question " +
+      active.q + " · " + Math.min(at + 1, parts.length) + "/" +
+      parts.length + " audio segments" + (playing ? " · Playing" : ""));
+  }
+  function save() {
+    if (!active) return;
+    const point = {s: active.s.id, q: active.q, at, skip: prefs.skip};
+    write("last", point);
+    write("section:" + active.s.id, point);
+    write("question:" + active.s.id + ":" + active.q, point);
+  }
+  function halt() {
+    serial++; playing = false; synth.cancel(); utterance = null; report();
+  }
+  function prepare(s, q, restore) {
+    halt();
+    active = {s, q};
+    parts = extract(s, q);
+    const old = restore && read("question:" + s.id + ":" + q, null);
+    at = old && old.skip === prefs.skip ?
+      Math.min(Math.max(0, Number(old.at) || 0), parts.length) : 0;
+    report();
+    if (!parts.length) status("Question not ready. Wait for the guide to load.");
+    return parts.length > 0;
+  }
+  function selectQuestion(q) {
+    syncing = true;
+    jump.value = String(q);
+    jump.dispatchEvent(new Event("change", {bubbles: true}));
+    syncing = false;
+  }
+
+  function start() {
+    if (!active || !parts.length) return;
+    if (at >= parts.length) at = 0;
+    halt();
+    playing = true;
+    report(); save();
+    speak(serial);
+  }
+  function speak(token) {
+    if (!playing || token !== serial || !active) return;
+    if (at >= parts.length) {
+      playing = false; save(); report();
+      if (prefs.auto) move(1, true);
+      else status("Question completed. Tap Next or Play to replay.");
+      return;
+    }
+    utterance = new SpeechSynthesisUtterance(parts[at]);
+    utterance.lang = "en-IN";
+    utterance.rate = Number(prefs.rate);
+    const v = synth.getVoices().find(x => x.voiceURI === prefs.voice);
+    if (v) { utterance.voice = v; utterance.lang = v.lang; }
+    utterance.onend = () => {
+      if (token !== serial || !playing) return;
+      at++; save(); report();
+      setTimeout(() => speak(token), 30);
+    };
+    utterance.onerror = e => {
+      if (token !== serial) return;
+      playing = false; save(); report();
+      status("Audio stopped (" + e.error + "). Tap Play to continue.");
+    };
+    try { synth.speak(utterance); }
+    catch (_) { halt(); status("Audio unavailable. Tap Play again."); }
+  }
+  function activate(s, q, restore, autoplay) {
+    if (prepare(s, q, restore)) {
+      selectQuestion(q);
+      if (autoplay) start();
+      else status("Ready: Section " + s.id + " · Question " + q + ". Tap Play.");
+    }
+  }
+  function go(s, q, autoplay, restore) {
+    if (!s) return;
+    halt();
+    pending = {s, q, autoplay, restore};
+    if (section()?.id === s.id && docFor(s)) {
+      pending = null;
+      activate(s, q, restore, autoplay);
+    } else {
+      location.hash = "#s" + String(s.id).padStart(2, "0") + "-q" + q;
+      status("Loading Section " + s.id + "…");
+    }
+  }
+  function move(direction, autoplay) {
+    if (!active) return;
+    const {s, q} = active;
+    const i = s.questions.findIndex(x => x.q === q) + direction;
+    if (s.questions[i]) go(s, s.questions[i].q, autoplay, false);
+    else {
+      const next = catalog[catalog.indexOf(s) + direction];
+      if (next) go(next, direction > 0 ? next.questions[0].q :
+        next.questions[next.questions.length - 1].q, autoplay, false);
+      else { halt(); status(direction > 0 ? "All sections completed!" :
+        "You are at the first question."); }
+    }
+  }
+  function syncGuide() {
+    const s = section();
+    if (!s) { pending = null; halt(); active = null; parts = []; return; }
+    if (!docFor(s)) {
+      halt(); active = null; parts = []; at = 0;
+      status("Waiting for guide to load…"); return;
+    }
+    if (pending && pending.s.id === s.id) {
+      const p = pending; pending = null;
+      activate(s, p.q, p.restore, p.autoplay);
+      return;
+    }
+    pending = null;
+    const q = Number(jump.value) ||
+      read("section:" + s.id, {}).q || s.questions[0].q;
+    if (!active || active.s.id !== s.id || active.q !== q)
+      prepare(s, q, true);
+  }
+  frame.addEventListener("load", syncGuide);
+  window.addEventListener("hashchange", syncGuide);
+  jump.addEventListener("change", () => {
+    if (syncing) return;
+    const s = section(), q = Number(jump.value);
+    if (s && q) prepare(s, q, true);
+  });
+
+  el("play").onclick = () => {
+    if (playing) { save(); halt(); return; }
+    syncGuide();
+    if (active && parts.length && docFor(active.s)) {
+      selectQuestion(active.q); start();
+    }
+  };
+  el("stop").onclick = () => {
+    save(); halt(); status("Stopped. Position saved.");
+  };
+  el("prev").onclick = () => move(-1, playing);
+  el("next").onclick = () => move(1, playing);
+  function shiftSegment(n) {
+    if (!active || !parts.length) return;
+    const was = playing; halt();
+    at = Math.max(0, Math.min(parts.length - 1, at + n));
+    save(); report(); if (was) start();
+  }
+  el("back").onclick = () => shiftSegment(-1);
+  el("skip").onclick = () => shiftSegment(1);
+  function changeVoiceOrSpeed() {
+    const was = playing; halt();
+    prefs.rate = Number(el("rate").value);
+    prefs.voice = el("voice").value;
+    write("settings", prefs); if (was) start();
+  }
+  el("rate").onchange = changeVoiceOrSpeed;
+  el("voice").onchange = changeVoiceOrSpeed;
+  el("auto").onchange = () => {
+    prefs.auto = el("auto").checked; write("settings", prefs);
+  };
+  el("code").onchange = () => {
+    const was = playing; halt();
+    prefs.skip = el("code").checked; write("settings", prefs);
+    if (active) {
+      prepare(active.s, active.q, false);
+      save(); if (was) start();
+    }
+  };
+  resume.onclick = () => {
+    const last = read("last", null), s = catalog.find(x => x.id === last?.s);
+    panel.open = true;
+    if (s) go(s, last.q, false, true);
+    else {
+      const first = section() || catalog[0];
+      go(first, first.questions[0].q, false, true);
+    }
+  };
+  window.addEventListener("pagehide", () => {
+    if (playing) save(); halt();
+  });
+  syncGuide();
+})();
