@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A timed Java full stack mock interview with 20 questions, a scorecard and a readiness plan.">
+<title>Section 20 · Full Mock Interview, Scorecard &amp; Readiness Plan | Interview Preparation</title>
+<style>:root {
+  color-scheme: light;
+  --ink: #182f28;
+  --body: #263b33;
+  --muted: #4c665b;
+  --accent: #17664f;
+  --line: #cbded4;
+  --paper: #fff;
+  --wash: #f4f8f6;
+  --sidebar: #eaf3ee;
+  --code: #142722;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1.1rem; }
+body { margin: 0; color: var(--body); background: var(--wash); font: 1rem/1.62 'Segoe UI', system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: .17em; }
+a:hover { color: #103e32; }
+:focus-visible { outline: 3px solid #167758; outline-offset: 3px; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; color: var(--ink); line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 4.8vw, 4.2rem); max-width: 15em; margin: .42rem 0 1rem; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); margin: .25rem 0 1rem; }
+h3 { font-size: clamp(1.35rem, 2.8vw, 1.8rem); margin: .25rem 0 1rem; }
+h4 { color: var(--ink); margin: 1rem 0 .35rem; font-size: 1rem; }
+p { margin: 0 0 .8rem; }
+li + li { margin-top: .24rem; }
+button { cursor: pointer; }
+code { font: .87em/1.55 'Cascadia Code', Consolas, monospace; }
+p code, td code { background: #eaf3ee; border-radius: .2rem; padding: .06rem .2rem; overflow-wrap: anywhere; }
+.skip { position: absolute; z-index: 2; left: 1rem; top: -10rem; background: white; padding: .6rem; }
+.skip:focus { top: .3rem; }
+.shell { max-width: 96rem; margin: auto; min-height: 100vh; display: grid; grid-template-columns: 18rem minmax(0, 1fr); }
+.sidebar { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; padding: 1.35rem 1rem 1.8rem; background: var(--sidebar); border-right: 1px solid var(--line); }
+.sidebar h2 { font: 700 1rem/1.4 system-ui, sans-serif; letter-spacing: 0; margin: .8rem 0 .4rem; }
+.sidebar details { margin-top: .55rem; padding: .55rem 0 0; border-top: 1px solid var(--line); }
+.sidebar summary { font-size: .87rem; }
+.sidebar ol, .sidebar ul { padding-left: 1.5rem; font-size: .83rem; margin: .45rem 0; }
+.sidebar li { margin: .22rem 0; }
+.sidebar a[aria-current=location] { background: #cee6d8; border-radius: .2rem; font-weight: 700; }
+.sidebar li[data-reviewed]::marker { color: var(--accent); font-weight: 800; }
+progress { accent-color: var(--accent); width: 100%; height: .9rem; vertical-align: middle; }
+#question-progress { font-size: .84rem; color: var(--muted); }
+main { min-width: 0; padding: clamp(1rem, 4vw, 3.75rem); max-width: 75rem; }
+.hero { padding: clamp(1rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: .9rem; background: #e6f2eb; }
+.eyebrow { color: var(--accent); font-weight: 750; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
+.hero .deck { font-size: 1.12rem; max-width: 47rem; }
+.hero .context { border-top: 1px solid #bdd6c8; margin-top: 1rem; padding-top: 1rem; max-width: 53rem; }
+.jumps, .question-nav { display: flex; gap: .6rem .9rem; flex-wrap: wrap; align-items: center; margin-top: .75rem; }
+.pill, .action { display: inline-flex; align-items: center; width: fit-content; text-decoration: none; background: #fff; color: #164e3d; border: 1px solid #93bbac; border-radius: .42rem; padding: .32rem .68rem; font: 650 .86rem/1.45 system-ui, sans-serif; }
+.pill:hover, .action:hover, .action[aria-pressed=true] { background: #d5eddf; }
+.action:disabled { opacity: .65; cursor: default; }
+.section-top { margin: 2.45rem 0 1rem; padding-top: .6rem; border-top: 3px solid var(--accent); }
+.card, .question { margin-bottom: 1.15rem; padding: clamp(.95rem, 3vw, 2rem); background: var(--paper); border: 1px solid var(--line); border-radius: .85rem; min-width: 0; }
+.question.is-reviewed { border-left: 4px solid #609c82; }
+.answer { margin: 1rem 0; padding: .85rem 1rem; background: #edf6f1; border-left: 4px solid var(--accent); border-radius: 0 .5rem .5rem 0; }
+.answer h4 { margin-top: 0; }
+.answer p:last-child { margin: 0; }
+.scope { margin: .75rem 0 .85rem; display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: .3rem .75rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: .5rem; }
+.scope dt { font-weight: 700; color: var(--ink); }
+.scope dd { margin: 0; }
+details { padding: .2rem 0; }
+summary { cursor: pointer; font-weight: 700; color: #164e3d; }
+.followups { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .9rem 0; padding: .55rem 0; }
+.followups details { margin: .35rem 0 .35rem 1.1rem; }
+.followups details p { margin: .3rem 0 .5rem .95rem; }
+.refs { color: var(--muted); font-size: .88rem; margin: .35rem 0 .75rem; }
+.mistake { background: #f8f3e9; padding: .65rem .8rem; border-left: 3px solid #a87535; border-radius: 0 .4rem .4rem 0; }
+.question-nav { justify-content: space-between; padding-top: .75rem; border-top: 1px solid var(--line); }
+.code-file { border: 1px solid var(--line); border-radius: .5rem; margin: .7rem 0; }
+.code-file summary { padding: .35rem .6rem; overflow-wrap: anywhere; }
+.code-wrap { background: var(--code); color: #e3f2eb; border-radius: .48rem; }
+.code-file .code-wrap { border-top-left-radius: 0; border-top-right-radius: 0; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .38rem .65rem; border-bottom: 1px solid #476457; color: #d7eae1; font-size: .79rem; overflow-wrap: anywhere; }
+.code-head .action { background: #285a49; color: white; border-color: #8ab7a4; white-space: nowrap; }
+.code-wrap pre { margin: 0; padding: .85rem; overflow: auto; line-height: 1.47; tab-size: 4; }
+.code-wrap code { font-size: .83rem; }
+table { width: 100%; border-collapse: collapse; font-size: .89rem; }
+th, td { border-bottom: 1px solid var(--line); padding: .52rem .55rem; text-align: left; vertical-align: top; }
+th { background: #edf6f1; color: var(--ink); line-height: 1.4; }
+.table-wrap { overflow-x: auto; }
+.table-wrap table { min-width: 570px; }
+.round-line { display: flex; gap: .45rem .8rem; align-items: center; flex-wrap: wrap; margin-bottom: .45rem; }
+.time { border: 1px solid #b4cfc1; border-radius: .3rem; padding: .1rem .45rem; color: var(--accent); font-size: .83rem; font-weight: 650; }
+.question .prompt { font-size: 1.13rem; color: var(--ink); max-width: 67ch; }
+.question .scope { grid-template-columns: 9.7rem minmax(0, 1fr); }
+.question .answer { padding: .7rem 1rem; }
+.model > summary, .followups > summary { padding-block: .32rem; }
+.model .code-wrap { margin: .7rem 0; }
+.code-head button { margin-left: .5rem; }
+.code-head > div { flex: 0 0 auto; }
+.copy-buffer { position: fixed; left: -10000px; top: 0; }
+.question:target { outline: 2px solid #8ebaa7; outline-offset: 2px; }
+.storage-note, .small { color: var(--muted); font-size: .88rem; }
+.check-row { display: flex; gap: .5rem; align-items: flex-start; margin: .5rem 0; }
+.check-row input { flex: none; accent-color: var(--accent); margin-top: .38rem; width: 1.05rem; height: 1.05rem; }
+.score-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .5rem; }
+.score-wrap table { min-width: 54rem; }
+.score-wrap select, textarea { font: inherit; color: var(--ink); background: white; border: 1px solid #9ab5a8; border-radius: .3rem; padding: .3rem; }
+.score-wrap textarea { width: 100%; min-width: 10rem; min-height: 2.4rem; resize: vertical; }
+.score-wrap select { min-width: 3.4rem; }
+.score-wrap a { font-weight: 650; }
+.score-wrap th[scope=row] { background: white; }
+.score-wrap td:last-child, .score-wrap thead th:last-child { text-align: center; }
+.feedback-grid, .check-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .8rem; margin: .75rem 0; }
+.feedback-grid > div, .check-grid > section { padding: .7rem .85rem; background: #f2f8f4; border: 1px solid var(--line); border-radius: .5rem; }
+.feedback-grid ol { padding-left: 1.3rem; }
+.check-grid h3 { font-size: 1.2rem; margin: .1rem 0 .5rem; }
+.check-grid ul { margin: .35rem 0; padding: 0; list-style: none; }
+.check-grid li { position: relative; padding-left: 1.3rem; }
+.check-grid li::before { content: ""; position: absolute; left: .12rem; top: .47em; width: .64em; height: .64em; border: 1px solid currentColor; border-radius: .08rem; }
+.check-grid li + li { margin-top: .52rem; }
+.pacing { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .55rem; margin: 1rem 0; }
+.pacing a { display: block; padding: .55rem .7rem; border: 1px solid #b4cfc1; border-radius: .45rem; background: #f5faf7; text-decoration: none; }
+.pacing a:hover { background: #fff; text-decoration: underline; }
+.pacing strong { display: block; }
+.table-wrap { overflow-x: auto; }
+.table-wrap table { min-width: 36rem; }
+.table-wrap .compact { min-width: 24rem; }
+.sources { columns: 2; padding-left: 1.3rem; }
+.sources li { break-inside: avoid; }
+footer { padding-bottom: 2rem; }
+main { overflow-wrap: anywhere; }
+@media (max-width: 850px) {
+    .shell { display: block; }
+    .sidebar { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: .85rem 1rem; }
+}
+@media (max-width: 620px) {
+    .pacing { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .check-grid, .feedback-grid { grid-template-columns: 1fr; }
+    .sources { columns: 1; }
+}
+@media (max-width: 490px) {
+    .question .scope { grid-template-columns: 1fr; gap: .1rem; }
+    .scope dd { margin-bottom: .35rem; }
+}
+@media print {
+    @page { margin: 14mm; }
+    .sidebar, .skip, main > :not(#checklist), #checklist button { display: none !important; }
+    .shell, main { display: block; margin: 0; padding: 0; max-width: none; min-height: 0; }
+    body, #checklist, .check-grid > section { color: black; background: white; }
+    #checklist { border: 0; margin: 0; padding: 0; font-size: 11pt; line-height: 1.4; }
+    #checklist h2 { font-size: 22pt; margin: .2rem 0 .65rem; }
+    .check-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .check-grid > section { break-inside: avoid; }
+}
+</style></head>
+<body><a class="skip" href="#q01">Skip to Question 1</a>
+<div class="shell"><aside class="sidebar"><nav aria-labelledby="toc-label">
+<p class="eyebrow">Section 20</p><a href="#top">Guide overview</a>
+<h2 id="toc-label">Table of contents</h2>
+<progress id="question-meter" max="20" value="0" aria-label="Questions reviewed"></progress>
+<p id="question-progress" aria-live="polite">0 of 20 questions reviewed</p>
+<details open><summary>Technical round · 55 min</summary><p class="small"><a href="#technical">Round overview</a></p><ol start="1"><li data-toc="q01"><a href="#q01">Walk through your projects</a></li><li data-toc="q02"><a href="#q02">Core Java and concurrent state</a></li><li data-toc="q03"><a href="#q03">Java 21 Streams coding</a></li><li data-toc="q04"><a href="#q04">Spring Boot and JPA transaction boundary</a></li><li data-toc="q05"><a href="#q05">SQL debugging and billing totals</a></li><li data-toc="q06"><a href="#q06">Kafka delivery and billing idempotency</a></li><li data-toc="q07"><a href="#q07">Spring Security, JWT and scoped access</a></li><li data-toc="q08"><a href="#q08">React and Spring booking contract</a></li><li data-toc="q09"><a href="#q09">Production troubleshooting after a release</a></li><li data-toc="q10"><a href="#q10">LLD for exclusive booking</a></li><li data-toc="q11"><a href="#q11">HLD for DrivePulse booking</a></li><li data-toc="q12"><a href="#q12">Maven, SonarQube and CI verification</a></li></ol></details><details><summary>Managerial round · 15 min</summary><p class="small"><a href="#managerial">Round overview</a></p><ol start="13"><li data-toc="q13"><a href="#q13">Ownership from requirement to release</a></li><li data-toc="q14"><a href="#q14">Delivery trade-off under a deadline</a></li><li data-toc="q15"><a href="#q15">A disagreement or difficult feedback</a></li><li data-toc="q16"><a href="#q16">Incident communication with incomplete facts</a></li><li data-toc="q17"><a href="#q17">Prioritization under competing demands</a></li></ol></details><details><summary>Client round · 10 min</summary><p class="small"><a href="#client">Round overview</a></p><ol start="18"><li data-toc="q18"><a href="#q18">Explain billing risk in business terms</a></li><li data-toc="q19"><a href="#q19">Manage a late scope change</a></li><li data-toc="q20"><a href="#q20">Communicate a release delay and recovery plan</a></li></ol></details>
+<details><summary>Feedback and revision</summary><ul><li><a href="#feedback">Feedback</a></li><li><a href="#rubric">Scoring rubric</a></li><li><a href="#scorecard">Self-assessment scorecard</a></li><li><a href="#checklist">Interview-day checklist</a></li><li><a href="#revision">30-minute revision plan</a></li><li><a href="#practice">7-day practice plan</a></li><li><a href="#live">Live mock in chat</a></li><li><a href="#verification">Exercise verification</a></li><li><a href="#sources">Sources and prior sections</a></li></ul></details>
+</nav></aside>
+<main>
+<header class="hero" id="top"><p class="eyebrow">Java full stack interview preparation · Section 20</p>
+<h1>Full Mock Interview, Scorecard &amp; Readiness Plan</h1>
+<p class="deck">20 main questions in a 90-minute mock for a role targeting approximately five years of experience.</p>
+<div class="pacing">
+<a href="#technical"><strong>55 min</strong>Technical</a>
+<a href="#managerial"><strong>15 min</strong>Managerial</a>
+<a href="#client"><strong>10 min</strong>Client</a>
+<a href="#feedback"><strong>10 min</strong>Feedback</a>
+</div>
+<div class="context">
+<p>Your Full Stack résumé describes over four years at GlobalLogic India and Java and Spring Boot work on DrivePulse test-drive booking and Tardis activity, attendance and billing automation. Use real details you can verify about your own contribution. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-d073744ce8a88191ba8e888edf1cd062_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Anand_Full_Stack_Resume.pdf</a></p>
+<p><strong>Hypothetical practice.</strong> The proposed designs, roles and policies, incidents, datasets, metric assumptions, tests and configurations are interview exercises. When a follow-up refers to the résumé’s 40% response-time improvement, use it as a résumé-reported figure and be ready to describe the evidence you recall.</p>
+<p>Use the question’s time budget for the first answer and one follow-up. Each card offers two follow-ups for rehearsal. Open the model after you answer, then capture evidence and mark the question reviewed. The technical round starts at minute 0, managerial at 55, client at 70 and feedback at 80.</p>
+</div>
+<nav class="jumps" aria-label="Quick links"><a href="#q01" class="pill">Start questions</a><a href="#scorecard" class="pill">Scorecard</a><a href="#checklist" class="pill">Print checklist</a><a href="#live" class="pill">Live mock in chat</a></nav>
+</header>
+
+<section id="technical" aria-labelledby="technical-title">
+<header class="section-top"><p class="eyebrow">12 questions · 55 minutes</p>
+<h2 id="technical-title">Technical round</h2></header>
+
+<article class="question" id="q01" aria-labelledby="q01-title" data-question="1" data-minutes="4">
+<div class="round-line"><span class="eyebrow">Question 01</span><span class="time">4 min</span><span class="small">DrivePulse and Tardis · Résumé walkthrough</span></div>
+<h3 id="q01-title">Walk through your projects</h3>
+<p class="prompt">Walk me through DrivePulse and Tardis. Pick one backend contribution, explain its business value and system boundaries, and tell me what you personally owned.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Explain the business flows, identify your own work, trace one request or event, and make a measurable claim only if you can explain its source.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>Pick one boundary. Why keep offer delivery outside booking confirmation?</summary><p>I want booking confirmation to depend on committed booking data. An offer can be delivered after the fact, so I can retry it separately and watch its age without extending the booking request.</p></details><details><summary>I ask how the résumé’s 40% response-time improvement was measured, and you cannot recall the baseline. What do you say?</summary><p>I’d say it is a résumé-reported result and I would need the original comparison to confirm the endpoint mix, percentile and load. I can still explain what Redis and connection pooling addressed and how I would measure the change today.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>I’m a Java Full Stack Developer at GlobalLogic India with over four years of experience, strongest in Java and Spring Boot. DrivePulse supports automotive dealerships with test-drive bookings, customer workflows and follow-up offers. I worked on Spring Boot REST APIs for booking and related customer flows. I can trace a booking request from API validation to the business rules and persisted booking, and then discuss the event-driven offer workflow as a separate part of the product.</p><p>Tardis supports activity logging, attendance and billing. My work included billing automation using Kafka triggers and Spring Scheduler jobs. The business value was reducing the effort of preparing billing manually. For a deeper walkthrough, I’d pick one API or billing change I can recall clearly, name the code and verification I owned, and credit the team for shared decisions. If you ask for impact, I’ll explain which figures are reported in my résumé and which details I can support from memory.</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Listing frameworks without naming a business flow or your own decision.</p>
+<dl class="scope"><dt>Partial</dt><dd>Names the stacks and features with vague ownership.</dd><dt>Strong</dt><dd>Explains both products, traces one path, and supports the individual contribution with specific evidence.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-2e25ecb307ec8191bd3fbb10ea5c3d7d_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 01</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-7621c0289be081919ea6cbc298988ace_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 04</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-9ff7d32fe684819195f2dfb83fa3abba_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 12</a>.</p>
+<nav class="question-nav" aria-label="Question 1 navigation"><a href="#top">← Overview</a><label class="check-row"><input type="checkbox" data-review="q01">Mark question 01 reviewed</label><a href="#q02">Question 02 →</a></nav>
+</article>
+<article class="question" id="q02" aria-labelledby="q02-title" data-question="2" data-minutes="4">
+<div class="round-line"><span class="eyebrow">Question 02</span><span class="time">4 min</span><span class="small">DrivePulse · Hypothetical practice</span></div>
+<h3 id="q02-title">Core Java and concurrent state</h3>
+<p class="prompt">In a hypothetical DrivePulse API, a Spring service keeps an in-memory map from dealer ID to completed-request count. Two threads do get-or-default, add one, then put. Explain the bug, fix it for one JVM, and explain what changes with two replicas.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Describe the lost-update interleaving, atomic per-key updates and stable key equality. Separate local telemetry from durable business counts.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>If I replace HashMap with ConcurrentHashMap, can I keep the same three operations?</summary><p>The read–modify–write sequence still races even though get and put are individually safe. I’d use merge(dealerId, 1L, Long::sum) for an atomic update per key.</p></details><details><summary>Now operations needs an exact count after a restart across replicas. What changes?</summary><p>I’d use durable shared records keyed by request or event ID and an authoritative aggregate or transactional counter. I’d reconcile against the source records and test duplicate delivery before relying on the count.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>I first ask whether this number is a local metric or a business record. I’d inspect where the map lives and reproduce the case by letting both threads read seven before either writes. Both can then write eight, even though the expected count is nine. A concurrent map alone still leaves those three calls as a compound operation.</p><p>For per-process telemetry I’d use a ConcurrentHashMap with an atomic merge per dealer. I’d keep the key immutable and base equality on the dealer ID, so equal IDs always reach the same entry. I’d start multiple workers together, join them, and compare the final count with the known number of increments. I accept that the local count belongs to a single JVM and resets with it. If the number is used for billing, survives restarts, or needs exact reconciliation across replicas, I’d switch to durable, deduplicated source records.</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Assuming concurrent collections make sequences of calls atomic.</p>
+<dl class="scope"><dt>Partial</dt><dd>Suggests a concurrent map without explaining the interleaving or replica boundary.</dd><dt>Strong</dt><dd>Shows the lost update, an atomic operation, a concurrent test and the trigger for durable state.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-c90d231524b881918220635e10831108_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 02</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-5366bc0edfc08191a294da311f4ece7e_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 17</a>.</p>
+<nav class="question-nav" aria-label="Question 2 navigation"><a href="#q01">← Question 01</a><label class="check-row"><input type="checkbox" data-review="q02">Mark question 02 reviewed</label><a href="#q03">Question 03 →</a></nav>
+</article>
+<article class="question" id="q03" aria-labelledby="q03-title" data-question="3" data-minutes="6">
+<div class="round-line"><span class="eyebrow">Question 03</span><span class="time">6 min</span><span class="small">DrivePulse · Hypothetical practice</span></div>
+<h3 id="q03-title">Java 21 Streams coding</h3>
+<p class="prompt">Implement a Java 21 method that returns up to three booking IDs for the requested vehicle. Use only COMPLETED bookings, sort by duration descending and break ties by ID ascending. Input is a non-null list with non-null entries and globally unique IDs. Vehicle keys are case-sensitive and non-null. Durations are nonnegative and zero is valid. For vehicle A, completed (ID, minutes) pairs are (10,30), (7,30), (9,45), (12,15). Booking 11 is cancelled and another vehicle has booking 8. State the expected output, write your stream, and test an edge case.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>State the contract, use deterministic comparator composition and limit after sorting, then walk an edge case and discuss time and memory.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>How would you solve it if you must process millions of matching rows locally?</summary><p>I’d keep a size-three heap with the worst retained candidate at its head and sort the final three. That costs O(n + m log 3) time and O(3) extra space. If the source is a database, I’d first see whether it can filter, order and limit efficiently.</p></details><details><summary>What happens when four bookings tie at the cutoff, and can the caller mutate the returned list?</summary><p>The three smallest IDs win the tie. Java 21 Stream.toList() returns an unmodifiable list. If mutability becomes part of the contract, I’d return a deliberate mutable copy.</p></details></details>
+<details class="model"><summary>Thinking aloud and worked solution</summary><div class="answer"><p>I’ll filter by vehicle and completed status, then rank the matches by minutes descending and ID ascending. I’ll take three after ranking and project to IDs at the end. For the supplied data I expect [9, 7, 10]. I’m accepting an in-memory sort for a small input. With n input rows and m matches, I’d budget O(n + m log m) time and O(m) sorting storage. If measurements show large matched sets, I’d compare a bounded heap or database top-N query.</p>
+<h4>Complete worked solution</h4>
+<div class="code-wrap"><div class="code-head"><span>CompletedSlots.java</span><div><span class="copy-feedback" role="status"></span><button class="action" type="button" data-copy aria-label="Copy CompletedSlots.java">Copy</button></div></div><pre><code>import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
+
+public class CompletedSlots {
+    enum Status { COMPLETED, CANCELLED }
+
+    record Booking(long id, String vehicle, Status status, int minutes) {
+        Booking {
+            Objects.requireNonNull(vehicle, &quot;vehicle&quot;);
+            Objects.requireNonNull(status, &quot;status&quot;);
+            if (minutes &lt; 0) {
+                throw new IllegalArgumentException(&quot;minutes must be nonnegative&quot;);
+            }
+        }
+    }
+
+    static List&lt;Long&gt; longestCompleted(List&lt;Booking&gt; bookings, String vehicle) {
+        Objects.requireNonNull(bookings, &quot;bookings&quot;);
+        Objects.requireNonNull(vehicle, &quot;vehicle&quot;);
+        return bookings.stream()
+                .filter(booking -&gt; booking.vehicle().equals(vehicle))
+                .filter(booking -&gt; booking.status() == Status.COMPLETED)
+                .sorted(Comparator.comparingInt(Booking::minutes).reversed()
+                        .thenComparingLong(Booking::id))
+                .limit(3)
+                .map(Booking::id)
+                .toList();
+    }
+
+    private static void expect(String label, List&lt;Long&gt; expected, List&lt;Long&gt; actual) {
+        if (!expected.equals(actual)) {
+            throw new AssertionError(label + &quot;: expected &quot; + expected + &quot;, got &quot; + actual);
+        }
+        System.out.println(label + &quot; OK &quot; + actual);
+    }
+
+    public static void main(String[] args) {
+        var bookings = List.of(
+                new Booking(10, &quot;A&quot;, Status.COMPLETED, 30),
+                new Booking(7, &quot;A&quot;, Status.COMPLETED, 30),
+                new Booking(9, &quot;A&quot;, Status.COMPLETED, 45),
+                new Booking(11, &quot;A&quot;, Status.CANCELLED, 60),
+                new Booking(8, &quot;B&quot;, Status.COMPLETED, 50),
+                new Booking(12, &quot;A&quot;, Status.COMPLETED, 15));
+        expect(&quot;Rank, ties, cap and filtering&quot;, List.of(9L, 7L, 10L),
+                longestCompleted(bookings, &quot;A&quot;));
+        expect(&quot;Fewer than three matches&quot;, List.of(8L), longestCompleted(bookings, &quot;B&quot;));
+        expect(&quot;No matches&quot;, List.of(), longestCompleted(bookings, &quot;C&quot;));
+        expect(&quot;Empty input&quot;, List.of(), longestCompleted(List.of(), &quot;A&quot;));
+        expect(&quot;Tie at the cutoff&quot;, List.of(1L, 2L, 3L), longestCompleted(List.of(
+                new Booking(4, &quot;A&quot;, Status.COMPLETED, 20),
+                new Booking(2, &quot;A&quot;, Status.COMPLETED, 20),
+                new Booking(3, &quot;A&quot;, Status.COMPLETED, 20),
+                new Booking(1, &quot;A&quot;, Status.COMPLETED, 20)), &quot;A&quot;));
+    }
+}</code></pre></div>
+<h4>Verify</h4>
+<p>Save the code as <code>CompletedSlots.java</code> and run <code>java CompletedSlots.java</code> with Java 21. The five checks cover sorting and filtering, one match, no match, an empty list, and a tie at the cutoff. Rehearse by walking through the order before and after <code>limit(3)</code>.</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Calling reversed() after adding the tie-breaker, which reverses both comparator keys.</p>
+<dl class="scope"><dt>Partial</dt><dd>Filters and ranks by duration but leaves ties or the cutoff ambiguous.</dd><dt>Strong</dt><dd>Delivers runnable Java 21, a deterministic tie-breaker and tests that distinguish filtering, ties and limits.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-c90d231524b881918220635e10831108_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 02</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-8b1539a076608191b82b7d74e1db773c_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 10</a>.</p>
+<nav class="question-nav" aria-label="Question 3 navigation"><a href="#q02">← Question 02</a><label class="check-row"><input type="checkbox" data-review="q03">Mark question 03 reviewed</label><a href="#q04">Question 04 →</a></nav>
+</article>
+<article class="question" id="q04" aria-labelledby="q04-title" data-question="4" data-minutes="4">
+<div class="round-line"><span class="eyebrow">Question 04</span><span class="time">4 min</span><span class="small">Tardis · Hypothetical practice</span></div>
+<h3 id="q04-title">Spring Boot and JPA transaction boundary</h3>
+<p class="prompt">In a hypothetical Tardis job, the invoice row occasionally commits even though writing its billing audit or outbox record fails. A transactional method is called from another method in the same bean. Explain what you inspect and how you would guarantee atomic database writes.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Explain Spring proxy boundaries, JPA flush versus commit, rollback rules, the transaction owner and how to verify committed state.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>The audit writer throws a checked exception. Will your fix roll back by default?</summary><p>With Spring’s usual default, a checked exception does not trigger rollback automatically. I’d let it propagate with a targeted rollback rule, or use an appropriate unchecked domain exception, and verify the committed state from another transaction.</p></details><details><summary>The audit row is now sent to a separate store. Can the same local transaction cover it?</summary><p>I’d write an outbox row with the invoice transaction and relay it to the separate store with idempotent consumption. I’d make audit lag visible and verify replay.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>I’d inspect the scheduler call path and transaction logs first. With Spring’s usual proxy mode, a call from one method to another on the same bean bypasses the transactional advice on the called method. I’d also check whether a catch block swallows the error or a repository uses a different transaction manager. A JPA flush can send SQL and surface constraints before commit, so emitted SQL alone cannot settle what actually persisted.</p><p>I’d move the billing operation to a service method invoked through the Spring proxy. Within one local transaction and data source it writes the invoice, the business audit and the outbox row. I’d configure rollback for the checked failures the contract uses. I accept a short transaction that ends before remote delivery. If auditing moves to another store, I’d deliver via the outbox. I’d inject a failure and query from a fresh transaction to prove that none of the three rows survived.</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Adding another @Transactional annotation while leaving the call on the same bean and assuming an early flush commits.</p>
+<dl class="scope"><dt>Partial</dt><dd>Identifies a proxy issue but leaves rollback or the database verification implicit.</dd><dt>Strong</dt><dd>Traces the real transaction boundary, fixes rollback and checks externally visible commit behavior.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-dc92edfd94788191b0c17379d1534f3a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 03</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-10cb9f76a1308191be034346ddb7d962_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 05</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-a1ab58b8a0e481919231f339e72ddbea_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 14</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-5366bc0edfc08191a294da311f4ece7e_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 17</a>.</p>
+<nav class="question-nav" aria-label="Question 4 navigation"><a href="#q03">← Question 03</a><label class="check-row"><input type="checkbox" data-review="q04">Mark question 04 reviewed</label><a href="#q05">Question 05 →</a></nav>
+</article>
+<article class="question" id="q05" aria-labelledby="q05-title" data-question="5" data-minutes="6">
+<div class="round-line"><span class="eyebrow">Question 05</span><span class="time">6 min</span><span class="small">Tardis · Hypothetical practice</span></div>
+<h3 id="q05-title">SQL debugging and billing totals</h3>
+<p class="prompt">Use SQLite SQL for this practice exercise. The report joins employee(id) to attendance(employee_id, work_day, minutes, status) and adjustment(employee_id, work_day, delta_minutes) independently by employee, then sums both child tables. Why is June’s total 500 for employee 1 when approved attendance is 120 + 120 and adjustments are +15 and −5? Write the corrected query for June 2026. Include every employee, ignore unapproved attendance, preserve legitimate equal values and use an inclusive start and exclusive end date. Negative adjustments are allowed.</p>
+<div class="code-wrap"><div class="code-head"><span>Flawed report to debug · SQLite</span><div><span class="copy-feedback" role="status"></span><button class="action" type="button" data-copy aria-label="Copy Flawed report to debug · SQLite">Copy</button></div></div><pre><code>SELECT e.id,
+       COALESCE(SUM(a.minutes), 0) + COALESCE(SUM(j.delta_minutes), 0) AS billable_minutes
+FROM employee AS e
+LEFT JOIN attendance AS a
+  ON a.employee_id = e.id AND a.status = &#x27;APPROVED&#x27;
+ AND a.work_day &gt;= &#x27;2026-06-01&#x27; AND a.work_day &lt; &#x27;2026-07-01&#x27;
+LEFT JOIN adjustment AS j
+  ON j.employee_id = e.id
+ AND j.work_day &gt;= &#x27;2026-06-01&#x27; AND j.work_day &lt; &#x27;2026-07-01&#x27;
+GROUP BY e.id
+ORDER BY e.id;</code></pre></div>
+<dl class="scope"><dt>Strong answer</dt><dd>Name the grain and join fan-out, aggregate independently, preserve zero-activity employees, and prove the result with a hand-computed fixture.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>Could SUM(DISTINCT minutes) fix it quickly?</summary><p>It would discard one of the two legitimate 120-minute rows and still wouldn’t establish the correct grain. Each table needs its own monthly aggregation before joining.</p></details><details><summary>The report is still slow on production-sized data. What evidence would guide an index?</summary><p>I’d capture the engine’s actual query plan tooling, row counts and month selectivity. In SQLite I’d inspect EXPLAIN QUERY PLAN. I’d test a date-leading or status-plus-date access path for this all-employee report, then measure query time and write overhead before retaining indexes.</p></details></details>
+<details class="model"><summary>Thinking aloud and worked solution</summary><div class="answer"><p>I’d first inspect how many rows employee 1 contributes before GROUP BY. Two approved attendance rows joined to two adjustments produce four rows, so both amounts are summed twice. I’ll filter and aggregate each child table to one row per employee, then left-join both aggregates to employee and use COALESCE for missing values. The expected total is 250. I accept two aggregation steps to preserve the right grain. If month-close traffic makes the report too slow after checking the plan and indexes, I’d evaluate a reconciled monthly summary.</p>
+<h4>Complete worked solution</h4>
+<div class="code-wrap"><div class="code-head"><span>billing_report.sql · SQLite</span><div><span class="copy-feedback" role="status"></span><button class="action" type="button" data-copy aria-label="Copy billing_report.sql · SQLite">Copy</button></div></div><pre><code>WITH attendance_month AS (
+    SELECT employee_id, SUM(minutes) AS base_minutes
+    FROM attendance
+    WHERE work_day &gt;= &#x27;2026-06-01&#x27; AND work_day &lt; &#x27;2026-07-01&#x27;
+      AND status = &#x27;APPROVED&#x27;
+    GROUP BY employee_id
+),
+adjustment_month AS (
+    SELECT employee_id, SUM(delta_minutes) AS adjustment_minutes
+    FROM adjustment
+    WHERE work_day &gt;= &#x27;2026-06-01&#x27; AND work_day &lt; &#x27;2026-07-01&#x27;
+    GROUP BY employee_id
+)
+SELECT e.id AS employee_id,
+       COALESCE(a.base_minutes, 0) AS base_minutes,
+       COALESCE(j.adjustment_minutes, 0) AS adjustment_minutes,
+       COALESCE(a.base_minutes, 0) + COALESCE(j.adjustment_minutes, 0) AS billable_minutes
+FROM employee AS e
+LEFT JOIN attendance_month AS a ON a.employee_id = e.id
+LEFT JOIN adjustment_month AS j ON j.employee_id = e.id
+ORDER BY e.id;</code></pre></div>
+<h4>Verify</h4>
+<p>Load the fixture in an empty database, run the flawed and corrected reports, then compare the rows below. The dates are ISO-format text in this SQLite exercise. The fixture includes start and end-of-month rows, out-of-period rows, an unapproved row, an adjustment-only employee, a zero-activity employee and an attendance-only employee.</p>
+<div class="table-wrap"><table class="compact"><thead><tr><th scope="col">Employee</th><th scope="col">Base minutes</th><th scope="col">Adjustment minutes</th><th scope="col">Billable minutes</th></tr></thead><tbody><tr><th scope="row">1</th><td>240</td><td>10</td><td>250</td></tr><tr><th scope="row">2</th><td>0</td><td>30</td><td>30</td></tr><tr><th scope="row">3</th><td>0</td><td>0</td><td>0</td></tr><tr><th scope="row">4</th><td>45</td><td>0</td><td>45</td></tr></tbody></table></div>
+<p>The flawed query returns 500 for employee 1. With two attendance and two adjustment rows there are four joined rows. Prefix the corrected <code>WITH</code> query with <code>EXPLAIN QUERY PLAN</code> to inspect its access plan. Use representative data before inferring performance.</p>
+<div class="code-wrap"><div class="code-head"><span>billing_fixture.sql</span><div><span class="copy-feedback" role="status"></span><button class="action" type="button" data-copy aria-label="Copy billing_fixture.sql">Copy</button></div></div><pre><code>PRAGMA foreign_keys = ON;
+CREATE TABLE employee (id INTEGER PRIMARY KEY);
+CREATE TABLE attendance (
+    id INTEGER PRIMARY KEY,
+    employee_id INTEGER NOT NULL REFERENCES employee(id),
+    work_day TEXT NOT NULL,
+    minutes INTEGER NOT NULL CHECK (minutes &gt;= 0),
+    status TEXT NOT NULL
+);
+CREATE TABLE adjustment (
+    id INTEGER PRIMARY KEY,
+    employee_id INTEGER NOT NULL REFERENCES employee(id),
+    work_day TEXT NOT NULL,
+    delta_minutes INTEGER NOT NULL
+);
+INSERT INTO employee VALUES (1), (2), (3), (4);
+INSERT INTO attendance VALUES
+    (1, 1, &#x27;2026-06-01&#x27;, 120, &#x27;APPROVED&#x27;),
+    (2, 1, &#x27;2026-06-30&#x27;, 120, &#x27;APPROVED&#x27;),
+    (3, 1, &#x27;2026-06-02&#x27;, 900, &#x27;PENDING&#x27;),
+    (4, 1, &#x27;2026-07-01&#x27;, 480, &#x27;APPROVED&#x27;),
+    (5, 2, &#x27;2026-05-31&#x27;, 60, &#x27;APPROVED&#x27;),
+    (6, 4, &#x27;2026-06-15&#x27;, 45, &#x27;APPROVED&#x27;);
+INSERT INTO adjustment VALUES
+    (1, 1, &#x27;2026-06-01&#x27;, 15),
+    (2, 1, &#x27;2026-06-30&#x27;, -5),
+    (3, 1, &#x27;2026-07-01&#x27;, 30),
+    (4, 2, &#x27;2026-06-30&#x27;, 30);</code></pre></div></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Applying SUM(DISTINCT) or moving a child filter into a final WHERE that drops employees with no activity.</p>
+<dl class="scope"><dt>Partial</dt><dd>Spots duplication but misses a valid repeated value, boundary date or an employee with only adjustments.</dd><dt>Strong</dt><dd>Produces and verifies one correct row per employee, explains the fan-out and proposes evidence-led tuning.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-e326dedb67488191abec6ddf62919071_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 06</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-8b1539a076608191b82b7d74e1db773c_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 10</a>.</p>
+<nav class="question-nav" aria-label="Question 5 navigation"><a href="#q04">← Question 04</a><label class="check-row"><input type="checkbox" data-review="q05">Mark question 05 reviewed</label><a href="#q06">Question 06 →</a></nav>
+</article>
+<article class="question" id="q06" aria-labelledby="q06-title" data-question="6" data-minutes="4">
+<div class="round-line"><span class="eyebrow">Question 06</span><span class="time">4 min</span><span class="small">Tardis · Hypothetical practice</span></div>
+<h3 id="q06-title">Kafka delivery and billing idempotency</h3>
+<p class="prompt">In a hypothetical Tardis workflow, a Kafka event and a scheduled reconciliation job can both request billing for the same account and period. Walk me through one durable invoice, including a consumer crash after the invoice commits and before the Kafka offset is committed.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Define a stable business key, database enforcement, post-commit offsets, correction semantics and reconciliation evidence.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>Why isn’t a deduplication table keyed only by Kafka event ID enough?</summary><p>The scheduler or an upstream retry may create a separate event ID for the same logical invoice. A durable unique business key protects against both paths. Event IDs still help diagnose and deduplicate transport replays.</p></details><details><summary>A legitimate correction arrives after the invoice is finalized. What changes?</summary><p>I’d use the business-approved correction workflow, such as a credit note linked to the original invoice with a distinct correction key and an audit trail. Replaying the original still resolves to the existing invoice.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>I’d start by tracing the account and billing period through invoice rows, consumer logs and offset history. I’d give the invoice a stable business key, such as tenant, account and billing period for this exercise. Both the Kafka consumer and the scheduled reconciliation job call the same billing operation, guarded by a database uniqueness constraint. The operation commits the invoice and audit together. If another caller wins the race, I’d resolve the existing invoice in a fresh transaction and verify that it matches the intended billing record.</p><p>I’d commit the Kafka offset after successful database work, advancing only past contiguous processed records if work runs concurrently within a partition. A crash between commit and acknowledgement can replay the message, and the same business key then gives the existing invoice. I accept repeated delivery and use lag, replay metrics and reconciliation to verify outcomes. I’d change the billing model if the business requires corrections or multiple legitimate invoices per period.</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Promising end-to-end exactly-once billing based on Kafka settings alone.</p>
+<dl class="scope"><dt>Partial</dt><dd>Mentions retries and deduplication but ignores scheduled overlap or crash timing.</dd><dt>Strong</dt><dd>Protects both entry points with a durable invariant and explains replay, reconciliation and corrections.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-7621c0289be081919ea6cbc298988ace_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 04</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-10cb9f76a1308191be034346ddb7d962_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 05</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-a1ab58b8a0e481919231f339e72ddbea_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 14</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-1000df30ae90819197dc2ccba78a0e59_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 18</a>.</p>
+<nav class="question-nav" aria-label="Question 6 navigation"><a href="#q05">← Question 05</a><label class="check-row"><input type="checkbox" data-review="q06">Mark question 06 reviewed</label><a href="#q07">Question 07 →</a></nav>
+</article>
+<article class="question" id="q07" aria-labelledby="q07-title" data-question="7" data-minutes="4">
+<div class="round-line"><span class="eyebrow">Question 07</span><span class="time">4 min</span><span class="small">DrivePulse · Hypothetical practice</span></div>
+<h3 id="q07-title">Spring Security, JWT and scoped access</h3>
+<p class="prompt">Design the authorization checks for a hypothetical DrivePulse endpoint that lets a manager view bookings for their assigned dealerships. Explain token validation, role mapping and how you verify object access without widening permissions.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Separate authentication and role mapping from dealership membership, validate at the API, and describe defensive tests and evidence for 401 and 403.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>A valid manager signs in and sees a 403 after dealership reassignment. What do you check?</summary><p>I’d check the sanitized authorization decision, signed role mapping and current membership source for that manager and dealership. I’d also check stale membership caches or sessions and verify both the newly allowed and newly denied locations.</p></details><details><summary>What if access for a departing manager must stop immediately?</summary><p>I’d enforce current account or entitlement state through a revocable server-side decision for sensitive requests and define fail-closed behavior. Short access-token lifetimes limit exposure but do not provide immediate revocation by themselves.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>I’d use Spring Security as the resource server and configure the trusted Keycloak issuer and the API’s audience. The API verifies signatures using trusted keys and checks the issuer, audience and time claims. I’d map the intended role claims to an authority. Once the token is accepted, I’d check the manager’s actual dealership membership and scope the database query accordingly. The dealership ID sent by the browser is a request parameter, so the service still checks it against authoritative membership.</p><p>I’d inspect sanitized authentication and authorization logs first if access breaks, using a request ID without recording the token. I’d test missing or invalid credentials for 401, valid credentials with insufficient permissions for 403 under this API contract, and authorized access for the assigned dealership. I accept a server-side entitlement lookup for sensitive data. If immediate revocation becomes a requirement, I’d verify that membership and account changes take effect on the next protected request.</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Assuming a manager role alone grants access to every dealership.</p>
+<dl class="scope"><dt>Partial</dt><dd>Validates a token and checks a role but leaves data scope and verification vague.</dd><dt>Strong</dt><dd>Explains token and object controls, evidence for denial, and revocation trade-offs.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-2078efe0759c819181faa45f72fce314_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 07</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-887c23f9f4088191a7ada4cc378a718f_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 09</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-a1ab58b8a0e481919231f339e72ddbea_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 14</a>.</p>
+<nav class="question-nav" aria-label="Question 7 navigation"><a href="#q06">← Question 06</a><label class="check-row"><input type="checkbox" data-review="q07">Mark question 07 reviewed</label><a href="#q08">Question 08 →</a></nav>
+</article>
+<article class="question" id="q08" aria-labelledby="q08-title" data-question="8" data-minutes="4">
+<div class="round-line"><span class="eyebrow">Question 08</span><span class="time">4 min</span><span class="small">DrivePulse · Hypothetical practice</span></div>
+<h3 id="q08-title">React and Spring booking contract</h3>
+<p class="prompt">A hypothetical React booking form shows free slots from a Spring Boot API. Users switch vehicles quickly, two people pick the same slot, and a valid submission can time out. Walk through the UI and API behavior.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Prevent stale reads from replacing newer state, distinguish UI and server protections, explain clear responses, and test an uncertain write.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>The POST times out after the server commits. Should the UI create a new request key?</summary><p>I’d retain the original key and payload on a retry of that booking intent. A new key represents a deliberate new intent. I’d show a pending or checking state and recover the server’s prior result.</p></details><details><summary>The product owner asks for an instant confirmed toast before the server responds. How do you respond?</summary><p>I’d show immediate submission progress and confirm the booking only once the API returns a committed result. I’d demonstrate the conflict case and offer quick alternatives when a slot is taken.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>I’d inspect the browser’s request order and the Spring API trace first. React would tie availability to the selected vehicle and cancel stale reads or ignore responses from older requests. I’d keep loading, empty, conflict and error states explicit. When the user submits, I’d disable re-submission while it is in flight and send a request key for that booking intent.</p><p>Spring owns validation and the final booking decision. If the slot is gone, it returns a documented conflict response and the UI refreshes available choices. If a timeout makes the outcome uncertain, I’d retry the same payload with the original key or check the documented status endpoint if one is available. I accept a brief pending state so the customer sees confirmation only when it is real. I’d test out-of-order reads, competing requests and a retry after a successful write. If the response budget changes, I’d consider an explicit asynchronous pending workflow with status lookup.</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Treating a disabled submit button as protection against concurrent booking by different users.</p>
+<dl class="scope"><dt>Partial</dt><dd>Handles loading and errors but can overwrite new results or double-submit after a timeout.</dd><dt>Strong</dt><dd>Connects React request ordering to server conflict and idempotency contracts, then verifies the hard cases.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-dc92edfd94788191b0c17379d1534f3a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 03</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-2078efe0759c819181faa45f72fce314_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 07</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-887c23f9f4088191a7ada4cc378a718f_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 09</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-a1ab58b8a0e481919231f339e72ddbea_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 14</a>.</p>
+<nav class="question-nav" aria-label="Question 8 navigation"><a href="#q07">← Question 07</a><label class="check-row"><input type="checkbox" data-review="q08">Mark question 08 reviewed</label><a href="#q09">Question 09 →</a></nav>
+</article>
+<article class="question" id="q09" aria-labelledby="q09-title" data-question="9" data-minutes="4">
+<div class="round-line"><span class="eyebrow">Question 09</span><span class="time">4 min</span><span class="small">DrivePulse · Hypothetical practice</span></div>
+<h3 id="q09-title">Production troubleshooting after a release</h3>
+<p class="prompt">In a hypothetical release, DrivePulse booking p95 rose from 250 ms to 1.4 s and timeouts increased. Search still looks healthy. Lead the first investigation, choose a mitigation and explain how you prove recovery.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Prioritize real user impact and release correlation, use trace and saturation evidence, bound mitigation, and define recovery beyond a green dashboard.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>DB connection acquisition time rose, but database CPU is flat. Would you double the pool?</summary><p>I’d inspect pool waiters, transaction duration, blocked queries and the database connection budget. More connections can amplify contention. I’d mitigate the offending path or roll back a compatible release before resizing based on measured capacity.</p></details><details><summary>A migration means the previous binary cannot safely run. What changes?</summary><p>I’d avoid a binary rollback with unknown compatibility. I’d disable the affected path if available, reduce load, or forward-fix with a staged validation. I’d use a migration recovery plan and reconcile writes that were uncertain.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>I’d first confirm scope by comparing booking success and timeout rates across the old and new versions, then sample slow traces for the booking path. I’d check whether the delay is connection acquisition, lock or query time, a remote dependency, or work added by the new version. Search staying healthy tells me where to look next, and I would still validate shared resource pressure.</p><p>If the new version is clearly correlated and rollback is safe for the schema and events, I’d pause rollout and roll back or disable the changed path. I accept losing the new feature to restore the ability to book. I’d change course if schema compatibility is uncertain or the same traces show a shared database issue that rollback cannot relieve. I’d check p95 and booking success under normal traffic, run a booking and safe retry smoke test, and reconcile bookings from timed-out requests before closing the incident.</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Scaling blindly or declaring recovery when pods are healthy while booking still fails.</p>
+<dl class="scope"><dt>Partial</dt><dd>Mentions logs and rollback but cannot choose evidence or define recovered customer behavior.</dd><dt>Strong</dt><dd>Scopes impact from evidence, explains mitigation safety, and verifies real traffic plus uncertain writes.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-f7d42a56c1e48191a6511a241a26395e_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 08</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-3770e7973ae88191902a583babe69a0f_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 11</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-ce9f5b8e61ec8191a44d4abec3090a5a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 13</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-f7e8570388a4819191c375aedad6abd7_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 16</a>.</p>
+<nav class="question-nav" aria-label="Question 9 navigation"><a href="#q08">← Question 08</a><label class="check-row"><input type="checkbox" data-review="q09">Mark question 09 reviewed</label><a href="#q10">Question 10 →</a></nav>
+</article>
+<article class="question" id="q10" aria-labelledby="q10-title" data-question="10" data-minutes="5">
+<div class="round-line"><span class="eyebrow">Question 10</span><span class="time">5 min</span><span class="small">DrivePulse · Hypothetical practice</span></div>
+<h3 id="q10-title">LLD for exclusive booking</h3>
+<p class="prompt">Design a fixed-slot DrivePulse booking component. A slot can have one active booking, and a browser may retry a timed-out request. Explain your classes, HTTP contract, transaction, cancellation and concurrency test. Assume a caller and its request key can be stored durably.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Model classes and a state transition, enforce uniqueness at the data boundary, cover replay and cancellation, and verify a real race.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>Product now wants arbitrary time ranges. Would the slot-ID uniqueness rule still work?</summary><p>I’d model half-open intervals and serialize overlap checks for the same vehicle, for example by locking a stable vehicle row for all writes. In a database with exclusion constraints I’d evaluate a range constraint. I’d verify adjacent intervals and concurrent overlapping writes.</p></details><details><summary>What if a request key is repeated with a different slot or payload?</summary><p>I’d use uniqueness on caller plus request key, compare the stored canonical fields with the incoming ones, and return a documented 409 for a mismatch. Replaying the same key after cancellation returns the original booking identity without allocating again.</p></details></details>
+<details class="model"><summary>Thinking aloud and worked solution</summary><div class="answer"><p>I’d confirm that slots are pre-created and that cancellation releases capacity. I’d first inspect how slot identity and booking status are stored, because the invariant has to survive two service instances. I’d model Slot and Booking separately, and use a database transaction to couple slot assignment, booking creation and a durable request result. I accept writing a single slot row under a lock for each booking, because operations on distinct slots remain independent. If evidence showed a hot-slot queue or arbitrary intervals became a requirement, I’d revisit admission and the locking strategy.</p>
+<h4>Worked design</h4>
+<table class="compact"><thead><tr><th scope="col">Component</th><th scope="col">Responsibility</th></tr></thead><tbody>
+<tr><th scope="row">BookingController</th><td>Authenticates caller, parses input and maps the service result to the HTTP contract.</td></tr>
+<tr><th scope="row">BookingService</th><td>Owns create and cancel transactions. Calls RequestRepository and SlotRepository in a fixed order.</td></tr>
+<tr><th scope="row">Slot and Booking</th><td>Slot holds an optional active booking ID. Booking records slot, caller and BOOKED or CANCELLED state. Enforce the reference to an existing booking for the same slot.</td></tr>
+<tr><th scope="row">RequestResult</th><td>Unique by caller and request key. Stores canonical request fields and the committed status and booking ID, or the terminal slot-conflict result, for the documented retry window.</td></tr>
+</tbody></table>
+<ol>
+<li><strong>Create.</strong> <code>POST /bookings</code> with slot ID and a stable request key. Claim the request key with a database conflict-aware insert. For a duplicate key, wait for the original transaction to resolve, then replay its committed result for the same canonical input or give 409 for a mismatch. If a dialect aborts the loser transaction, read the prior result in a fresh transaction.</li>
+<li><strong>Allocate.</strong> For a new key, lock the existing Slot row. The occupied path writes the replayable 409 outcome. The free path inserts a BOOKED record, sets the slot’s active booking ID, and records a 201 and location for the request key. Commit before replying. An unexpected failure rolls back all writes. A client using a new key to retry after a business conflict expresses a new request.</li>
+<li><strong>Cancel.</strong> <code>DELETE /bookings/{id}</code> authorizes the booking owner, locks its slot, then re-reads the booking under the lock. Transition BOOKED to CANCELLED and clear the pointer only when it still references that booking. Repeat cancellation returns 204. A replay of creation returns the original receipt and <code>GET /bookings/{id}</code> shows current state.</li>
+</ol>
+<h4>Verify</h4>
+<p>Use separate database connections and a barrier. Two callers race for one slot and receive one 201 and one 409. A lost 201 retried with the same key returns the same booking ID. A new key after cancellation can book the slot, and an old cancellation cannot clear that new booking. Also force a failure after inserting the booking and confirm that no slot assignment, booking or request receipt committed.</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Using synchronized on the Spring service or checking availability and saving in unrelated transactions.</p>
+<dl class="scope"><dt>Partial</dt><dd>Names classes and checks availability but cannot prove exclusivity while replaying requests.</dd><dt>Strong</dt><dd>Specifies lock order, durable request semantics, state changes and repeatable multi-connection tests.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-dc92edfd94788191b0c17379d1534f3a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 03</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-a1ab58b8a0e481919231f339e72ddbea_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 14</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-8e6c7f2f09b88191936bf39bfbcba261_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 15</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-5366bc0edfc08191a294da311f4ece7e_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 17</a>.</p>
+<nav class="question-nav" aria-label="Question 10 navigation"><a href="#q09">← Question 09</a><label class="check-row"><input type="checkbox" data-review="q10">Mark question 10 reviewed</label><a href="#q11">Question 11 →</a></nav>
+</article>
+<article class="question" id="q11" aria-labelledby="q11-title" data-question="11" data-minutes="6">
+<div class="round-line"><span class="eyebrow">Question 11</span><span class="time">6 min</span><span class="small">DrivePulse · Hypothetical practice</span></div>
+<h3 id="q11-title">HLD for DrivePulse booking</h3>
+<p class="prompt">Design a hypothetical DrivePulse booking platform at 50,000 availability reads/day and 10,000 booking attempts/day, with peaks 20× the daily averages. Confirmed slots must be exclusive. Notification may be delayed. Sketch boundaries, capacity, caching and the behavior when the broker or primary database is unavailable.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Separate discovery and authoritative writes, size averages and peaks, define consistency and failure behavior, and give evidence that would justify scaling changes.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>A promotion sends most writes to one dealership. Does sharding alone solve it?</summary><p>I’d measure per-dealer and per-slot contention, arrival and retry rates. Sharding spreads work across dealerships but one fixed slot still needs serial arbitration. I’d use admission limits, backoff and alternate-slot suggestions, then test skewed load.</p></details><details><summary>Kafka is down for an hour. Do you stop accepting bookings?</summary><p>I’d continue while bookings and outbox writes commit durably and outbox capacity allows it. I’d alert on backlog size and oldest-event age, distinguish confirmation on screen from delayed messages, and drain with deduplication when Kafka recovers.</p></details></details>
+<details class="model"><summary>Thinking aloud and worked solution</summary><div class="answer"><p>I’d first confirm that availability can be briefly stale and that customer confirmation means a committed database record. I’d start with one authoritative booking write path and a separate notification worker. I’d inspect read/write volume, hot dealers, lock waits and required notification delay. The averages are about 0.58 availability reads and 0.12 booking attempts per second. At 20× those are about 11.6 reads and 2.3 writes per second across the system, before retries. I’d accept eventual consistency for availability and messaging to keep the confirmed slot decision synchronous. I’d revisit the partitioning and admission strategy when skewed load or contention threatens customer-visible latency.</p>
+<h4>Worked design</h4>
+<ol>
+<li><strong>Read path.</strong> React requests availability through the API gateway. A Spring Boot availability read path uses short-lived Redis entries keyed by dealership and date or reads MySQL on misses within a bounded budget. Cache invalidation can follow committed writes. A displayed slot is a candidate until confirmed.</li>
+<li><strong>Write path.</strong> React submits the stable request key to the booking service. MySQL is the source of truth and serializes assignment of a fixed slot. The service commits the booking, request receipt and outbox event together, then returns the committed receipt. User retries reuse the same key.</li>
+<li><strong>Event path.</strong> An outbox relay publishes to Kafka with booking ID as the key where per-booking ordering is needed. Notification workers consume events, deduplicate effects by stable ID, retry transient failures with backoff, and isolate persistent failures for review. Use a provider idempotency key where supported and reconcile unknown deliveries otherwise.</li>
+<li><strong>Failure boundaries.</strong> Redis loss invokes bounded database fallback or temporarily limits availability traffic. Broker loss delays messages while the outbox has capacity. Pages or alerts route rising backlog and event age to the owner. A primary database outage returns a retriable response for new writes, preserves the request key for outcome recovery, and suppresses stale data as a source of confirmation. Reopen writes after verifying the authoritative primary and committed records.</li>
+<li><strong>Capacity.</strong> As a hypothetical example, set aside about 1 KiB per durable booking record. At most 10,000 new records per day is about 10 MiB/day or 3.5 GiB/year before indexes, outbox, receipts and replicas. Start with one writer and measure real bytes and hot-key lock waits. Rate-limit at the dealer or user boundary when contention persists. Partition by ownership boundaries only if measurements justify it.</li>
+</ol>
+<h4>Verify</h4>
+<p>Load-test the stated peak with retries and uneven demand. Track booking success and p95, slot conflicts, lock waits, outbox age, consumer lag and duplicate outcomes. Pause the broker and verify bookings commit while notifications accumulate and later recover. Test database failover, a retried timed-out write and one active booking under concurrent requests.</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Drawing multiple services without naming the owner of a booking or the failure behavior at the confirmation boundary.</p>
+<dl class="scope"><dt>Partial</dt><dd>Lists components and a cache but skips sizing, ownership or operation during dependency failure.</dd><dt>Strong</dt><dd>Connects load to the simplest architecture, defends the consistency boundary, and verifies failure and recovery.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-7621c0289be081919ea6cbc298988ace_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 04</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-10cb9f76a1308191be034346ddb7d962_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 05</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-e326dedb67488191abec6ddf62919071_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 06</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-f7e8570388a4819191c375aedad6abd7_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 16</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-1000df30ae90819197dc2ccba78a0e59_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 18</a>.</p>
+<nav class="question-nav" aria-label="Question 11 navigation"><a href="#q10">← Question 10</a><label class="check-row"><input type="checkbox" data-review="q11">Mark question 11 reviewed</label><a href="#q12">Question 12 →</a></nav>
+</article>
+<article class="question" id="q12" aria-labelledby="q12-title" data-question="12" data-minutes="4">
+<div class="round-line"><span class="eyebrow">Question 12</span><span class="time">4 min</span><span class="small">DrivePulse and Tardis · Hypothetical practice</span></div>
+<h3 id="q12-title">Maven, SonarQube and CI verification</h3>
+<p class="prompt">A hypothetical pull request for the booking API is green locally after mvn package. CI runs mvn verify and submits a SonarQube analysis, but integration verification or the quality gate fails. Diagnose the stages and describe what evidence makes the artifact releasable.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Distinguish compile, unit tests, packaging, integration-test verification and the quality gate. Identify evidence for the same commit and artifact.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>Scanner upload succeeds but the gate result never reaches CI. Can you merge?</summary><p>I’d check the scanner task, server processing and the required check or gate-wait configuration. I’d get a gate result for that commit and follow the team’s release policy if the gate is unavailable.</p></details><details><summary>The gate reports zero new-code coverage. Where do you start?</summary><p>I’d verify tests ran and produced JaCoCo XML, then check report path, module mapping, analysis order and the new-code baseline. If import succeeded, I’d inspect coverage on the changed behavior and add meaningful tests.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>I’d identify the failing job and exact commit, then compare the CI JDK, Maven wrapper, profiles and service dependencies with local settings. A successful package proves the invoked lifecycle got as far as packaging. I’d rerun verify with the same profiles, inspect actual unit and integration test counts, and look at Failsafe output for the failing booking case. A successful scanner upload is a separate stage from the quality gate. I’d confirm the gate result covers the exact commit, inspect the gate condition, and trace the coverage report back to verification.</p><p>I accept blocking promotion when a required check is unresolved. I’d change my fix based on whether the evidence shows a regression, an environment mismatch or a report import error. Before promotion, I’d match the verified commit to the built artifact and run a smoke test for core booking or billing behavior against that artifact.</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Skipping integration tests or interpreting successful analysis upload as a passing quality gate.</p>
+<dl class="scope"><dt>Partial</dt><dd>Names verify and SonarQube but lacks stage-specific evidence and commit traceability.</dd><dt>Strong</dt><dd>Identifies the first failing stage, checks the right reports, and traces a passing gate and smoke test to the artifact.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-f7d42a56c1e48191a6511a241a26395e_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 08</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-ce9f5b8e61ec8191a44d4abec3090a5a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 13</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-a1ab58b8a0e481919231f339e72ddbea_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 14</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-f7e8570388a4819191c375aedad6abd7_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 16</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-0b2994f8e7948191a755f6444b8105ef_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 19</a>.</p>
+<nav class="question-nav" aria-label="Question 12 navigation"><a href="#q11">← Question 11</a><label class="check-row"><input type="checkbox" data-review="q12">Mark question 12 reviewed</label><a href="#q13">Question 13 →</a></nav>
+</article>
+</section>
+<section id="managerial" aria-labelledby="managerial-title">
+<header class="section-top"><p class="eyebrow">5 questions · 15 minutes</p>
+<h2 id="managerial-title">Managerial round</h2></header>
+
+<article class="question" id="q13" aria-labelledby="q13-title" data-question="13" data-minutes="3">
+<div class="round-line"><span class="eyebrow">Question 13</span><span class="time">3 min</span><span class="small">Tardis · STAR practice · use a verified personal story</span></div>
+<h3 id="q13-title">Ownership from requirement to release</h3>
+<p class="prompt">Tell me about a Tardis change you personally drove from an unclear requirement to verified delivery. What did you own, and where did colleagues contribute?</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Give a real STAR example, clarify the acceptance decision, identify your contribution and describe the evidence for the result.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>Your teammate owned the release. How do you show ownership without borrowing theirs?</summary><p>I’d name which requirements, code, tests or handoff I was accountable for, and explain how I supplied evidence to the release owner and followed up on what I owned.</p></details><details><summary>If you had no before-and-after metric, how would you establish the result?</summary><p>I’d use an outcome I can verify, such as an accepted billing case or fewer manual steps evidenced by an operations checklist. I’d avoid giving an estimate as a measured fact.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>Situation. In Tardis, the product covered activity, attendance and billing. I’d choose a billing change where [verified ambiguity or business problem] mattered to [stakeholder]. Task. My responsibility was [specific change I owned], and [colleague or team] owned [other responsibility]. I agreed that delivery meant [observable acceptance condition], including what would happen when a draft was missing or an input arrived late. Action. I clarified [specific decision], implemented [my contribution], and brought [example or test evidence] to the review. Before handoff, I checked [verification I personally performed] and shared [detail the release or operations owner needed]. I made sure [owner] knew how to verify the next step and what evidence would trigger a follow-up. Result. [Verified outcome and its evidence.] I learned [specific lesson] and used it in [real follow-up, if applicable].</p><h4>Fill-in STAR template</h4><p>S [billing problem + who felt it] → T [my responsibility + acceptance condition] → A [decision + work + verification + handoff] → R [verified result + lesson]</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Describing what the team built without identifying a personal decision, responsibility or verified outcome.</p>
+<dl class="scope"><dt>Partial</dt><dd>Recaps tasks and claims the team’s result without stating individual accountability.</dd><dt>Strong</dt><dd>Uses a real example, clear ownership and a verifiable acceptance or post-release outcome.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-2e25ecb307ec8191bd3fbb10ea5c3d7d_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 01</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-9ff7d32fe684819195f2dfb83fa3abba_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 12</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-ce9f5b8e61ec8191a44d4abec3090a5a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 13</a>.</p>
+<nav class="question-nav" aria-label="Question 13 navigation"><a href="#q12">← Question 12</a><label class="check-row"><input type="checkbox" data-review="q13">Mark question 13 reviewed</label><a href="#q14">Question 14 →</a></nav>
+</article>
+<article class="question" id="q14" aria-labelledby="q14-title" data-question="14" data-minutes="3">
+<div class="round-line"><span class="eyebrow">Question 14</span><span class="time">3 min</span><span class="small">DrivePulse · STAR practice · use a verified personal story</span></div>
+<h3 id="q14-title">Delivery trade-off under a deadline</h3>
+<p class="prompt">Describe a real delivery trade-off you had to make. If you want to practise first, suppose a DrivePulse booking release and an optional reporting filter compete for the same deadline. What do you ship and how do you make the agreement stick?</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>State the competing options, one protected acceptance criterion, who approves scope, and what happened. Keep the real example and practice scenario distinct.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>The client now says the filter is required for acceptance. What changes?</summary><p>I’d check the contractual acceptance criterion and ask what decision the filter enables. I’d estimate a minimum usable version and bring revised scope or date options to the actual decision owner.</p></details><details><summary>What would you do if your proposed cut saves less time than expected?</summary><p>I’d surface it at the next decision point with updated estimates and impact. I’d agree on another scope or date change while keeping the minimum verification for booking correctness.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>Situation. In this hypothetical DrivePulse release, a booking improvement and a dashboard filter compete for the same deadline. Task. I’m responsible for giving the product owner a clear choice and keeping the booking acceptance criteria testable. Action. I’d estimate both items with QA and explain that booking errors can leave a customer without a confirmed appointment, while this optional reporting filter can follow. I’d propose releasing the booking change with its conflict and retry tests and schedule the filter for a separate increment. I’d record what is in scope, who approved it and when we will revisit the filter. Result. I’d verify the outcome through acceptance evidence, the release decision and a tracked date for the remaining work. In a real example I’d state the actual agreement and observed result.</p><h4>Fill-in STAR template</h4><p>S [real deadline + competing work] → T [decision I owned + protected criterion] → A [options + evidence + approver] → R [accepted scope/date + verified outcome]</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Saying yes to everything and quietly reducing meaningful verification.</p>
+<dl class="scope"><dt>Partial</dt><dd>Chooses one item but skips approval, verification or a commitment for deferred scope.</dd><dt>Strong</dt><dd>Makes the trade-off explicit, obtains the right decision and checks that the agreed outcome was delivered.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-9ff7d32fe684819195f2dfb83fa3abba_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 12</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-ce9f5b8e61ec8191a44d4abec3090a5a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 13</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-8e6c7f2f09b88191936bf39bfbcba261_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 15</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-0b2994f8e7948191a755f6444b8105ef_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 19</a>.</p>
+<nav class="question-nav" aria-label="Question 14 navigation"><a href="#q13">← Question 13</a><label class="check-row"><input type="checkbox" data-review="q14">Mark question 14 reviewed</label><a href="#q15">Question 15 →</a></nav>
+</article>
+<article class="question" id="q15" aria-labelledby="q15-title" data-question="15" data-minutes="3">
+<div class="round-line"><span class="eyebrow">Question 15</span><span class="time">3 min</span><span class="small">Tardis · STAR practice · use a verified personal story</span></div>
+<h3 id="q15-title">A disagreement or difficult feedback</h3>
+<p class="prompt">Tell me about a disagreement or difficult review comment. How did you change your approach? For practice, use a hypothetical Tardis review where a teammate questions your proposal to rely on a scheduled job for missed billing events.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Show that you understood the objection, tested it fairly, changed or defended the decision, and can explain the result without blaming colleagues.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>The reviewer still disagrees after seeing your test. What do you do?</summary><p>I’d ask which risk remains unaddressed, agree on what evidence would settle it, and involve the design owner if the decision is blocked. I’d record the decision and its rationale.</p></details><details><summary>You realize your proposal was wrong. How do you handle it?</summary><p>I’d name the case I missed, change the proposal and add a regression check. I’d share what changed so reviewers could verify it quickly.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>Situation. In this hypothetical Tardis review, a colleague questions whether a scheduled job is enough to recover billing when an event is missed. Task. I need to settle what the scheduler guarantees and keep the review moving. Action. I’d ask for their concrete failure case. If the job can overlap with an event already being processed, I’d run that overlap and use the results to discuss the design. I’d propose a single billing operation with a business key checked in the database. The scheduled job can reconcile missed work and pass through the same rule. I’d ask the reviewer to verify the case with me and document the agreed decision. Result. I’d look for a passing duplicate-input test and an accepted review. For a real story I’d name the decision that actually changed and its effect.</p><h4>Fill-in STAR template</h4><p>S [real disagreement or comment] → T [decision + stakeholders] → A [how I listened + evidence + change] → R [result and follow-up]</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Equating agreement with being right or representing a colleague’s concern unfairly.</p>
+<dl class="scope"><dt>Partial</dt><dd>Describes a disagreement but offers little evidence of listening or adaptation.</dd><dt>Strong</dt><dd>Shows a specific objection, a fair check and what the feedback changed in the work.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-9ff7d32fe684819195f2dfb83fa3abba_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 12</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-a1ab58b8a0e481919231f339e72ddbea_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 14</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-8e6c7f2f09b88191936bf39bfbcba261_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 15</a>.</p>
+<nav class="question-nav" aria-label="Question 15 navigation"><a href="#q14">← Question 14</a><label class="check-row"><input type="checkbox" data-review="q15">Mark question 15 reviewed</label><a href="#q16">Question 16 →</a></nav>
+</article>
+<article class="question" id="q16" aria-labelledby="q16-title" data-question="16" data-minutes="3">
+<div class="round-line"><span class="eyebrow">Question 16</span><span class="time">3 min</span><span class="small">DrivePulse · STAR practice · use a verified personal story</span></div>
+<h3 id="q16-title">Incident communication with incomplete facts</h3>
+<p class="prompt">Give a first update to an engineering manager and a business owner during a hypothetical DrivePulse booking incident. Say what you know, what you need to learn, who owns the immediate response and when you will update them.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Use STAR for the incident story, deliver a concise status note, define owner and cadence, and separate impact from the current hypothesis.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>The manager asks you to promise a recovery ETA. Evidence is incomplete. What do you say?</summary><p>I’d commit to a time for the next update and explain what determines recovery time, such as rollback compatibility or a verified fix. I’d give a bounded ETA only if I have evidence for it.</p></details><details><summary>Support says a customer was charged or booked twice. How does your update change?</summary><p>I’d treat it as an unconfirmed report, assign reconciliation of affected records immediately and ask support to capture safe references. I’d update confirmed impact and the customer handling plan as evidence arrives.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>Situation. In this hypothetical incident, some customers are timing out when they confirm a test drive. Task. I’m coordinating the initial engineering response, and support needs language they can relay. Action. I’d say, “Some customers are having trouble confirming bookings. We’re checking which attempts completed and which need follow-up. I’m coordinating engineering triage, and I’ve asked the booking owner to verify recent attempts. Support can advise affected customers that we’re checking individual booking status. I’ll update you in 15 minutes with the scope we’ve confirmed and the next action.” I’d add the evidence supporting any decision to disable a feature or roll back. Result. I’d close with verified booking success, reconciled uncertain attempts, and one named owner for the remaining actions. For an actual incident I’d use the dates and outcome I can verify.</p><h4>Fill-in STAR template</h4><p>S [real signal + confirmed customer impact] → T [my incident role] → A [what I said + next update + mitigation] → R [recovery proof + my follow-up]</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Presenting a suspected root cause or recovery time as a confirmed fact.</p>
+<dl class="scope"><dt>Partial</dt><dd>Reports a technical symptom but omits customer impact, an owner or the next update.</dd><dt>Strong</dt><dd>Communicates known impact, uncertainty, responsibility and an evidence-based recovery update.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-3770e7973ae88191902a583babe69a0f_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 11</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-9ff7d32fe684819195f2dfb83fa3abba_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 12</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-f7e8570388a4819191c375aedad6abd7_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 16</a>.</p>
+<nav class="question-nav" aria-label="Question 16 navigation"><a href="#q15">← Question 15</a><label class="check-row"><input type="checkbox" data-review="q16">Mark question 16 reviewed</label><a href="#q17">Question 17 →</a></nav>
+</article>
+<article class="question" id="q17" aria-labelledby="q17-title" data-question="17" data-minutes="3">
+<div class="round-line"><span class="eyebrow">Question 17</span><span class="time">3 min</span><span class="small">Tardis and DrivePulse · STAR practice · use a verified personal story</span></div>
+<h3 id="q17-title">Prioritization under competing demands</h3>
+<p class="prompt">On the same day, you have a credible risk of incorrect Tardis invoices at month close, a DrivePulse UI improvement and a review request blocking another developer. How do you order the work and communicate the decision?</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Use STAR, compare impact, urgency and reversibility, delegate or unblock where possible, and say which new evidence changes the order.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>The billing concern is unverified and may be a false alarm. Do you still interrupt the sprint?</summary><p>I’d timebox the check against invoice and audit data. If there’s credible near-term financial impact I’d protect the billing window. If the checks clear it, I’d resume planned work and record why.</p></details><details><summary>The review takes only five minutes. Where does it fit?</summary><p>After someone owns any urgent billing containment, I’d unblock the review if I can do it safely in the time, or route it to another qualified reviewer with context.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>Situation. In this hypothetical example, a month-close billing concern arrives alongside a UI commitment and a teammate’s review request. Task. I need to protect billing accuracy and keep the other work moving. Action. I’d timebox a check of invoice records, recent changes and the next billing run. If the risk is credible, I’d coordinate a reversible pause for the affected scope with the billing owner and assign concrete investigation steps. I’d ask an available qualified reviewer to pick up the blocking PR, or handle it after containment is owned. I’d tell the UI stakeholder what changed, who is covering their work and when I can revise the date. Result. I’d check that billed accounts reconcile and update the plan once we know the scope. In a real account, I’d state which work moved and what the evidence showed.</p><h4>Fill-in STAR template</h4><p>S [real competing asks + deadlines] → T [my authority + constraints] → A [criteria + order + delegation + communications] → R [outcome + what made me replan]</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Ordering by whoever asked most recently instead of verified impact, deadlines and dependencies.</p>
+<dl class="scope"><dt>Partial</dt><dd>Ranks the work but omits the decision trigger, handoff or stakeholder update.</dd><dt>Strong</dt><dd>Timeboxes uncertainty, protects the business deadline, unblocks parallel work and revisits priorities with evidence.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-3770e7973ae88191902a583babe69a0f_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 11</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-9ff7d32fe684819195f2dfb83fa3abba_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 12</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-ce9f5b8e61ec8191a44d4abec3090a5a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 13</a>.</p>
+<nav class="question-nav" aria-label="Question 17 navigation"><a href="#q16">← Question 16</a><label class="check-row"><input type="checkbox" data-review="q17">Mark question 17 reviewed</label><a href="#q18">Question 18 →</a></nav>
+</article>
+</section>
+<section id="client" aria-labelledby="client-title">
+<header class="section-top"><p class="eyebrow">3 questions · 10 minutes</p>
+<h2 id="client-title">Client round</h2></header>
+
+<article class="question" id="q18" aria-labelledby="q18-title" data-question="18" data-minutes="3">
+<div class="round-line"><span class="eyebrow">Question 18</span><span class="time">3 min</span><span class="small">Tardis · Hypothetical practice</span></div>
+<h3 id="q18-title">Explain billing risk in business terms</h3>
+<p class="prompt">Role-play a call with a nontechnical finance lead. Explain the hypothetical risk of issuing two invoices after a billing retry, what it means for operations and what decision you need today.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Explain customer or finance impact in plain language, distinguish potential from confirmed impact, propose a reversible action and request a decision.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>Finance asks whether every account was billed twice. What do you say?</summary><p>I’d explain the confirmed scope and mark unknown accounts as under review. I’d compare issued invoices against the records for each account and billing period, then report the verified count.</p></details><details><summary>The client asks to pause everything. How do you advise them?</summary><p>I’d describe how confidently we can isolate affected invoices. If isolation has been verified, a targeted hold preserves unaffected billing. If the scope is still uncertain, I’d ask them to approve a wider hold for a defined review window.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>A repeat attempt to process a billing request could create two invoices for one account and period. For finance, the risk is sending an incorrect invoice and spending time correcting it or answering customer questions. We are checking whether any duplicate invoices were actually issued, which is different from knowing the process can repeat.</p><p>My recommendation is to hold the invoices in the affected group while we match each one against the billing records. If we can establish that other invoices are outside that group, they can proceed. I need a finance owner to approve the hold and confirm who can clear it. I’ll return at the agreed checkpoint with the verified scope, any customer communication required, and the evidence for releasing the held invoices. If we cannot reliably isolate the affected group, I’ll bring a broader hold for your decision.</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Leading with Kafka offsets, or reporting hypothetical exposure as confirmed duplicate billing.</p>
+<dl class="scope"><dt>Partial</dt><dd>Describes the technical issue but leaves the client without a decision or a next update.</dd><dt>Strong</dt><dd>Gives plain-language impact, a bounded decision and evidence for resuming billing.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-10cb9f76a1308191be034346ddb7d962_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 05</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-9ff7d32fe684819195f2dfb83fa3abba_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 12</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-1000df30ae90819197dc2ccba78a0e59_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 18</a>.</p>
+<nav class="question-nav" aria-label="Question 18 navigation"><a href="#q17">← Question 17</a><label class="check-row"><input type="checkbox" data-review="q18">Mark question 18 reviewed</label><a href="#q19">Question 19 →</a></nav>
+</article>
+<article class="question" id="q19" aria-labelledby="q19-title" data-question="19" data-minutes="3">
+<div class="round-line"><span class="eyebrow">Question 19</span><span class="time">3 min</span><span class="small">DrivePulse · Hypothetical practice</span></div>
+<h3 id="q19-title">Manage a late scope change</h3>
+<p class="prompt">Role-play a client discussion. Two days before a hypothetical DrivePulse release, the client asks for a manager approval screen for bookings. How do you handle the request, and which choices do you put in front of them?</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Clarify the business outcome, uncover access and workflow implications, compare choices and obtain explicit acceptance and approval.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>The client says this is a mandatory policy requirement. What changes?</summary><p>I’d document the required approval step and who can authorize alternatives. If the current release would violate the requirement, I’d surface that before launch and offer a staged scope or a revised date.</p></details><details><summary>They only need a demo at this week’s steering committee. How do you respond?</summary><p>I’d propose a demo using sample bookings, with agreed success criteria and a separate estimate for production authorization, workflow and testing.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>I’d first ask what the approval screen needs to achieve and whether this release requires it. If the immediate need is visibility, a demonstration or a simpler view might satisfy it. If bookings legally or operationally require approval before confirmation, we need to define who can approve, how pending bookings reserve a slot, and what happens when approval is late.</p><p>I’d bring two options to the client. We can keep the date with agreed scope if approval can come later, or move the date and deliver the smallest end-to-end approval flow with access checks and acceptance tests. I’d state what the team can estimate today and when we will confirm the impact. I’d ask the decision owner to choose the option, document the acceptance criteria, and share what changed with delivery, support and QA.</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Agreeing to the deadline and feature before clarifying whether approval alters the booking lifecycle.</p>
+<dl class="scope"><dt>Partial</dt><dd>Offers options without checking whether approval is an acceptance requirement or who can decide.</dd><dt>Strong</dt><dd>Finds the underlying need, names the workflow impact and obtains a documented scope or date decision.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-887c23f9f4088191a7ada4cc378a718f_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 09</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-9ff7d32fe684819195f2dfb83fa3abba_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 12</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-ce9f5b8e61ec8191a44d4abec3090a5a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 13</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-a1ab58b8a0e481919231f339e72ddbea_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 14</a>.</p>
+<nav class="question-nav" aria-label="Question 19 navigation"><a href="#q18">← Question 18</a><label class="check-row"><input type="checkbox" data-review="q19">Mark question 19 reviewed</label><a href="#q20">Question 20 →</a></nav>
+</article>
+<article class="question" id="q20" aria-labelledby="q20-title" data-question="20" data-minutes="4">
+<div class="round-line"><span class="eyebrow">Question 20</span><span class="time">4 min</span><span class="small">Tardis · Hypothetical practice</span></div>
+<h3 id="q20-title">Communicate a release delay and recovery plan</h3>
+<p class="prompt">Role-play a client release call. In a hypothetical Tardis release, a pre-release test shows duplicate invoices after a retry. It is 90 minutes before launch. Explain the decision, impact, immediate plan, next update and how you will confirm readiness.</p>
+
+<dl class="scope"><dt>Strong answer</dt><dd>Open with the release decision and business impact, provide alternatives with conditions, give a credible checkpoint, and define the evidence for go/no-go.</dd></dl>
+<details class="followups"><summary>Two follow-ups</summary><details><summary>Can we ship the rest and disable the new billing path?</summary><p>I’d consider that if the billing path can be isolated and the current process remains safe. I’d verify both conditions with the release and finance owners and document which features would ship.</p></details><details><summary>The client wants an exact new release time now. What do you say?</summary><p>I’d commit to the next checkpoint and explain that the launch time depends on the fix, retry verification, reconciliation and sign-off. I’d share an estimate range only when the remaining work is understood.</p></details></details>
+<details class="model"><summary>First-person model answer · 60–90 seconds</summary><div class="answer"><p>We’re holding today’s Tardis release because a pre-release check showed that one retry could create a second invoice. The test caught the issue before this deployment. Finance and operations should avoid planning on the new workflow until we confirm the release decision.</p><p>I’ll work with the release lead to check whether the rest can ship with the billing change safely disabled. In parallel, the billing owner will reproduce the failure, verify the fix on concurrent and repeated requests, and reconcile the test invoices against the expected records. I’ll update you in 30 minutes with the status of those checks and the earliest credible launch window. We’ll resume when the retry creates one valid invoice, the acceptance checks have passed, and the release and finance owners have agreed to proceed. If those checks take longer, I’ll communicate the operational alternative and the next checkpoint.</p></div></details>
+<details class="anchor"><summary>Common mistake and scoring anchor</summary>
+<p class="mistake">Giving a confident launch time without proof or sharing a failure without an owner and decision path.</p>
+<dl class="scope"><dt>Partial</dt><dd>Announces a delay but gives a vague next step or no measurable readiness condition.</dd><dt>Strong</dt><dd>Owns the message, gives a conditional fallback with clear owners and defines evidence for the next go/no-go.</dd></dl></details>
+<p class="refs">Revisit <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-f7d42a56c1e48191a6511a241a26395e_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 08</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-3770e7973ae88191902a583babe69a0f_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 11</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-9ff7d32fe684819195f2dfb83fa3abba_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 12</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-ce9f5b8e61ec8191a44d4abec3090a5a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 13</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-0b2994f8e7948191a755f6444b8105ef_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 19</a>.</p>
+<nav class="question-nav" aria-label="Question 20 navigation"><a href="#q19">← Question 19</a><label class="check-row"><input type="checkbox" data-review="q20">Mark question 20 reviewed</label><a href="#feedback">Feedback →</a></nav>
+</article>
+</section>
+<header class="section-top"><p class="eyebrow">Final 10 minutes</p><h2 id="feedback">Feedback and readiness</h2></header>
+<section class="card" aria-labelledby="feedback-timing">
+<h3 id="feedback-timing">Close the mock with an action plan</h3>
+<div class="feedback-grid">
+<div><ol>
+<li><strong>Minutes 80–84.</strong> Score the main answers and follow-ups using the five dimensions. Add one observed strength and one correction where the score was low.</li>
+<li><strong>Minutes 84–87.</strong> Pick the three lowest dimension averages. For ties, start with a correctness risk such as duplicate billing or double booking, then consider recurring omissions and the role’s priorities.</li>
+<li><strong>Minutes 87–90.</strong> Turn each gap into one timed drill with a pass condition. Revisit it using the 30-minute or 7-day plan.</li>
+</ol></div>
+<div><h4>Three lowest-rated dimensions</h4><ol id="live-gaps"><li>After you enter ratings, use your three lowest dimension averages here.</li></ol><p class="small">These averages use entered ratings. Compare the counts before drawing conclusions from a small sample.</p></div>
+</div></section>
+<section class="card" id="rubric">
+<h3>Scoring rubric</h3>
+<p>Rate each dimension from 0 to 4 after the main answer and follow-up. Score 0 for an attempted answer with missing or incorrect evidence and leave unanswered questions blank. In managerial and client rounds, correctness includes accurate framing of impact, constraints and what is known. Ownership can be a real contribution or a clear commitment and handoff in a role-play.</p>
+<div class="table-wrap"><table class=""><thead><tr><th scope="col">Dimension</th><th scope="col">0 · Missing</th><th scope="col">1 · Weak</th><th scope="col">2 · Partial</th><th scope="col">3 · Solid</th><th scope="col">4 · Strong</th></tr></thead><tbody><tr><th scope="row">Technical correctness</th><td>Central claim is absent or wrong</td><td>Names relevant concepts with a serious error</td><td>Correct core idea with a material gap</td><td>Correct main path and common edge cases</td><td>Correct details, project constraints and changed case</td></tr><tr><th scope="row">Reasoning</th><td>No rationale</td><td>States a preference</td><td>Names a trade-off or an assumption</td><td>Connects evidence and an explicit trade-off to a decision</td><td>Defends the choice under a changed requirement and names a decision trigger</td></tr><tr><th scope="row">Verification</th><td>No check</td><td>Says to test or monitor</td><td>Gives one useful check with a vague expected result</td><td>Names evidence and a concrete pass or recovery condition</td><td>Checks the risky edge case and explains what the evidence proves</td></tr><tr><th scope="row">Communication</th><td>Cannot follow the answer</td><td>Scattered or overly technical for the audience</td><td>Central idea clear after prompting</td><td>Clear sequence, impact and relevant detail</td><td>Concise and audience-appropriate with uncertainty explained precisely</td></tr><tr><th scope="row">Ownership</th><td>Cannot identify a responsible person or action</td><td>Vague team action</td><td>Names one contribution or owner without follow-through</td><td>Defines responsibility, decision and follow-through</td><td>Connects personal or assigned action to a verified handoff, recovery or outcome</td></tr></tbody></table></div>
+<p>Each question is worth 20 points. The full mock is worth 400. Divide earned points by 400 and multiply by 100 for the overall score. The scorecard shows a provisional percentage based on entered ratings until all 100 are filled.</p>
+<div class="table-wrap"><table class="compact"><thead><tr><th scope="col">Overall score</th><th scope="col">Readiness</th><th scope="col">Practice response</th></tr></thead><tbody><tr><th scope="row">85% to 100%</th><td>Strong readiness</td><td>Retest under changing requirements and the real time budget.</td></tr><tr><th scope="row">70% to &lt;85%</th><td>Interview-ready with targeted practice</td><td>Rehearse the lowest three dimensions and retest them.</td></tr><tr><th scope="row">55% to &lt;70%</th><td>Developing</td><td>Redo the lowest-scoring exercises with one concrete pass condition per answer.</td></tr><tr><th scope="row">0% to &lt;55%</th><td>Rebuild foundations</td><td>Revisit the source sections, solve untimed and then retry with the clock.</td></tr></tbody></table></div>
+<details><summary>Hypothetical sample assessment · Q11 DrivePulse design</summary>
+<div class="table-wrap"><table class="compact"><thead><tr><th scope="col">Dimension</th><th scope="col">Rating</th><th scope="col">What the interviewer heard</th></tr></thead><tbody><tr><th scope="row">Technical correctness</th><td>3/4</td><td>Described database write serialization and object ownership.</td></tr><tr><th scope="row">Reasoning</th><td>3/4</td><td>Accepted briefly stale availability and justified that trade-off.</td></tr><tr><th scope="row">Verification</th><td>1/4</td><td>Said “check logs” without looking for a duplicate or a recovery signal.</td></tr><tr><th scope="row">Communication</th><td>3/4</td><td>Sketched a clear booking path and named notification delay.</td></tr><tr><th scope="row">Ownership</th><td>2/4</td><td>Suggested an alert but left the backlog owner and next action unclear.</td></tr></tbody></table></div>
+<p><strong>Result</strong> 12/20 for Q11. The three priorities in this sample are verification, ownership and reasoning. Reasoning ties with other dimensions at 3/4 and is selected because the reasoning follow-up was weak. Next practice one broker-outage drill. Give the oldest-event-age alert, name the response owner, and explain when backlog capacity changes the decision to continue accepting bookings.</p>
+</details></section>
+<section class="card" id="scorecard">
+<h3>Self-assessment scorecard</h3>
+<p>Enter scores as you go. Add what you said, what was missing, and one next drill. Review checkboxes here and on the question cards stay in sync.</p>
+<p class="storage-note" id="storage-status" role="status">Scores, notes and progress are stored in the browser where you use this file.</p>
+<p id="score-summary" aria-live="polite">0/100 ratings entered. Enter a score after answering a question.</p>
+<div class="score-wrap" tabindex="0" aria-label="Scrollable scorecard"><table aria-label="Mock interview self-assessment">
+<thead><tr><th scope="col">Question</th><th scope="col">Technical correctness</th><th scope="col">Reasoning</th><th scope="col">Verification</th><th scope="col">Communication</th><th scope="col">Ownership</th><th scope="col">Evidence and next drill</th><th scope="col">Reviewed</th></tr></thead>
+<tbody><tr><th scope="row"><a href="#q01">01 · Walk through your projects</a></th><td><select aria-label="Question 1 Technical correctness" data-dimension="0" data-field="q01-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 1 Reasoning" data-dimension="1" data-field="q01-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 1 Verification" data-dimension="2" data-field="q01-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 1 Communication" data-dimension="3" data-field="q01-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 1 Ownership" data-dimension="4" data-field="q01-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 1 notes" data-field="q01-notes"></textarea></td><td><input type="checkbox" aria-label="Question 1 reviewed" data-review="q01"></td></tr><tr><th scope="row"><a href="#q02">02 · Core Java and concurrent state</a></th><td><select aria-label="Question 2 Technical correctness" data-dimension="0" data-field="q02-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 2 Reasoning" data-dimension="1" data-field="q02-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 2 Verification" data-dimension="2" data-field="q02-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 2 Communication" data-dimension="3" data-field="q02-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 2 Ownership" data-dimension="4" data-field="q02-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 2 notes" data-field="q02-notes"></textarea></td><td><input type="checkbox" aria-label="Question 2 reviewed" data-review="q02"></td></tr><tr><th scope="row"><a href="#q03">03 · Java 21 Streams coding</a></th><td><select aria-label="Question 3 Technical correctness" data-dimension="0" data-field="q03-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 3 Reasoning" data-dimension="1" data-field="q03-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 3 Verification" data-dimension="2" data-field="q03-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 3 Communication" data-dimension="3" data-field="q03-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 3 Ownership" data-dimension="4" data-field="q03-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 3 notes" data-field="q03-notes"></textarea></td><td><input type="checkbox" aria-label="Question 3 reviewed" data-review="q03"></td></tr><tr><th scope="row"><a href="#q04">04 · Spring Boot and JPA transaction boundary</a></th><td><select aria-label="Question 4 Technical correctness" data-dimension="0" data-field="q04-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 4 Reasoning" data-dimension="1" data-field="q04-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 4 Verification" data-dimension="2" data-field="q04-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 4 Communication" data-dimension="3" data-field="q04-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 4 Ownership" data-dimension="4" data-field="q04-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 4 notes" data-field="q04-notes"></textarea></td><td><input type="checkbox" aria-label="Question 4 reviewed" data-review="q04"></td></tr><tr><th scope="row"><a href="#q05">05 · SQL debugging and billing totals</a></th><td><select aria-label="Question 5 Technical correctness" data-dimension="0" data-field="q05-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 5 Reasoning" data-dimension="1" data-field="q05-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 5 Verification" data-dimension="2" data-field="q05-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 5 Communication" data-dimension="3" data-field="q05-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 5 Ownership" data-dimension="4" data-field="q05-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 5 notes" data-field="q05-notes"></textarea></td><td><input type="checkbox" aria-label="Question 5 reviewed" data-review="q05"></td></tr><tr><th scope="row"><a href="#q06">06 · Kafka delivery and billing idempotency</a></th><td><select aria-label="Question 6 Technical correctness" data-dimension="0" data-field="q06-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 6 Reasoning" data-dimension="1" data-field="q06-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 6 Verification" data-dimension="2" data-field="q06-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 6 Communication" data-dimension="3" data-field="q06-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 6 Ownership" data-dimension="4" data-field="q06-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 6 notes" data-field="q06-notes"></textarea></td><td><input type="checkbox" aria-label="Question 6 reviewed" data-review="q06"></td></tr><tr><th scope="row"><a href="#q07">07 · Spring Security, JWT and scoped access</a></th><td><select aria-label="Question 7 Technical correctness" data-dimension="0" data-field="q07-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 7 Reasoning" data-dimension="1" data-field="q07-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 7 Verification" data-dimension="2" data-field="q07-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 7 Communication" data-dimension="3" data-field="q07-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 7 Ownership" data-dimension="4" data-field="q07-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 7 notes" data-field="q07-notes"></textarea></td><td><input type="checkbox" aria-label="Question 7 reviewed" data-review="q07"></td></tr><tr><th scope="row"><a href="#q08">08 · React and Spring booking contract</a></th><td><select aria-label="Question 8 Technical correctness" data-dimension="0" data-field="q08-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 8 Reasoning" data-dimension="1" data-field="q08-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 8 Verification" data-dimension="2" data-field="q08-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 8 Communication" data-dimension="3" data-field="q08-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 8 Ownership" data-dimension="4" data-field="q08-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 8 notes" data-field="q08-notes"></textarea></td><td><input type="checkbox" aria-label="Question 8 reviewed" data-review="q08"></td></tr><tr><th scope="row"><a href="#q09">09 · Production troubleshooting after a release</a></th><td><select aria-label="Question 9 Technical correctness" data-dimension="0" data-field="q09-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 9 Reasoning" data-dimension="1" data-field="q09-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 9 Verification" data-dimension="2" data-field="q09-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 9 Communication" data-dimension="3" data-field="q09-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 9 Ownership" data-dimension="4" data-field="q09-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 9 notes" data-field="q09-notes"></textarea></td><td><input type="checkbox" aria-label="Question 9 reviewed" data-review="q09"></td></tr><tr><th scope="row"><a href="#q10">10 · LLD for exclusive booking</a></th><td><select aria-label="Question 10 Technical correctness" data-dimension="0" data-field="q10-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 10 Reasoning" data-dimension="1" data-field="q10-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 10 Verification" data-dimension="2" data-field="q10-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 10 Communication" data-dimension="3" data-field="q10-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 10 Ownership" data-dimension="4" data-field="q10-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 10 notes" data-field="q10-notes"></textarea></td><td><input type="checkbox" aria-label="Question 10 reviewed" data-review="q10"></td></tr><tr><th scope="row"><a href="#q11">11 · HLD for DrivePulse booking</a></th><td><select aria-label="Question 11 Technical correctness" data-dimension="0" data-field="q11-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 11 Reasoning" data-dimension="1" data-field="q11-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 11 Verification" data-dimension="2" data-field="q11-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 11 Communication" data-dimension="3" data-field="q11-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 11 Ownership" data-dimension="4" data-field="q11-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 11 notes" data-field="q11-notes"></textarea></td><td><input type="checkbox" aria-label="Question 11 reviewed" data-review="q11"></td></tr><tr><th scope="row"><a href="#q12">12 · Maven, SonarQube and CI verification</a></th><td><select aria-label="Question 12 Technical correctness" data-dimension="0" data-field="q12-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 12 Reasoning" data-dimension="1" data-field="q12-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 12 Verification" data-dimension="2" data-field="q12-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 12 Communication" data-dimension="3" data-field="q12-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 12 Ownership" data-dimension="4" data-field="q12-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 12 notes" data-field="q12-notes"></textarea></td><td><input type="checkbox" aria-label="Question 12 reviewed" data-review="q12"></td></tr><tr><th scope="row"><a href="#q13">13 · Ownership from requirement to release</a></th><td><select aria-label="Question 13 Technical correctness" data-dimension="0" data-field="q13-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 13 Reasoning" data-dimension="1" data-field="q13-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 13 Verification" data-dimension="2" data-field="q13-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 13 Communication" data-dimension="3" data-field="q13-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 13 Ownership" data-dimension="4" data-field="q13-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 13 notes" data-field="q13-notes"></textarea></td><td><input type="checkbox" aria-label="Question 13 reviewed" data-review="q13"></td></tr><tr><th scope="row"><a href="#q14">14 · Delivery trade-off under a deadline</a></th><td><select aria-label="Question 14 Technical correctness" data-dimension="0" data-field="q14-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 14 Reasoning" data-dimension="1" data-field="q14-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 14 Verification" data-dimension="2" data-field="q14-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 14 Communication" data-dimension="3" data-field="q14-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 14 Ownership" data-dimension="4" data-field="q14-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 14 notes" data-field="q14-notes"></textarea></td><td><input type="checkbox" aria-label="Question 14 reviewed" data-review="q14"></td></tr><tr><th scope="row"><a href="#q15">15 · A disagreement or difficult feedback</a></th><td><select aria-label="Question 15 Technical correctness" data-dimension="0" data-field="q15-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 15 Reasoning" data-dimension="1" data-field="q15-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 15 Verification" data-dimension="2" data-field="q15-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 15 Communication" data-dimension="3" data-field="q15-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 15 Ownership" data-dimension="4" data-field="q15-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 15 notes" data-field="q15-notes"></textarea></td><td><input type="checkbox" aria-label="Question 15 reviewed" data-review="q15"></td></tr><tr><th scope="row"><a href="#q16">16 · Incident communication with incomplete facts</a></th><td><select aria-label="Question 16 Technical correctness" data-dimension="0" data-field="q16-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 16 Reasoning" data-dimension="1" data-field="q16-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 16 Verification" data-dimension="2" data-field="q16-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 16 Communication" data-dimension="3" data-field="q16-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 16 Ownership" data-dimension="4" data-field="q16-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 16 notes" data-field="q16-notes"></textarea></td><td><input type="checkbox" aria-label="Question 16 reviewed" data-review="q16"></td></tr><tr><th scope="row"><a href="#q17">17 · Prioritization under competing demands</a></th><td><select aria-label="Question 17 Technical correctness" data-dimension="0" data-field="q17-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 17 Reasoning" data-dimension="1" data-field="q17-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 17 Verification" data-dimension="2" data-field="q17-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 17 Communication" data-dimension="3" data-field="q17-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 17 Ownership" data-dimension="4" data-field="q17-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 17 notes" data-field="q17-notes"></textarea></td><td><input type="checkbox" aria-label="Question 17 reviewed" data-review="q17"></td></tr><tr><th scope="row"><a href="#q18">18 · Explain billing risk in business terms</a></th><td><select aria-label="Question 18 Technical correctness" data-dimension="0" data-field="q18-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 18 Reasoning" data-dimension="1" data-field="q18-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 18 Verification" data-dimension="2" data-field="q18-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 18 Communication" data-dimension="3" data-field="q18-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 18 Ownership" data-dimension="4" data-field="q18-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 18 notes" data-field="q18-notes"></textarea></td><td><input type="checkbox" aria-label="Question 18 reviewed" data-review="q18"></td></tr><tr><th scope="row"><a href="#q19">19 · Manage a late scope change</a></th><td><select aria-label="Question 19 Technical correctness" data-dimension="0" data-field="q19-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 19 Reasoning" data-dimension="1" data-field="q19-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 19 Verification" data-dimension="2" data-field="q19-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 19 Communication" data-dimension="3" data-field="q19-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 19 Ownership" data-dimension="4" data-field="q19-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 19 notes" data-field="q19-notes"></textarea></td><td><input type="checkbox" aria-label="Question 19 reviewed" data-review="q19"></td></tr><tr><th scope="row"><a href="#q20">20 · Communicate a release delay and recovery plan</a></th><td><select aria-label="Question 20 Technical correctness" data-dimension="0" data-field="q20-0"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 20 Reasoning" data-dimension="1" data-field="q20-1"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 20 Verification" data-dimension="2" data-field="q20-2"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 20 Communication" data-dimension="3" data-field="q20-3"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><select aria-label="Question 20 Ownership" data-dimension="4" data-field="q20-4"><option value="">—</option><option value="0">0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option></select></td><td><textarea rows="1" aria-label="Question 20 notes" data-field="q20-notes"></textarea></td><td><input type="checkbox" aria-label="Question 20 reviewed" data-review="q20"></td></tr></tbody></table></div>
+<noscript><p>Enable JavaScript or open the downloaded file in a browser to save scores and progress.</p></noscript>
+</section>
+<section class="card" id="checklist">
+<p class="eyebrow">Section 20 · Interview day</p>
+<h2>Interview-day checklist</h2>
+<p>Java Full Stack Developer · DrivePulse and Tardis · Target role at approximately five years</p>
+<button id="print-checklist" class="action" type="button">Print one-page checklist</button>
+<div class="check-grid">
+<section><h3>Before the call</h3><ul>
+<li>Check meeting link, audio, camera and screen sharing.</li>
+<li>Have your résumé open and a place to sketch.</li>
+<li>Prepare a short introduction and one contribution per project.</li>
+<li>Confirm the source of any résumé metric you plan to cite.</li>
+</ul></section>
+<section><h3>Technical round</h3><ul>
+<li>Restate the requirement, invariant and expected output.</li>
+<li>Code or query aloud. Show a happy path and a failure or boundary case.</li>
+<li>For design, name the data owner and the point where the user sees success.</li>
+<li>For troubleshooting, name the first evidence, safe mitigation and proof of recovery.</li>
+</ul></section>
+<section><h3>Managerial and client rounds</h3><ul>
+<li>Use STAR with your decision, role, evidence and result.</li>
+<li>Explain the customer impact before technical details.</li>
+<li>Say what is confirmed, who owns the response and when you will update.</li>
+<li>Give the decision owner clear options and a go/no-go condition.</li>
+</ul></section>
+<section><h3>Close and capture</h3><ul>
+<li>Ask about the role’s ownership and release expectations.</li>
+<li>Write the follow-up that made you reconsider your answer.</li>
+<li>Record one strength and your three highest-priority gaps.</li>
+<li>Choose the next drill and define its pass condition.</li>
+</ul></section>
+</div>
+</section>
+<section class="card" id="revision">
+<h3>30-minute revision plan</h3>
+<p>Use your three lowest dimension averages in order. If you have no scores yet, start with Q05, Q09 and Q20 to build a quick baseline.</p>
+<div class="table-wrap"><table class=""><thead><tr><th scope="col">Time</th><th scope="col">Drill</th><th scope="col">Exit check</th></tr></thead><tbody><tr><th scope="row">0–3 min</th><td>Use the scorecard to identify your three lowest dimension averages. Pick a question where each low score occurred.</td><td>Have three clear targets and the original evidence.</td></tr><tr><th scope="row">3–11 min</th><td>Work on your lowest dimension. Redo the question without opening the model answer.</td><td>Show one improved behavior from the rubric.</td></tr><tr><th scope="row">11–18 min</th><td>Work on the next-lowest dimension. Say your answer aloud and answer one changed condition.</td><td>Name what you would inspect or do differently.</td></tr><tr><th scope="row">18–25 min</th><td>Practise the third-lowest dimension using the matching drill in the feedback section.</td><td>Give observable evidence, a decision owner or a concrete next action as applicable.</td></tr><tr><th scope="row">25–30 min</th><td>Re-score with the same anchors and save one sentence of evidence per drill.</td><td>Record the next question to revisit and its target score.</td></tr></tbody></table></div>
+</section>
+<section class="card" id="practice">
+<h3>7-day practice plan</h3>
+<p>Keep the three original answers and their evidence. After each reattempt, log the new score and the behavior that justified it. If your lowest dimensions change, carry the new order into the remaining days.</p>
+<div class="table-wrap"><table class=""><thead><tr><th scope="col">Day</th><th scope="col">Focus</th><th scope="col">Practice and exit check</th></tr></thead><tbody><tr><th scope="row">1 · Baseline</th><td>Score a first pass</td><td>Try the three rounds. Use the scorecard to rank gaps. Pick one question per low dimension and save the clause or omission that drove the score.</td></tr><tr><th scope="row">2 · Lowest score</th><td>Fix the first gap · 30 min</td><td>Read the linked section for that question. Repeat the answer twice, then work one changed condition. Reach 3/4 on the targeted dimension.</td></tr><tr><th scope="row">3 · Second-lowest score</th><td>Fix the next gap · 30 min</td><td>Run the matching drill from Feedback. Record a concrete pass condition or a verifiable decision and reach 3/4 on that dimension.</td></tr><tr><th scope="row">4 · Third-lowest score</th><td>Fix the third gap · 30 min</td><td>Rehearse the matching question and one new follow-up. Ask a peer or use chat for a challenge. Reach 3/4 on the targeted dimension.</td></tr><tr><th scope="row">5 · Transfer</th><td>Apply the weakest skill across projects · 35 min</td><td>Move it from DrivePulse to Tardis, or the reverse. Answer one technical and one client prompt. Compare the new answers with your baseline evidence.</td></tr><tr><th scope="row">6 · Rehearsal</th><td>Run the full 90-minute mock</td><td>Retest with unfamiliar follow-ups. Score separately before reopening notes. Flag any regression below 3/4.</td></tr><tr><th scope="row">7 · Review</th><td>Close remaining gaps · 30 min</td><td>Redo the weakest two answers with the clock. Update scores and rehearse the printable checklist, including résumé claims and your incident story.</td></tr></tbody></table></div>
+</section>
+<section class="card" id="live">
+<h3>Live mock mode in chat</h3>
+<p>Return to the chat that created this guide and send <strong>Start mock interview</strong>. The interviewer will show Question 01 and wait. After your answer, it will ask one follow-up drawn from what you said and wait for your response before revealing any model answer. You will receive one strength, one improvement and a score out of 20 before the next main question.</p>
+<p>Use the 55/15/10 minute round budgets and reserve 10 minutes for feedback. The final review will quote or paraphrase evidence from your actual answers, give scores by round and dimension, name the three highest-priority gaps, and assign specific drills. Mid-interview coaching stays brief so you can practise the next question under the same conditions.</p>
+<p>For a fresh chat, attach this HTML and send the same start phrase. Record your live scores in the HTML scorecard if you want to keep them alongside your self-assessment.</p>
+</section>
+<section class="card" id="verification">
+<h3>Exercise verification</h3>
+<div class="table-wrap"><table class="compact"><thead><tr><th scope="col">Exercise</th><th scope="col">What ran</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">Q03 · Java 21 Streams</th><td>OpenJDK 21.0.13.1 source-file mode: java CompletedSlots.java</td><td>Five passing checks: ranking and filtering, fewer than three, no match, empty input and a tie at the cutoff.</td></tr><tr><th scope="row">Q05 · SQLite billing SQL</th><td>SQLite 3.55.0 through Python sqlite3, against an in-memory database</td><td>Asserted exact flawed and corrected rows, date boundaries, approved filtering, equal-duration rows and missing activity. Also asserted all-zero results after deleting both fact tables and obtained an EXPLAIN QUERY PLAN.</td></tr><tr><th scope="row">Guide structure and controls</th><td>Parsed the HTML and executed the inline JavaScript against simulated browser APIs</td><td>Checked question counts, timing, anchors, code blocks, score entry, notes, restore, review sync and button handlers. Visual browser and print output were unverified.</td></tr><tr><th scope="row">Q10–Q11 · Design and operations</th><td>Worked interview walkthroughs with proposed verification</td><td>Live Spring Boot, broker and database-concurrency tests are outside these exercises.</td></tr></tbody></table></div>
+</section>
+<section class="card" id="sources">
+<h3>Résumé, prior sections and technical references</h3>
+<p>Professional project attribution follows the Full Stack résumé. The linked sections supply the underlying explanations and longer practice. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-d073744ce8a88191ba8e888edf1cd062_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Anand_Full_Stack_Resume.pdf</a></p>
+<details><summary>Sections 01–19</summary><ol class="sources"><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-2e25ecb307ec8191bd3fbb10ea5c3d7d_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 01 · Introduction, Résumé &amp; Projects</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-c90d231524b881918220635e10831108_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 02 · Core Java</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-dc92edfd94788191b0c17379d1534f3a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 03 · Spring Boot, Spring MVC, Hibernate &amp; JPA</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-7621c0289be081919ea6cbc298988ace_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 04 · Microservices &amp; Distributed Systems</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-10cb9f76a1308191be034346ddb7d962_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 05 · Kafka, RabbitMQ &amp; Redis</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-e326dedb67488191abec6ddf62919071_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 06 · SQL, MySQL &amp; PostgreSQL</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-2078efe0759c819181faa45f72fce314_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 07 · Spring Security, OAuth2, JWT &amp; Keycloak</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-f7d42a56c1e48191a6511a241a26395e_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 08 · AWS, Docker &amp; CI/CD</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-887c23f9f4088191a7ada4cc378a718f_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 09 · React.js &amp; GenAI</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-8b1539a076608191b82b7d74e1db773c_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 10 · Java Coding, Streams &amp; SQL Coding</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-3770e7973ae88191902a583babe69a0f_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 11 · Production Troubleshooting</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-9ff7d32fe684819195f2dfb83fa3abba_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 12 · Managerial, Behavioral &amp; Client Questions</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-ce9f5b8e61ec8191a44d4abec3090a5a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 13 · Git, GitHub &amp; Version Control</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-a1ab58b8a0e481919231f339e72ddbea_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 14 · JUnit 5, Mockito &amp; Integration Testing</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-8e6c7f2f09b88191936bf39bfbcba261_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 15 · Design Patterns, SOLID &amp; Clean Code</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-f7e8570388a4819191c375aedad6abd7_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 16 · Docker &amp; Kubernetes Advanced Scenarios</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-5366bc0edfc08191a294da311f4ece7e_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 17 · Low-Level Design</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-1000df30ae90819197dc2ccba78a0e59_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 18 · High-Level Design</a></li><li><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-0b2994f8e7948191a755f6444b8105ef_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 19 · Maven, SonarQube &amp; Code Quality</a></li></ol></details>
+<details><summary>Technical references</summary><ul class="sources">
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html">Java 21 ConcurrentHashMap</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/stream/Stream.html">Java 21 Stream API</a></li>
+<li><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html">Spring transaction annotations</a></li>
+<li><a href="https://www.sqlite.org/eqp.html">SQLite EXPLAIN QUERY PLAN</a></li>
+<li><a href="https://docs.spring.io/spring-security/reference/servlet/oauth2/resource-server/jwt.html">Spring Security JWT resource server</a></li>
+<li><a href="https://react.dev/learn/synchronizing-with-effects">React effect cleanup</a></li>
+<li><a href="https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle">Maven build lifecycle</a></li>
+<li><a href="https://maven.apache.org/surefire/maven-failsafe-plugin/">Maven Failsafe</a></li>
+<li><a href="https://docs.sonarsource.com/sonarqube-community-build/analyzing-source-code/ci-integration/overview">SonarQube quality gate in CI</a></li>
+</ul></details>
+</section>
+<footer class="small"><a href="#top">Back to overview ↑</a></footer>
+</main></div><script>"use strict";
+
+const key = "interview-preparation.section20.v1";
+const restore = () => {
+    try {
+        const data = JSON.parse(localStorage.getItem(key) || "{}");
+        return data && typeof data === "object" && !Array.isArray(data) ? data : {};
+    } catch {
+        return {};
+    }
+};
+const values = restore();
+const scoreFields = [...document.querySelectorAll("[data-dimension]")];
+const checkboxes = [...document.querySelectorAll(".question input[data-review]")];
+const storageNote = document.querySelector("#storage-status");
+const meter = document.querySelector("#question-meter");
+const meterLabel = document.querySelector("#question-progress");
+const summary = document.querySelector("#score-summary");
+const gaps = document.querySelector("#live-gaps");
+const dimensions = [
+    { name: "Technical correctness", drill: "Redo Q3 or Q5 from scratch and check every expected result." },
+    { name: "Reasoning", drill: "Redo Q10 or Q11. Defend the boundary and say what evidence would change it." },
+    { name: "Verification", drill: "Rehearse Q9 or Q12 with a failing signal, a smoke test and a recovery criterion." },
+    { name: "Communication", drill: "Record Q18 or Q20 and check that impact, decision and next update are clear." },
+    { name: "Ownership", drill: "Fill in Q13 or Q17 with your actions, a decision owner and a verified outcome." }
+];
+
+function review(id, checked) {
+    document.querySelectorAll(`[data-review="${id}"]`).forEach(box => { box.checked = checked; });
+    document.getElementById(id).classList.toggle("is-reviewed", checked);
+    document.querySelector(`[data-toc="${id}"]`).toggleAttribute("data-reviewed", checked);
+}
+
+function updateProgress() {
+    const count = checkboxes.filter(box => box.checked).length;
+    meter.value = count;
+    meterLabel.textContent = `${count} of ${checkboxes.length} questions reviewed`;
+}
+
+function band(score) {
+    if (score >= 85) return "Strong readiness";
+    if (score >= 70) return "Interview-ready with targeted practice";
+    if (score >= 55) return "Developing";
+    return "Rebuild foundations";
+}
+
+function updateScores() {
+    const stats = dimensions.map(dimension => ({ ...dimension, count: 0, total: 0 }));
+    for (const field of scoreFields) {
+        if (field.value === "") continue;
+        const stat = stats[Number(field.dataset.dimension)];
+        stat.count += 1;
+        stat.total += Number(field.value);
+    }
+    const count = stats.reduce((sum, stat) => sum + stat.count, 0);
+    const points = stats.reduce((sum, stat) => sum + stat.total, 0);
+    if (count) {
+        const score = points * 100 / (count * 4);
+        summary.textContent = `${count}/${scoreFields.length} ratings entered. ${score.toFixed(1)}%. ${count === scoreFields.length ? band(score) : "Provisional score from entered ratings"}.`;
+    } else {
+        summary.textContent = "0/100 ratings entered. Enter a score after answering a question.";
+    }
+    const ranked = stats.filter(stat => stat.count)
+        .sort((a, b) => a.total / a.count - b.total / b.count)
+        .slice(0, 3);
+    gaps.replaceChildren();
+    const lines = ranked.length
+        ? ranked.map(stat => `${stat.name} · ${(stat.total / stat.count).toFixed(2)}/4 across ${stat.count} ratings. ${stat.drill}`)
+        : ["After you enter ratings, use your three lowest dimension averages here."];
+    for (const line of lines) {
+        const item = document.createElement("li");
+        item.textContent = line;
+        gaps.append(item);
+    }
+}
+
+function save() {
+    try {
+        localStorage.setItem(key, JSON.stringify(values));
+        storageNote.textContent = "Saved in this browser. Reopen the same file from the same location to resume.";
+    } catch {
+        storageNote.textContent = "Browser storage is unavailable. Scores, notes and progress last for this session.";
+    }
+}
+
+for (const box of checkboxes) review(box.dataset.review, values[box.dataset.review] === true);
+for (const field of document.querySelectorAll("[data-field]")) {
+    const stored = values[field.dataset.field];
+    if (typeof stored === "string") field.value = stored;
+}
+try {
+    const probe = key + ".probe";
+    localStorage.setItem(probe, "1");
+    localStorage.removeItem(probe);
+} catch {
+    storageNote.textContent = "Browser storage is unavailable. Scores, notes and progress last for this session.";
+}
+updateProgress();
+updateScores();
+
+document.addEventListener("change", event => {
+    const box = event.target;
+    if (!box.matches("input[data-review]")) return;
+    values[box.dataset.review] = box.checked;
+    review(box.dataset.review, box.checked);
+    updateProgress();
+    save();
+});
+document.querySelector("#scorecard").addEventListener("input", event => {
+    const field = event.target;
+    if (!field.matches("[data-field]")) return;
+    values[field.dataset.field] = field.value;
+    if (field.matches("[data-dimension]")) updateScores();
+    save();
+});
+
+async function copyCode(button) {
+    const code = button.closest(".code-wrap").querySelector("code");
+    const status = button.parentElement.querySelector("[role=status]");
+    try {
+        if (!navigator.clipboard) throw new Error("Clipboard unavailable");
+        await navigator.clipboard.writeText(code.textContent);
+    } catch {
+        const buffer = document.createElement("textarea");
+        buffer.className = "copy-buffer";
+        buffer.value = code.textContent;
+        buffer.readOnly = true;
+        document.body.append(buffer);
+        buffer.select();
+        let copied = false;
+        try {
+            copied = document.execCommand("copy");
+        } catch {
+            copied = false;
+        } finally {
+            buffer.remove();
+            button.focus({ preventScroll: true });
+        }
+        if (!copied) {
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            status.textContent = "Code selected. Press Ctrl+C or Cmd+C.";
+            return;
+        }
+    }
+    status.textContent = "Copied";
+}
+for (const button of document.querySelectorAll("[data-copy]")) {
+    button.addEventListener("click", () => copyCode(button));
+}
+document.querySelector("#print-checklist").addEventListener("click", () => window.print());
+
+function showCurrentQuestion() {
+    const active = document.querySelector('.sidebar a[aria-current="location"]');
+    if (active) active.removeAttribute("aria-current");
+    const match = /^#q\d{2}$/.exec(location.hash);
+    if (!match) return;
+    const link = document.querySelector(`.sidebar a[href="${match[0]}"]`);
+    if (link) {
+        link.closest("details").open = true;
+        link.setAttribute("aria-current", "location");
+    }
+}
+window.addEventListener("hashchange", showCurrentQuestion);
+showCurrentQuestion();
+</script></body></html>

@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Twenty interview questions, Git command examples, and five hands-on labs for Java developers.">
+<title>Section 13 · Git, GitHub &amp; Version Control Interview Guide</title>
+<style>
+:root{color-scheme:light;--ink:#182f28;--body:#253c32;--muted:#4b6559;--accent:#17664f;--strong:#103e32;--line:#cbded4;--paper:#fff;--wash:#f4f8f6;--sidebar:#eaf3ee;--code:#142722}
+*{box-sizing:border-box}
+html{scroll-padding-top:1.1rem}
+body{margin:0;background:var(--wash);color:var(--body);font:1rem/1.62 "Segoe UI",system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:.18em}
+a:hover{color:var(--strong)}
+:focus-visible{outline:3px solid #178569;outline-offset:3px}
+h1,h2,h3{font-family:Georgia,serif;color:var(--ink);line-height:1.18;text-wrap:balance}
+h1{font-size:clamp(2.25rem,5vw,4rem);letter-spacing:-.044em;margin:.3rem 0 .85rem}
+h2{font-size:clamp(1.6rem,3vw,2.25rem);margin:0 0 1rem}
+h3{font-size:clamp(1.3rem,2.65vw,1.77rem);margin:0 0 .8rem}
+h4{font-size:1rem;color:var(--strong);margin:0 0 .45rem}
+p{margin:.4rem 0 .85rem}
+p:last-child{margin-bottom:0}
+summary{cursor:pointer;color:var(--strong);font-weight:650}
+button{font:inherit;cursor:pointer}
+.skip{position:absolute;top:-9rem;left:1rem;z-index:10;background:white;padding:.7rem}
+.skip:focus{top:.5rem}
+.shell{display:grid;grid-template-columns:17.5rem minmax(0,1fr);max-width:94rem;margin:auto;min-height:100vh}
+.sidebar{position:sticky;top:0;max-height:100vh;align-self:start;overflow-y:auto;padding:1.25rem 1rem 1.5rem;background:var(--sidebar);border-right:1px solid var(--line)}
+.contents{margin-top:1rem}
+.contents>summary{font-size:1.02rem}
+.nav-home{display:inline-block;font-weight:750}
+.sidebar details details{border-top:1px solid var(--line);padding:.55rem 0 .16rem;margin-top:.45rem}
+.sidebar nav li{margin:.28rem 0;line-height:1.35}
+.sidebar ol,.sidebar ul{padding-left:1.5rem;font-size:.88rem;margin:.55rem 0 .45rem}
+.sidebar a[aria-current=location]{font-weight:750;text-decoration-thickness:2px}
+.side-progress{margin:.75rem 0;font-size:.83rem;color:var(--muted)}
+progress{display:block;width:100%;accent-color:var(--accent)}
+main{min-width:0;padding:clamp(1rem,4vw,3rem);max-width:76rem}
+.intro{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:.85rem;padding:clamp(1.1rem,4vw,2.8rem);margin-bottom:2.25rem}
+.eyebrow{color:var(--accent);font-weight:700;font-size:.9rem;margin:0}
+.subtitle{font-size:1.08rem;color:var(--muted)}
+.context{border-top:1px solid var(--line);margin-top:1.15rem;padding-top:.9rem;font-size:.94rem}
+.quick-links{display:flex;flex-wrap:wrap;gap:.4rem .65rem;margin-top:1.15rem}
+.quick-links a,.action{padding:.3rem .72rem;border:1px solid #a5c6b8;background:#edf6f1;border-radius:.42rem;color:var(--strong);font-weight:650}
+.part{margin-bottom:2.35rem}
+.part>h2,.revision>h2{border-top:3px solid var(--accent);padding-top:.75rem;margin-top:.3rem}
+.card,.revision-panel{background:var(--paper);border:1px solid var(--line);border-radius:.85rem;margin:0 0 1.25rem;padding:clamp(1rem,3.25vw,2rem);overflow-wrap:anywhere}
+.qid{color:var(--accent);font-weight:750;font-size:.85rem;margin:0 0 .3rem}
+.answer{margin:1rem 0;padding:.85rem 1rem;background:#edf6f1;border-left:4px solid var(--accent);border-radius:0 .5rem .5rem 0}
+.practice{border:1px solid var(--line);background:#f8fbf9;border-radius:.5rem;padding:.75rem .9rem;margin:1rem 0}
+.follow-heading{margin:1.05rem 0 .35rem}
+.follow{border-top:1px solid var(--line);padding:.57rem 0}
+.follow p{padding:.3rem 0 0;margin:0}
+.mistake{background:#fdf6e8;border:1px solid #ead9b1;border-radius:.4rem;padding:.58rem .75rem;margin:.7rem 0}
+.refs{font-size:.82rem;color:var(--muted);margin:.7rem 0}
+.article-nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.55rem 1rem;border-top:1px solid var(--line);padding-top:.7rem;margin-top:.8rem;font-size:.88rem}
+.mark,.check{display:flex;align-items:baseline;gap:.48rem;cursor:pointer}
+.mark input,.check input{accent-color:var(--accent);flex:none;width:1.05rem;height:1.05rem}
+.check{border-top:1px solid var(--line);padding:.48rem 0}
+.check:has(input:checked){background:#edf6f1}
+.code-box{margin:.65rem 0 .85rem;border:1px solid #21463a;border-radius:.45rem;overflow:hidden}
+.code-bar{display:flex;justify-content:space-between;align-items:center;gap:.5rem;background:#26483c;color:#ecfff5;padding:.28rem .58rem .28rem .77rem;font-size:.8rem}
+.code-tools{display:flex;align-items:center;gap:.6rem}
+.copy{background:#305c4c;border:1px solid #8bb5a3;border-radius:.28rem;color:white;font-weight:650;padding:.14rem .5rem}
+pre{margin:0;background:var(--code);color:#e7f7ee;padding:.78rem .88rem;overflow-x:auto;white-space:pre;font-size:.83rem;line-height:1.57}
+code{font-family:Consolas,"Liberation Mono",monospace}
+:not(pre)>code{font-size:.89em;border-radius:.2rem;background:#eaf2ed;color:#1c4335;padding:.04rem .23rem}
+.table-wrap{overflow-x:auto;margin:.7rem 0 .9rem}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.45}
+th,td{border:1px solid var(--line);padding:.48rem .62rem;text-align:left;vertical-align:top}
+thead th{background:var(--sidebar);color:var(--strong)}
+tbody tr:nth-child(even){background:#f7fbf9}
+.cheat code{display:inline;overflow-wrap:anywhere}
+.lab{margin:1.3rem 0 1.5rem;padding-top:1.05rem;border-top:1px solid var(--line)}
+.lab h4{font-size:1.05rem}
+.lab dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.24rem .75rem;margin:.45rem 0 .75rem}
+.lab dt{font-weight:700;color:var(--strong)}
+.lab dd{margin:0}
+.rapid details{padding:.45rem 0;border-top:1px solid var(--line)}
+.rapid p{margin:.25rem 0}
+.rapid ol{padding-left:1.25rem}
+.rank{columns:2;column-gap:2.5rem;padding-left:1.6rem}
+.rank li{break-inside:avoid;margin:0 0 .5rem}
+.muted{color:var(--muted);font-size:.9rem}
+.cheat-actions{display:flex;justify-content:flex-end}
+.check-actions{margin-top:1rem}
+@media(max-width:800px){
+  .shell{display:block}
+  .sidebar{position:static;max-height:none;border-right:0;border-bottom:1px solid var(--line)}
+  .sidebar nav{max-height:13rem;overflow:auto}
+  main{padding:.85rem}
+  .rank{columns:1}
+  .table-wrap table{min-width:32rem}
+  .lab dl{display:block}
+  .lab dd{margin-bottom:.45rem}
+}
+@media print{
+  @page{margin:12mm}
+  .sidebar,.skip,.quick-links,.article-nav,.copy,.code-tools,.action{display:none!important}
+  body,main,.shell{display:block;background:white;padding:0;font-size:10pt;max-width:none}
+  .intro,.card,.revision-panel{border:0;margin:0 0 .65rem;padding:0}
+  .card,.lab{break-before:auto}
+  .part,.revision{margin:.6rem 0}
+  h2,h3,h4{break-after:avoid}
+  pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#172a20;background:#f7f8f7;font-size:8pt}
+  .code-box{border-color:#b7c8be}
+  .code-bar{color:#182f28;background:#ebf3ee}
+  table{font-size:8.5pt;min-width:0!important}
+  th,td{padding:.28rem .42rem}
+  tbody tr{break-inside:avoid}
+  #cheat{break-before:page;break-after:page}
+  body.print-cheat main>:not(.revision),body.print-cheat .revision>:not(#cheat){display:none!important}
+  body.print-cheat #cheat{break-before:auto;break-after:auto}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#q1">Skip to Question 1</a>
+<div class="shell">
+<aside class="sidebar"><a class="nav-home" href="#top">Section 13</a><div class="side-progress"><label id="review-count" for="review-progress">0 of 20 questions reviewed</label><progress id="review-progress" value="0" max="20"></progress></div><details class="contents" open><summary>Table of contents</summary><nav aria-label="Guide contents"><details open><summary>Part A · Git Fundamentals and Daily Workflow</summary><ol start="1"><li><a href="#q1">Index, history and HEAD</a></li><li><a href="#q2">Branches, remotes and upstreams</a></li><li><a href="#q3">Fetch, pull and divergence</a></li><li><a href="#q4">Inspect before committing</a></li><li><a href="#q5">Stash and untracked work</a></li></ol></details><details open><summary>Part B · Branching, Integration and Conflicts</summary><ol start="6"><li><a href="#q6">Fast-forward, merge or rebase</a></li><li><a href="#q7">Resolve a Java merge conflict</a></li><li><a href="#q8">Recover a paused rebase</a></li><li><a href="#q9">Backport with cherry-pick</a></li><li><a href="#q10">GitHub merge options</a></li></ol></details><details open><summary>Part C · Undo, Recovery and Diagnosis</summary><ol start="11"><li><a href="#q11">Restore, reset or revert</a></li><li><a href="#q12">Commit on the wrong branch</a></li><li><a href="#q13">Recover with reflog</a></li><li><a href="#q14">Amend, split and publish safely</a></li><li><a href="#q15">Bisect a Java regression</a></li></ol></details><details open><summary>Part D · GitHub Collaboration and Releases</summary><ol start="16"><li><a href="#q16">Pull request to merge</a></li><li><a href="#q17">Read access and branch protection</a></li><li><a href="#q18">Annotated tags and release traceability</a></li><li><a href="#q19">Revert a broken DrivePulse merge</a></li><li><a href="#q20">Release and forward-port a Tardis hotfix</a></li></ol></details><details open><summary>Final revision</summary><ul><li><a href="#cheat">One-page command cheat sheet</a></li><li><a href="#undo">Restore, reset, revert and reflog</a></li><li><a href="#integration">Merge, rebase, squash and cherry-pick</a></li><li><a href="#labs">Five hands-on labs</a></li><li><a href="#rapid">15 rapid-fire questions</a></li><li><a href="#ranking">Priority ranking</a></li><li><a href="#plan">30-minute revision plan</a></li><li><a href="#checklist">Review checklist</a></li></ul></details></nav></details></aside>
+<main id="top">
+<header class="intro">
+<p class="eyebrow">Interview Preparation · Section 13</p>
+<h1>Git, GitHub &amp; Version Control</h1>
+<p class="subtitle">20 interview answers to practise in 60–90 seconds, plus five local labs for recovery, collaboration and releases.</p>
+<div class="context">
+<p><strong>Resume context.</strong> Over four years as a Java Full Stack Developer at GlobalLogic India, with Java and Spring Boot as your strongest areas. Your Full Stack resume lists Git, GitHub and CI/CD, names GitHub in the Tardis stack, and describes deployment on GCP with Docker and CI/CD. Use only verified personal examples when discussing who reviewed, configured or approved a release.</p>
+<p><strong>Hypothetical practice.</strong> DrivePulse test-drive booking and Tardis attendance and billing are resume-supported project contexts. All sample repositories, branch names, commands, policies, reviews and incidents in this section are hypothetical. Connect Q07 and Q19 to the Spring Boot and incident reasoning in Sections 03 and 11, Q16 and Q18 to the CI/CD workflow in Section 08, and Q19 and Q20 to stakeholder communication in Section 12.</p>
+<p><strong>Read each command from its starting state.</strong> Inspection reads existing information. Fetch changes local remote-tracking refs. Add, switch, commit and recovery commands change local state. Push and GitHub merge can change remote refs. Review the starting state and verify the result before advancing.</p>
+</div>
+<nav class="quick-links" aria-label="Quick links">
+<a href="#part-a">Start questions</a><a href="#cheat">Cheat sheet</a><a href="#labs">Hands-on labs</a><a href="#plan">30-minute plan</a><a href="#checklist">Review checklist</a>
+</nav>
+</header>
+<section class="part" id="part-a"><h2>Part A · Git Fundamentals and Daily Workflow</h2><article class="card question" id="q1" aria-labelledby="question-1">
+<p class="qid">Question 01</p><h3 id="question-1">Explain the working tree, staging area, commit history and HEAD. What changes when you add and commit?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I picture three snapshots while I work. The working tree is where I edit files. The index, also called the staging area, holds the snapshot I am preparing to commit. The latest commit holds the last recorded snapshot, and its parents connect it to earlier history. HEAD normally points to my current branch, and that branch points to a commit. If I check out a commit directly, HEAD points to the commit itself and is detached.</p>
+<p>When I run git add for a file, Git updates its index entry with the file content at that moment. If I edit it again, the later edits stay in the working tree until I stage them. A regular git commit records the index and advances the current branch locally. On a Java change, I check both diffs so I can explain exactly which version of the file is in the commit. Nothing is published until a push or another remote-side action publishes it.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> The hypothetical feature branch feature/booking has one unstaged change to BookingService.java at the repository root and an otherwise clean index.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git status --short
+git add -- BookingService.java
+git diff --staged -- BookingService.java
+git commit -m &quot;Validate booking request&quot;
+git show --stat HEAD</code></pre></div>
+<p><strong>Effect and verification.</strong> Status, diff and show inspect. Add changes the index. Commit advances the local branch and records the staged snapshot. Show should list the new commit and BookingService.java.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>What would you check if the same file appears staged and unstaged?</summary><p>I&#x27;d compare git diff and git diff --staged for the file. Two versions differ from the index in two separate comparisons.</p></details>
+<details class="follow"><summary>What would you inspect after committing with detached HEAD?</summary><p>I&#x27;d use git status and git log -1. If the commit should survive switching away, I&#x27;d anchor it immediately with git branch rescue HEAD.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Assuming a later edit was included simply because the file was staged earlier.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git">git</a> · <a href="https://git-scm.com/docs/git-add">git-add</a> · <a href="https://git-scm.com/docs/git-commit">git-commit</a></p>
+<nav class="article-nav" aria-label="Question 1 navigation"><a href="#top">← Contents</a><label class="mark"><input type="checkbox" id="review-1" data-question> Mark reviewed</label><a href="#q2">Q02 →</a></nav></article>
+<article class="card question" id="q2" aria-labelledby="question-2">
+<p class="qid">Question 02</p><h3 id="question-2">How do local branches, remotes, remote-tracking branches and upstream tracking work?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I describe a local branch as a movable ref. It advances when I commit or integrate work on it. A remote is a named configuration for another repository, including its URLs and ref mappings. Origin is the conventional name for the remote created when I clone. A remote-tracking ref such as origin/main is a local record of a remote branch as last observed by Git. I fetch before relying on it for a decision.</p>
+<p>An upstream is the relationship configured for a particular local branch. It tells status and branch listings which branch to compare against and supplies the usual default source for pull. I look at git branch -vv to see that relationship and git remote -v to see the remotes. When I create a local branch to work on an existing remote feature, I can set tracking explicitly. For a new remote branch, I usually publish it with git push -u, which also sets its upstream on success.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> After fetching origin, the remote-tracking ref origin/feature/booking exists. The local branch feature/booking does not exist and the working tree is clean.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git remote -v
+git switch --track origin/feature/booking
+git branch -vv</code></pre></div>
+<p><strong>Effect and verification.</strong> Remote and branch listings inspect. Switch creates and checks out the local branch, updates the index and working tree as needed, and configures its upstream. Branch output should show [origin/feature/booking]. Nothing is pushed.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>What would you inspect before using a plain git push?</summary><p>I&#x27;d check the current upstream with git branch -vv and inspect push.default and the configured push remote. I&#x27;d name the remote and ref explicitly if the destination matters.</p></details>
+<details class="follow"><summary>Why could status say up to date while GitHub shows a new commit?</summary><p>I’d check when I last fetched and verify the configured remote. Status compares to my local record.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Treating origin/main as a live query to the GitHub server.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-branch">git-branch</a> · <a href="https://git-scm.com/docs/git-fetch">git-fetch</a> · <a href="https://git-scm.com/docs/git-switch">git-switch</a> · <a href="https://git-scm.com/docs/git-push">git-push</a></p>
+<nav class="article-nav" aria-label="Question 2 navigation"><a href="#q1">← Q01</a><label class="mark"><input type="checkbox" id="review-2" data-question> Mark reviewed</label><a href="#q3">Q03 →</a></nav></article>
+<article class="card question" id="q3" aria-labelledby="question-3">
+<p class="qid">Question 03</p><h3 id="question-3">What is the difference between fetch and pull, and how do you handle branch divergence?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I fetch when I want to inspect changes before committing to an integration strategy. Fetch downloads objects and normally refreshes remote-tracking refs. My checked-out branch and working files stay where they were. Pull fetches and then attempts to integrate into the current branch. I spell out the integration option because configuration and Git versions can affect what a plain pull does.</p>
+<p>If status reports that my branch is both ahead and behind, I check my branch and upstream and review the commits on both sides. The ahead commits might be work I need to preserve or work I accidentally did on main. With a clean branch that is simply behind, I can use a fast-forward-only update. When a private feature genuinely diverges, I can rebase after reviewing my commits. On a shared feature, I coordinate a merge or follow the team&#x27;s policy. I verify the history and run relevant tests after integration.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> In the hypothetical clone, local main tracks origin/main. The working tree is clean. Fetch first, then choose the final command only if your branch is simply behind.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git fetch origin
+git status -sb
+git log --left-right --graph --oneline &#x27;HEAD...@{upstream}&#x27;
+# Run only when the branch can fast-forward
+git merge --ff-only &#x27;@{upstream}&#x27;</code></pre></div>
+<p><strong>Effect and verification.</strong> Fetch updates local remote-tracking refs. Status and log inspect the relationship, with &lt; marking HEAD-only and &gt; upstream-only commits. A successful fast-forward updates the local branch, index and files without a merge commit. Verify with status and the graph. Nothing is published.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>Both sides have commits. What do you inspect before rebasing?</summary><p>I&#x27;d read the left-side commits, confirm whether anyone has based work on them, and inspect upstream dependencies and team policy.</p></details>
+<details class="follow"><summary>Will git pull --ff-only leave everything untouched if it refuses?</summary><p>I&#x27;d expect the checked-out tip to stay put on divergence. Its fetch step can still refresh remote-tracking refs.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Running an implicit pull while unsure why local main has extra commits.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-fetch">git-fetch</a> · <a href="https://git-scm.com/docs/git-pull">git-pull</a> · <a href="https://git-scm.com/docs/git-log">git-log</a> · <a href="https://git-scm.com/docs/git-merge">git-merge</a> · <a href="https://git-scm.com/docs/git-rebase">git-rebase</a></p>
+<nav class="article-nav" aria-label="Question 3 navigation"><a href="#q2">← Q02</a><label class="mark"><input type="checkbox" id="review-3" data-question> Mark reviewed</label><a href="#q4">Q04 →</a></nav></article>
+<article class="card question" id="q4" aria-labelledby="question-4">
+<p class="qid">Question 04</p><h3 id="question-4">How do you review changes with status, diff, log and show before committing?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I start with git status --short --branch so I can see where I am and spot staged, unstaged and untracked files. Then I run git diff to see tracked changes in the working tree relative to the index. I run git diff --staged to see the proposed commit relative to HEAD. When a file has both kinds of changes, I review both versions. I open new untracked files separately because a plain diff does not display their content.</p>
+<p>I use a short git log to see the recent changes and choose a consistent commit message. I use git show to read a specific commit with its patch, for example when an existing change explains why a test must stay. Before committing Java code, I confirm the staged patch includes the intended test and excludes unrelated config or generated files. After committing, I inspect git show HEAD and check status for edits I deliberately left out.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> The hypothetical feature branch has staged and unstaged tracked edits plus one new test file.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git status --short --branch
+git diff
+git diff --staged
+git log -5 --oneline
+git show HEAD</code></pre></div>
+<p><strong>Effect and verification.</strong> All five commands inspect Git state. Read the two diff baselines separately, open the untracked test directly, and inspect the current commit for context.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>A plain git diff is empty. What do you check?</summary><p>I&#x27;d check git status and git diff --staged. A change can already be staged or exist only as an untracked file.</p></details>
+<details class="follow"><summary>How do you review just one file in the proposed commit?</summary><p>I&#x27;d run git diff --staged -- BookingService.java and check the related staged test in the same way.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Reviewing only the working-tree diff and missing an unrelated staged change.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-status">git-status</a> · <a href="https://git-scm.com/docs/git-diff">git-diff</a> · <a href="https://git-scm.com/docs/git-log">git-log</a> · <a href="https://git-scm.com/docs/git-show">git-show</a></p>
+<nav class="article-nav" aria-label="Question 4 navigation"><a href="#q3">← Q03</a><label class="mark"><input type="checkbox" id="review-4" data-question> Mark reviewed</label><a href="#q5">Q05 →</a></nav></article>
+<article class="card question" id="q5" aria-labelledby="question-5">
+<p class="qid">Question 05</p><h3 id="question-5">How do you switch tasks with uncommitted changes and handle a stash conflict?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>When I receive an urgent task, I check what is staged, unstaged and untracked before switching. If the current work is still a rough draft, I can stash it with a name. By default a stash saves tracked edits, including staged changes. I add -u when I need to include an untracked Java test. Ignored files require -a, and I check what that would collect first. For a longer parallel task, a separate worktree lets me keep the original context open.</p>
+<p>When I return, I check my branch and the stash entry. I prefer apply because the entry stays available until I have verified the files. If staging matters, I can try apply --index. If there is a conflict, I inspect status and resolve the business behavior in the files, stage the resolutions and rerun the relevant tests. I drop the correct entry only after my work is safely recovered.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> The hypothetical feature/booking branch has tracked edits and an untracked test. main already exists. Complete the separate urgent task with a clean working tree before running the return block.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git status --short
+git stash push -u -m &quot;WIP booking validation&quot;
+git stash list
+git switch main</code></pre></div>
+<div class="code-box"><div class="code-bar"><span>Follow-on or alternative · see starting state and comments</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git switch feature/booking
+git stash list
+git stash show --stat --include-untracked &#x27;stash@{0}&#x27;
+# Confirm the selected entry before applying
+git stash apply &#x27;stash@{0}&#x27;
+git status --short</code></pre></div>
+<p><strong>Effect and verification.</strong> Stash saves a local entry and clears the selected changes from the working tree and index. Switch changes the checkout. Apply restores files locally, possibly with conflicts and without reinstating the original staging by default. Compare both diffs, resolve and test, then explicitly drop the verified entry. Nothing is published.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>Apply conflicts and you want a clean retry. What would you inspect?</summary><p>I&#x27;d check which edits predated apply and whether the stash remains. If needed I&#x27;d recover from its original base in a clean checkout with git stash branch after protecting the current files.</p></details>
+<details class="follow"><summary>What happens if pop conflicts?</summary><p>I&#x27;d inspect status and the stash list. On a failed application with conflicts, the entry remains available.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Dropping the stash immediately or forgetting to include an untracked test.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-stash">git-stash</a> · <a href="https://git-scm.com/docs/git-switch">git-switch</a> · <a href="https://git-scm.com/docs/git-worktree">git-worktree</a></p>
+<nav class="article-nav" aria-label="Question 5 navigation"><a href="#q4">← Q04</a><label class="mark"><input type="checkbox" id="review-5" data-question> Mark reviewed</label><a href="#q6">Q06 →</a></nav></article></section>
+<section class="part" id="part-b"><h2>Part B · Branching, Integration and Conflicts</h2><article class="card question" id="q6" aria-labelledby="question-6">
+<p class="qid">Question 06</p><h3 id="question-6">How do fast-forward merges, merge commits and rebase differ, and how do you choose?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>If my current branch is an ancestor of the branch I am integrating, a fast-forward can move my branch ref to the newer tip. The existing commits and their IDs are preserved. If the branches diverged, a normal merge combines the histories using a merge commit with both tips as parents. Some teams use a merge commit even when a fast-forward is possible so that the integration point stays visible.</p>
+<p>Rebase takes the commits unique to my branch and reapplies them on a new base. Replayed commits generally get new IDs. I choose it for a private feature when a linear series makes review easier, and I check the resulting patch with range-diff and tests. If other people already use the feature branch, I normally integrate the base with a merge so their existing commits and refs still make sense. I also check repository policy because the team may require linear history on the target branch.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> Start on hypothetical feature/booking with a clean tree after fetching origin. The feature and origin/main have diverged and the feature commits are private. These are alternatives.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code># Private feature alternative
+git rebase origin/main
+git log --oneline --graph --decorate -12</code></pre></div>
+<div class="code-box"><div class="code-bar"><span>Follow-on or alternative · see starting state and comments</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code># Shared feature alternative from the original starting state
+git merge origin/main
+git log --oneline --graph --decorate -12</code></pre></div>
+<p><strong>Effect and verification.</strong> Each operation changes the local branch on success and can stop for conflicts. Rebase leaves the feature commits replayed above origin/main. Merge on diverged tips preserves prior IDs and adds a merge commit. Review the graph and diff, then run tests. Publishing is a separate step.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>How would you require a fast-forward?</summary><p>I&#x27;d check the ancestry and run git merge --ff-only with the intended ref. Git refuses if it would need a merge commit.</p></details>
+<details class="follow"><summary>When would you use --no-ff?</summary><p>I&#x27;d use it when the chosen workflow wants a visible integration point and the repository permits merge commits.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Rebasing a branch teammates are already building on without coordinating.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-merge">git-merge</a> · <a href="https://git-scm.com/docs/git-rebase">git-rebase</a> · <a href="https://git-scm.com/docs/git-range-diff">git-range-diff</a></p>
+<nav class="article-nav" aria-label="Question 6 navigation"><a href="#q5">← Q05</a><label class="mark"><input type="checkbox" id="review-6" data-question> Mark reviewed</label><a href="#q7">Q07 →</a></nav></article>
+<article class="card question" id="q7" aria-labelledby="question-7">
+<p class="qid">Question 07</p><h3 id="question-7">How would you resolve a Spring Boot service conflict when two changes alter the same business rule?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I start with git status to confirm which paths are unmerged. I look at the common ancestor and both sides, then read the pull request context or acceptance criteria to understand the two intentions. In a hypothetical DrivePulse example, one change checks whether a test-drive slot is open while another protects an already booked slot from a duplicate request. I check with the rule owner if the required order or API response is unclear.</p>
+<p>I edit the service to enforce the agreed rule and preserve the intended transaction behavior. I remove the conflict markers and review the staged resolution. I run focused tests for an available slot, an unavailable slot and a duplicate request. If persistence or locking changed, I also run a database-backed concurrent booking test and check the booking response contract. Once the tests pass, I complete the merge, inspect its parents and confirm the repository is clean.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> Hypothetical feature/booking is in a normal two-parent merge, paused on BookingService.java. The service and test path examples assume a Maven wrapper and the named unit test.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git status --short
+git diff -- BookingService.java
+git show :1:BookingService.java
+git show :2:BookingService.java
+git show :3:BookingService.java</code></pre></div>
+<div class="code-box"><div class="code-bar"><span>Follow-on or alternative · see starting state and comments</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code># After editing the service and tests
+git add -- BookingService.java BookingServiceTest.java
+git diff --staged --check
+git diff --name-only --diff-filter=U
+./mvnw -Dtest=BookingServiceTest test
+# After the focused and integration tests pass
+git merge --continue
+git show -s --format=&#x27;%h %p %s&#x27; HEAD</code></pre></div>
+<p><strong>Effect and verification.</strong> The first block inspects the conflict. For this merge, stage 1 is the base, stage 2 is the current branch and stage 3 is the branch being merged. Add records the resolution in the index. The unmerged list should be empty before continuing. Continue creates a local merge commit with two parents. Run git status afterward.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>Which tests tell you whether both intentions survived?</summary><p>I&#x27;d check the positive booking path, each rejection path, the expected precedence when both checks fail, and any duplicated side effect under concurrency.</p></details>
+<details class="follow"><summary>Would you take the whole file from one side?</summary><p>I&#x27;d compare both sides against the base and acceptance criteria first. I&#x27;d take a whole side only if that fully preserves the approved behavior and tests.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Deleting conflict markers while accidentally dropping one developer&#x27;s business rule.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-merge">git-merge</a> · <a href="https://git-scm.com/docs/git-diff">git-diff</a> · <a href="https://git-scm.com/docs/git-show">git-show</a></p>
+<nav class="article-nav" aria-label="Question 7 navigation"><a href="#q6">← Q06</a><label class="mark"><input type="checkbox" id="review-7" data-question> Mark reviewed</label><a href="#q8">Q08 →</a></nav></article>
+<article class="card question" id="q8" aria-labelledby="question-8">
+<p class="qid">Question 08</p><h3 id="question-8">How do you resolve, continue, abort and verify a rebase conflict?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I first distinguish a paused rebase from a merge, because the continuation command and the meaning of the two sides differ. I check git status and use git rebase --show-current-patch to find the feature commit Git is trying to replay. During a rebase, ours is the series already rebased onto the new base, and theirs is the feature commit being applied. I read the patch and business requirements before editing.</p>
+<p>In a hypothetical Spring Boot booking service, I would preserve the new request validation from main and the approved feature behavior. I stage the resolution, run the focused tests where the intermediate tree can build, and continue. I repeat for later conflicts. If I realise the new base is wrong, I abort to restore the pre-rebase branch and checkout. At the end I compare the old and new patch series, run the full relevant suite and check that status is clean.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> The hypothetical clean private feature/booking branch has diverged from fetched origin/main. A new local backup name is available. The example assumes a booking service and Maven wrapper.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>old_base=$(git merge-base HEAD origin/main)
+git branch backup/booking-before-rebase
+git rebase origin/main</code></pre></div>
+<div class="code-box"><div class="code-bar"><span>Follow-on or alternative · see starting state and comments</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code># If the rebase pauses
+git status
+git rebase --show-current-patch
+# After editing the conflicted files
+git add -- BookingService.java
+git diff --staged --check
+git rebase --continue
+# Once all commits are replayed
+git range-diff &quot;$old_base&quot;..backup/booking-before-rebase origin/main..HEAD
+./mvnw test
+git status -sb</code></pre></div>
+<p><strong>Effect and verification.</strong> Branch creates a local safety ref. Rebase replays the private series and changes replayed IDs. The patch and range-diff inspect. Add records each resolution, and continue resumes the local replay. To cancel a still-paused rebase, run git rebase --abort as an alternative to continuing.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>When could you use git rebase --skip?</summary><p>I&#x27;d inspect the current patch and new base. I&#x27;d skip only if the intended change is already present or explicitly unwanted. Skip drops that patch from the replay.</p></details>
+<details class="follow"><summary>What would you inspect if range-diff shows a changed commit?</summary><p>I&#x27;d review the two versions of that patch and the affected Java tests to confirm the conflict resolution changed only the intended behavior.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Interpreting ours and theirs as if the operation were a regular merge.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-rebase">git-rebase</a> · <a href="https://git-scm.com/docs/git-range-diff">git-range-diff</a> · <a href="https://git-scm.com/docs/git-diff">git-diff</a></p>
+<nav class="article-nav" aria-label="Question 8 navigation"><a href="#q7">← Q07</a><label class="mark"><input type="checkbox" id="review-8" data-question> Mark reviewed</label><a href="#q9">Q09 →</a></nav></article>
+<article class="card question" id="q9" aria-labelledby="question-9">
+<p class="qid">Question 09</p><h3 id="question-9">How would you move one approved fix to a release branch?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I identify the exact approved commit and inspect its patch on the source branch. Then I check the release branch for dependencies and for an equivalent fix already applied under another ID. A patch can apply cleanly and still depend on a newer API, schema, or Spring configuration, so I compare the relevant paths and build setup. If the dependencies are too broad, I would propose a small release-specific adaptation with its own review.</p>
+<p>I make a clean backport branch from the current release tip and cherry-pick the approved commit. For a clean pick between published branches, I use -x to record the source ID. If the pick conflicts, I resolve against the release behavior, stage and continue or abort if the scope is no longer safe. I verify the resulting diff, source traceability and release-targeted tests, then open a PR to the release branch and wait for its required checks.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> Hypothetical origin/release/2.4 and origin/main exist. The approval identifies a normal single-parent source commit. Enter its ID when prompted. Start with a clean tree.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git fetch origin
+read -r fix_sha
+git show &quot;$fix_sha&quot;
+git switch -c backport/billing-fix origin/release/2.4
+git cherry-pick -x &quot;$fix_sha&quot;
+git show --stat HEAD
+git diff origin/release/2.4..HEAD</code></pre></div>
+<p><strong>Effect and verification.</strong> Fetch refreshes local refs. Switch creates a local backport branch. Cherry-pick applies the patch and usually creates a new commit ID. Inspect the commit message and scope, run the release branch tests and publish the new branch for review when approved.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>Git stops with a conflict. What would you inspect before continuing?</summary><p>I&#x27;d inspect the conflicting paths and source patch, check whether the release version has the same business contract, stage the agreed resolution, and verify the original ID is recorded if I need to add it manually.</p></details>
+<details class="follow"><summary>What if Git reports an empty pick?</summary><p>I&#x27;d inspect whether the behavior already exists or was lost during resolution. I&#x27;d skip an already-applied fix after verifying it and record the finding in the PR.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Treating a clean application of the patch as proof the release branch can run it.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-cherry-pick">git-cherry-pick</a> · <a href="https://git-scm.com/docs/git-show">git-show</a> · <a href="https://git-scm.com/docs/git-log">git-log</a></p>
+<nav class="article-nav" aria-label="Question 9 navigation"><a href="#q8">← Q08</a><label class="mark"><input type="checkbox" id="review-9" data-question> Mark reviewed</label><a href="#q10">Q10 →</a></nav></article>
+<article class="card question" id="q10" aria-labelledby="question-10">
+<p class="qid">Question 10</p><h3 id="question-10">How do GitHub merge commit, squash merge and rebase merge affect history, traceability and reverts?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I start with what the team needs to see in the target history. GitHub&#x27;s merge commit option keeps the parent relationship between the two branches and keeps the original feature commits reachable from the base. That is useful when individual commits carry context and the PR needs a clear integration point. To undo the whole merge, I inspect its parents and choose the intended mainline for the revert.</p>
+<p>Squash and merge creates one new commit for the combined changes on the target. I can usually revert that single resulting commit, and I retain the PR link for the detailed review history. Rebase and merge places the feature commits individually on the target with new commit IDs and no merge commit. It keeps the individual changes visible, and undoing the full feature may require several reverts in a dependency-aware order. I check which options the repository and target branch allow before selecting a method.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> A hypothetical PR has already merged into main. Copy the relevant landed commit ID from the PR page or target history. A rebase-merged PR can have multiple such IDs.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git fetch origin
+read -r landed_sha
+git show -s --format=&#x27;%h %p %s&#x27; &quot;$landed_sha&quot;
+git log --first-parent --oneline origin/main -12</code></pre></div>
+<p><strong>Effect and verification.</strong> Fetch refreshes local refs. Show and log inspect landed IDs and parents. A conventional GitHub merge commit has two parents. A squash or individual rebase result has one.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>Why might repeated squash merges from one long-lived feature branch get awkward?</summary><p>I&#x27;d inspect the merge base. Squashing creates a new base-side commit and leaves the original feature commits outside the base ancestry.</p></details>
+<details class="follow"><summary>Which ID would you revert after a squash merge?</summary><p>I&#x27;d inspect the target history and revert the resulting squash commit on the target, after checking dependent changes.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Looking up a pre-merge feature ID and assuming it landed unchanged under every method.</p>
+<p class="refs">Official documentation · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github">GitHub merge methods</a> · <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request">Merging a PR</a> · <a href="https://git-scm.com/docs/git-revert">git-revert</a></p>
+<nav class="article-nav" aria-label="Question 10 navigation"><a href="#q9">← Q09</a><label class="mark"><input type="checkbox" id="review-10" data-question> Mark reviewed</label><a href="#q11">Q11 →</a></nav></article></section>
+<section class="part" id="part-c"><h2>Part C · Undo, Recovery and Diagnosis</h2><article class="card question" id="q11" aria-labelledby="question-11">
+<p class="qid">Question 11</p><h3 id="question-11">How do restore, reset and revert affect the working tree, index, branch and shared history?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I first ask what I want to undo. For an accidentally staged path, git restore --staged copies the HEAD version into the index and keeps my working edit. Plain git restore copies from the index into the working tree and can discard unstaged edits. Restore is path-oriented and keeps the current branch tip.</p>
+<p>For an unpublished commit, a commit-level reset moves my current branch to a chosen commit. Soft leaves the index and working tree alone, mixed also resets the index, and hard resets both the index and working tree to match. I check both diffs and create a safety branch before moving a tip, and I preserve uncommitted files separately. A path-level reset is a separate form that updates the index without moving the branch. For a published change that the team needs to undo, I use a revert commit, verify the reverse patch, and submit it through the usual PR so the shared branch keeps the original and its reversal.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> Example A starts with BookingService.java staged. Example B starts from a clean, private feature with a tip commit you want to uncommit. In both cases the repository already has at least two commits.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code># A · Unstage one path
+git restore --staged -- BookingService.java
+git status --short</code></pre></div>
+<div class="code-box"><div class="code-bar"><span>Follow-on or alternative · see starting state and comments</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code># B · Keep the unpublished change as unstaged edits
+git branch backup/before-reset HEAD
+git reset --mixed HEAD^
+git status -sb
+git diff</code></pre></div>
+<p><strong>Effect and verification.</strong> Restore changes the index for that path. Mixed reset moves the local branch and resets the index while preserving working files. The status and diff commands inspect the outcome. For a published undo use a clean revert branch and PR as in Q19.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>What would you check before a hard reset?</summary><p>I&#x27;d check the current branch, target, both diffs and untracked paths. A hard reset discards tracked edits and may remove untracked paths that obstruct checkout.</p></details>
+<details class="follow"><summary>How do you restore a file from a particular commit without moving the branch?</summary><p>I&#x27;d inspect the source and use git restore --source=revision --worktree -- path. I&#x27;d add --staged only if I also intend to update the index.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Using a reset and force push as the default way to undo a shared change.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-restore">git-restore</a> · <a href="https://git-scm.com/docs/git-reset">git-reset</a> · <a href="https://git-scm.com/docs/git-revert">git-revert</a></p>
+<nav class="article-nav" aria-label="Question 11 navigation"><a href="#q10">← Q10</a><label class="mark"><input type="checkbox" id="review-11" data-question> Mark reviewed</label><a href="#q12">Q12 →</a></nav></article>
+<article class="card question" id="q12" aria-labelledby="question-12">
+<p class="qid">Question 12</p><h3 id="question-12">How do you preserve a misplaced local commit and put it on the correct branch?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I begin by checking status, the commit patch and the branch graph. I want to know whether the working tree is clean, whether the misplaced commit is at the tip, and whether it was published. I anchor the original commit by creating a safety branch before I change where any other branch points. Then I switch to the correct existing branch and cherry-pick the commit. If the feature branch should start right there and it does not exist yet, I can simply create the feature branch at the saved commit.</p>
+<p>I inspect the destination patch and run its tests before cleaning up the original branch. For a clean and unpublished wrong branch with exactly one misplaced tip commit, I can move that branch back to its parent. If the commit is already shared or buried under later work, I reassess the undo separately. For a shared branch, a revert through review preserves the published history.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> The hypothetical clean wrong-local branch has one unpublished misplaced tip. feature/booking already exists at the desired base. Confirm the misplaced commit&#x27;s parent is the intended wrong-local tip before cleanup.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git status -sb
+git show --stat HEAD
+git branch rescue/misplaced HEAD
+git switch feature/booking
+git cherry-pick rescue/misplaced
+git show --stat HEAD</code></pre></div>
+<div class="code-box"><div class="code-bar"><span>Follow-on or alternative · see starting state and comments</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code># Only after verification and confirming the original tip is unpublished
+git switch wrong-local
+test &quot;$(git rev-parse HEAD)&quot; = &quot;$(git rev-parse rescue/misplaced)&quot; &amp;&amp;
+  git reset --keep rescue/misplaced^
+git log --oneline --graph --decorate --all -12</code></pre></div>
+<p><strong>Effect and verification.</strong> Branch anchors the original commit. Cherry-pick creates the fix on the existing feature branch. Reset --keep moves wrong-local back and updates the checkout as needed, aborting when affected paths have incompatible local edits. The graph should show the safety ref and feature fix, with wrong-local back at its earlier tip.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>What would you do with unstaged edits before starting?</summary><p>I&#x27;d inspect both diffs and untracked files. I&#x27;d stash or otherwise preserve the unrelated work before switching or resetting.</p></details>
+<details class="follow"><summary>What if the original commit was already pushed to a shared branch?</summary><p>I&#x27;d keep a safety ref, move the patch to the proper branch, and coordinate a revert on the wrong shared branch if the team wants that change removed.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Moving the original branch first without saving a ref or checking the destination patch.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-branch">git-branch</a> · <a href="https://git-scm.com/docs/git-switch">git-switch</a> · <a href="https://git-scm.com/docs/git-cherry-pick">git-cherry-pick</a> · <a href="https://git-scm.com/docs/git-reset">git-reset</a></p>
+<nav class="article-nav" aria-label="Question 12 navigation"><a href="#q11">← Q11</a><label class="mark"><input type="checkbox" id="review-12" data-question> Mark reviewed</label><a href="#q13">Q13 →</a></nav></article>
+<article class="card question" id="q13" aria-labelledby="question-13">
+<p class="qid">Question 13</p><h3 id="question-13">How would you find a lost commit after a reset or local branch deletion?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I use reflog to inspect where my local refs previously pointed. For a recent reset, the old tip often appears just before the reset entry in the HEAD or branch reflog. If a local branch was deleted, its own reflog may have been removed with it. I look in the HEAD reflog for a prior checkout or commit and use git reflog --all to look at other local refs. I also check whether another branch or clone still contains the commit.</p>
+<p>Once I identify a candidate, I use git show to verify the commit message and patch. I create a recovery branch at that exact ID so the commit has a durable reference, then inspect its history and integrate the needed work normally. I avoid resetting my active branch just to recover a commit. Reflogs are local and entries can expire, so I look promptly. If the object is no longer available locally, I need another copy of it.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> The hypothetical active branch is clean and a recent local commit became unreachable after a reset or branch deletion. Enter a candidate ID found in the reflog.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git reflog --date=local HEAD
+git reflog --all --date=local
+read -r recovered_sha
+git show &quot;$recovered_sha&quot;
+# Create this only after confirming the patch
+git branch rescue/booking &quot;$recovered_sha&quot;
+git log -3 --oneline rescue/booking</code></pre></div>
+<p><strong>Effect and verification.</strong> Reflog, show and log inspect. Branch writes a local ref and leaves the current checkout unchanged. Git log should show the recovered ID at the rescue tip.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>Does reflog recover a file you never committed, staged or stashed?</summary><p>I&#x27;d look for an editor or backup copy. Reflog records ref movement and can help find saved Git objects referenced by those entries.</p></details>
+<details class="follow"><summary>Why might HEAD@{1} be the wrong answer?</summary><p>I&#x27;d inspect the whole reflog. Other commands may have moved HEAD since the incident, so I&#x27;d use the actual verified commit ID.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Using a guessed reflog entry as the target of a hard reset.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-reflog">git-reflog</a> · <a href="https://git-scm.com/docs/git-branch">git-branch</a> · <a href="https://git-scm.com/docs/git-show">git-show</a></p>
+<nav class="article-nav" aria-label="Question 13 navigation"><a href="#q12">← Q12</a><label class="mark"><input type="checkbox" id="review-13" data-question> Mark reviewed</label><a href="#q14">Q14 →</a></nav></article>
+<article class="card question" id="q14" aria-labelledby="question-14">
+<p class="qid">Question 14</p><h3 id="question-14">How do you amend or split local commits, and what changes after pushing?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>For my latest private commit, I inspect the patch and index, stage the correction, then amend. I use --no-edit when the existing message still describes the change. To split a private commit, I first save a backup ref. I use interactive rebase to stop at that commit, then reset one commit back with mixed mode to keep the changes as working edits. I stage coherent pieces and commit each one before continuing.</p>
+<p>I compare the finished diff against the backup and run tests. For a pushed branch I ask who is using it and what the branch permits. On a shared branch I normally add a follow-up commit. If I own a review branch and the team agrees to a rewrite, I capture and review the expected remote tip and use an explicit force-with-lease against that ID. The lease guards against an unexpected remote tip. Teammates may still need to resync after an authorized rewrite.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> Hypothetical clean, unpublished feature/booking has at least three commits and the commit to split is among the last two. The example assumes modified tracked files.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git status -sb
+git branch backup/before-split
+git rebase -i HEAD~2</code></pre></div>
+<div class="code-box"><div class="code-bar"><span>Follow-on or alternative · see starting state and comments</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code># Mark the target commit edit, then run these at the pause
+git reset --mixed HEAD^
+git add -p
+git diff --staged
+git commit -m &quot;Extract booking validation&quot;
+git add -p
+git diff --staged
+git commit -m &quot;Apply booking validation&quot;
+git status --short
+git rebase --continue
+git diff backup/before-split HEAD</code></pre></div>
+<p><strong>Effect and verification.</strong> Amend replaces the tip with a new local commit. The split example rewrites the chosen local commit and any later commits replayed on it. Stage new files explicitly if present. The final tree diff against the backup should be empty for a pure split, and each resulting commit should have a coherent patch.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>What would you verify before an authorized force-with-lease?</summary><p>I&#x27;d fetch and review the actual remote tip, ensure the team expects a rewrite, then use git push --force-with-lease=refs/heads/feature/booking:$expected origin HEAD:refs/heads/feature/booking with the reviewed ID in expected. I&#x27;d stop and inspect any rejection.</p></details>
+<details class="follow"><summary>Why use an explicit expected ID?</summary><p>I&#x27;d check that the lease represents the remote commit I reviewed. A background fetch can refresh the tracking ref used by an implicit lease.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Using a plain force push or amending with unrelated staged files.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-commit">git-commit</a> · <a href="https://git-scm.com/docs/git-rebase">git-rebase</a> · <a href="https://git-scm.com/docs/git-reset">git-reset</a> · <a href="https://git-scm.com/docs/git-add">git-add</a> · <a href="https://git-scm.com/docs/git-push">git-push</a></p>
+<nav class="article-nav" aria-label="Question 14 navigation"><a href="#q13">← Q13</a><label class="mark"><input type="checkbox" id="review-14" data-question> Mark reviewed</label><a href="#q15">Q15 →</a></nav></article>
+<article class="card question" id="q15" aria-labelledby="question-15">
+<p class="qid">Question 15</p><h3 id="question-15">How do you use git bisect with a repeatable Java test and handle untestable commits?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I turn the symptom into one repeatable pass-or-fail test first. In a hypothetical booking regression I would fix the Java version and test inputs and make the test check the exact booking rule. I run it on both endpoint revisions. Once I know I have a passing ancestor and a failing descendant, I start bisect in a clean checkout. Git selects candidate commits and I mark each as good or bad, or I automate it with a script that is available throughout the search.</p>
+<p>In the script, zero means the expected behavior passed, and I use one for a confirmed regression. I use 125 for a revision I cannot test, such as a build failure unrelated to the symptom. Git skips it, and if a skipped commit is next to the boundary, I may get several candidates. I verify the resulting commit and its relevant parent with the same test, record the evidence and run git bisect reset.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> The hypothetical checkout is clean and tags booking-bad and booking-good name verified endpoints. An executable script outside the repository classifies the same Java behavior across revisions. Lab 4 provides a working script.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git bisect start booking-bad booking-good
+git bisect run ../check-booking.sh
+git bisect log
+git bisect reset
+git status -sb</code></pre></div>
+<p><strong>Effect and verification.</strong> Bisect temporarily checks out candidates locally. The script supplies classifications. Log records the decisions, and reset restores the original checkout. Inspect the reported bad ID with git show and retest both sides of the boundary.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>How do you react to a flaky test in the range?</summary><p>I&#x27;d control the seed and environment, check repeatability on both endpoints, and classify only reliable attempts. I would record any untestable revisions.</p></details>
+<details class="follow"><summary>What if you suspect a bug introduced by integrating a branch?</summary><p>I&#x27;d inspect the merge graph and consider git bisect start --first-parent when the interview question is specifically about the first bad integration on the target lineage.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Feeding every Maven failure to bisect as a proven regression.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-bisect">git-bisect</a></p>
+<nav class="article-nav" aria-label="Question 15 navigation"><a href="#q14">← Q14</a><label class="mark"><input type="checkbox" id="review-15" data-question> Mark reviewed</label><a href="#q16">Q16 →</a></nav></article></section>
+<section class="part" id="part-d"><h2>Part D · GitHub Collaboration and Releases</h2><article class="card question" id="q16" aria-labelledby="question-16">
+<p class="qid">Question 16</p><h3 id="question-16">Walk through a GitHub PR, review feedback, required CI checks and final verification.</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I start with a feature branch based on the intended target. I check its diff, run the relevant Maven tests, and push the feature branch. In the PR I explain the change, why it is needed, the tests I ran and any rollout concern. For a hypothetical Tardis billing change, I would include duplicate-event and rerun behavior and identify the code owners who can review it.</p>
+<p>I address feedback on the same branch with focused commits, respond to the review threads, and check whether the latest push makes an approval stale. Before merging, I confirm the base and head, the required reviews and conversations, and the required checks reported for the code GitHub will merge. If the repository requires a merge queue or an up-to-date branch, I follow that rule. After merge, I fetch the base, verify the landed commit or commit series and check the merge build or deployment status when applicable.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> The hypothetical feature/tardis-billing branch is checked out with a clean index and working tree. The origin remote points to a practice repository. Only the push publishes the new branch.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git fetch origin
+git diff origin/main...HEAD
+./mvnw test
+# After the tests have passed and the diff is approved for publishing
+git push -u origin feature/tardis-billing</code></pre></div>
+<div class="code-box"><div class="code-bar"><span>Follow-on or alternative · see starting state and comments</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code># After merging the PR on GitHub
+git fetch origin
+git log --first-parent --oneline origin/main -12</code></pre></div>
+<p><strong>Effect and verification.</strong> Fetch refreshes local refs and diff shows changes from the merge base to HEAD. Tests validate locally. Push creates or updates the remote feature ref and sets its upstream on success. The merge updates the published base. Confirm the landed ID against the PR and the relevant post-merge check.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>The PR shows green checks but GitHub still blocks it. What do you inspect?</summary><p>I&#x27;d check the merge box for exact requirements, the check&#x27;s source, stale approvals, unresolved threads, divergence from the base, conflicts and any merge queue.</p></details>
+<details class="follow"><summary>The PR has a large generated-file diff. What would you do first?</summary><p>I&#x27;d inspect whether the generated output is required by the repo. I&#x27;d remove incidental changes and update the PR so reviewers can see the intentional scope.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Assuming a green check on an older PR revision is enough to merge the latest one.</p>
+<p class="refs">Official documentation · <a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request">Merging a PR</a> · <a href="https://docs.github.com/en/pull-requests/reference/status-checks">GitHub status checks</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">Protected branches</a> · <a href="https://git-scm.com/docs/git-push">git-push</a></p>
+<nav class="article-nav" aria-label="Question 16 navigation"><a href="#q15">← Q15</a><label class="mark"><input type="checkbox" id="review-16" data-question> Mark reviewed</label><a href="#q17">Q17 →</a></nav></article>
+<article class="card question" id="q17" aria-labelledby="question-17">
+<p class="qid">Question 17</p><h3 id="question-17">How do you let a colleague review code while limiting who can push or merge?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I first check who owns the repository, its visibility and its plan. In an organization-owned repository, I can grant Read for someone who needs to inspect code and give review feedback. A review from Read access does not satisfy the required-approval rule that needs a qualifying reviewer with write permissions. I also check whether team membership or the organization&#x27;s base permissions grant more access than I intended.</p>
+<p>For a public personal repository, the colleague can already read the code without an invitation. On a private personal repository, an invited collaborator gets write access. If private view-only access is required, organization ownership gives me access to a Read role. I grant Write to the appropriate contributors and configure protections or rulesets for main and release branches. I require PRs, approvals and CI, restrict protected-branch updates to the intended team where supported, and review bypass permissions. Finally, I verify access as a reader and as an authorized contributor.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> Hypothetical GitHub setup. Start by checking the owner type, visibility, plan and effective repository access.</p>
+<p><strong>Effect and verification.</strong> In an organization repo, verify that a colleague with only Read can browse and leave feedback but cannot push or merge, and that the eligible team can merge a compliant PR. Test that a missing required check or approval blocks the PR. Verify plan support and applicable rules or bypasses in the repository UI.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>Your friend is already a collaborator on your private personal repo and there&#x27;s no Read selector. What do you inspect?</summary><p>I&#x27;d confirm personal ownership and repository visibility. GitHub offers private personal collaborators write access. For ongoing private read-only access, I&#x27;d use an organization repository and assign Read there.</p></details>
+<details class="follow"><summary>Does requiring PRs alone mean only maintainers can merge?</summary><p>I&#x27;d inspect write access, branch update restrictions, and administrator or ruleset bypasses. Required PRs define the merge process, and the access settings determine who can complete it.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Treating protection on main as repository-wide read-only access.</p>
+<p class="refs">Official documentation · <a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository">Personal account permissions</a> · <a href="https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization">Organization repository roles</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">Protected branches</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets">Available ruleset rules</a></p>
+<nav class="article-nav" aria-label="Question 17 navigation"><a href="#q16">← Q16</a><label class="mark"><input type="checkbox" id="review-17" data-question> Mark reviewed</label><a href="#q18">Q18 →</a></nav></article>
+<article class="card question" id="q18" aria-labelledby="question-18">
+<p class="qid">Question 18</p><h3 id="question-18">How do a commit, an annotated tag, a GitHub release and a deployed artifact relate?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>I start from the commit approved for release and confirm its build and test evidence. An annotated tag names a version and stores metadata such as its tagger, date and message. I create it at the exact commit and verify both the tag object and the commit it refers to. I push only that tag so it becomes a published version marker. If our policy uses signed tags, I follow that policy and verify the signature.</p>
+<p>A GitHub release is a record associated with a tag. It can include release notes and downloadable assets. The actual deployed artifact is the built JAR or container image we deploy, so I trace it separately. I record the repository, commit ID, tag, CI run and immutable artifact identifier, then verify the environment is using that identifier. If a published version needs a correction, I coordinate a new version tag so consumers can still reproduce the original release.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> A hypothetical release commit is checked out with clean status and its validation has passed. The version v2.4.1 is unused locally and remotely. Inspect the result of each check before proceeding.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git status -sb
+git rev-parse HEAD
+git ls-remote --tags origin &#x27;refs/tags/v2.4.1&#x27; &#x27;refs/tags/v2.4.1^{}&#x27;</code></pre></div>
+<div class="code-box"><div class="code-bar"><span>Follow-on or alternative · see starting state and comments</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code># After confirming the version is unused and HEAD is approved
+git tag -a v2.4.1 -m &quot;Release 2.4.1&quot; HEAD
+git show --no-patch v2.4.1
+git rev-parse &#x27;v2.4.1^{commit}&#x27;
+git push origin refs/tags/v2.4.1
+git ls-remote --tags origin &#x27;refs/tags/v2.4.1&#x27; &#x27;refs/tags/v2.4.1^{}&#x27;</code></pre></div>
+<p><strong>Effect and verification.</strong> Tag creates a local annotated tag. Show and rev-parse inspect the tag and its resolved commit. Push publishes the specific ref. Compare the remote peeled commit with the approved commit, then verify the GitHub release and deployment record in their own systems.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>A tag matches the PR but the image behaves differently. What do you inspect?</summary><p>I&#x27;d check what commit the CI run built, the image digest it produced, and the digest running in the environment. I&#x27;d also compare release configuration and migration state.</p></details>
+<details class="follow"><summary>Does pushing the tag itself deploy the application?</summary><p>I&#x27;d inspect the CI trigger and release gates. A tag push publishes the ref, and a matching pipeline can start the release if configured.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Retagging a published version while consumers already depend on the original target.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-tag">git-tag</a> · <a href="https://git-scm.com/docs/git-push">git-push</a> · <a href="https://git-scm.com/docs/git-ls-remote">git-ls-remote</a> · <a href="https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases">About GitHub releases</a> · <a href="https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository">Managing GitHub releases</a></p>
+<nav class="article-nav" aria-label="Question 18 navigation"><a href="#q17">← Q17</a><label class="mark"><input type="checkbox" id="review-18" data-question> Mark reviewed</label><a href="#q19">Q19 →</a></nav></article>
+<article class="card question" id="q19" aria-labelledby="question-19">
+<p class="qid">Question 19</p><h3 id="question-19">How would you coordinate a shared-branch revert, verify recovery and prepare a corrected PR?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>In this hypothetical incident, I would confirm which version is deployed, when booking errors began and which landed change matches the failure. I would agree with the incident owner whether rolling back the deployed artifact or shipping a revert is the fastest safe mitigation. I would check schema changes, emitted events and any downstream dependency before reversing the code.</p>
+<p>If we choose a revert, I branch from the current shared tip, inspect the landed commit and its dependents, and reverse it in a PR. For a merge commit, I choose the parent that represents the target line after checking the graph. For a squash commit, I revert the landed commit directly. I reproduce the failure, run booking and duplicate-request tests, verify CI and deployment, and monitor booking success and errors after rollout. Then I open a corrected PR from current main with a regression test. I tell stakeholders the impact, mitigation and next verification time.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> The hypothetical DrivePulse target is origin/main. The landed bad change is a merge commit, parent 1 has been verified as the previous target-side commit, and the checkout is clean. Paste the actual landed merge ID at the read prompt.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git fetch origin
+read -r merge_sha
+git show -s --format=&#x27;%h %p %s&#x27; &quot;$merge_sha&quot;
+git log --first-parent --oneline origin/main -15</code></pre></div>
+<div class="code-box"><div class="code-bar"><span>Follow-on or alternative · see starting state and comments</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code># Only after confirming the target is parent 1
+git switch -c revert/booking origin/main
+git revert -m 1 &quot;$merge_sha&quot;
+git show --stat HEAD
+git diff origin/main..HEAD</code></pre></div>
+<p><strong>Effect and verification.</strong> Revert creates a new local commit with the inverse change relative to the selected parent. The shared target changes only when the revert PR merges. Verify the regression reproduces on the bad version and passes on the revert, then verify rollout metrics and data integrity.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>What if you merge the exact old feature branch again after the revert?</summary><p>I&#x27;d inspect ancestry. The original merge remains in history so a later merge may omit already merged changes. I&#x27;d bring back the corrected patch with new commits, or deliberately revert the revert and add a fix with review.</p></details>
+<details class="follow"><summary>What if a migration or booking notification already ran?</summary><p>I&#x27;d check compatibility, actual records and side effects. I would coordinate a separate data or messaging recovery plan with the incident owner.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Assuming the revert commit automatically reverses database changes or previously emitted events.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-revert">git-revert</a> · <a href="https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/incorporating-changes-from-a-pull-request/reverting-a-pull-request">Reverting a GitHub PR</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">Protected branches</a></p>
+<nav class="article-nav" aria-label="Question 19 navigation"><a href="#q18">← Q18</a><label class="mark"><input type="checkbox" id="review-19" data-question> Mark reviewed</label><a href="#q20">Q20 →</a></nav></article>
+<article class="card question" id="q20" aria-labelledby="question-20">
+<p class="qid">Question 20</p><h3 id="question-20">How do you fix billing from the deployed revision while main contains unreleased changes?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4>
+<p>In this hypothetical Tardis incident, I start from deployment records. I resolve the version tag to a commit and confirm the deployed artifact came from that commit. I check for an existing maintenance branch and compare its tip with the deployed revision before deciding where to base and review the patch. The goal is to ship only the billing fix and any dependencies it genuinely needs.</p>
+<p>I add a focused regression test for the billing issue and cover duplicate messages, scheduler reruns, totals and audit output as relevant. After review and CI, I tag the approved maintenance result, trace and deploy its immutable artifact, and reconcile billing results. Then I forward-port the fix to main and any active maintenance lines. I cherry-pick a self-contained landed patch into a fresh branch or adapt it when the code has changed. I cross-link the PRs and release, and verify that every active branch passes the regression test.</p>
+</div><div class="practice"><h4>Hypothetical practice</h4>
+<p><strong>Starting state.</strong> Hypothetical v2.4.0 is verified as the deployed release and origin/main has unreleased work. The maintenance target is configured separately. Use a clean tree. The second block is run after the maintenance PR lands and its release has been verified.</p>
+<div class="code-box"><div class="code-bar"><span>Commands</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git fetch origin --tags
+git rev-parse &#x27;v2.4.0^{commit}&#x27;
+git switch -c hotfix/billing-rounding &#x27;v2.4.0^{commit}&#x27;
+# After implementing, testing and committing the fix
+git diff v2.4.0..HEAD</code></pre></div>
+<div class="code-box"><div class="code-bar"><span>Follow-on or alternative · see starting state and comments</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>git fetch origin
+# Enter the verified single-parent maintenance fix commit ID
+read -r fix_sha
+git show &quot;$fix_sha&quot;
+git switch -c forward-port/billing-rounding origin/main
+git cherry-pick -x &quot;$fix_sha&quot;
+git diff origin/main..HEAD</code></pre></div>
+<p><strong>Effect and verification.</strong> Switch creates each local branch from the specified base. The release patch should exclude main-only work. Publish for review using the configured maintenance target, and tag the approved landed commit as in Q18. The forward-port patch is reviewed and tested on main independently. Public effects come from pushing branches or tags, merging on GitHub and deploying the artifact.</p></div>
+<h4 class="follow-heading">Interviewer follow-ups</h4>
+<details class="follow"><summary>What if the maintenance branch has additional changes since the deployed tag?</summary><p>I&#x27;d inspect their release eligibility and dependency on the fix. If they are out of scope, I&#x27;d coordinate a maintenance target based on the deployed commit before opening the patch PR.</p></details>
+<details class="follow"><summary>What would you inspect before reprocessing affected invoices?</summary><p>I&#x27;d check stored billing state, deduplication keys, audit records and external effects. I&#x27;d agree on a controlled reconciliation with the billing owner before any replay.</p></details>
+<p class="mistake"><strong>Common mistake.</strong> Branching from main and accidentally shipping unreleased features with the hotfix.</p>
+<p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-switch">git-switch</a> · <a href="https://git-scm.com/docs/git-cherry-pick">git-cherry-pick</a> · <a href="https://git-scm.com/docs/git-tag">git-tag</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches">Protected branches</a> · <a href="https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases">About GitHub releases</a></p>
+<nav class="article-nav" aria-label="Question 20 navigation"><a href="#q19">← Q19</a><label class="mark"><input type="checkbox" id="review-20" data-question> Mark reviewed</label><a href="#revision">Final revision →</a></nav></article></section>
+<section class="revision" id="revision"><h2>Final revision</h2><section class="revision-panel cheat" id="cheat"><h3>One-page command cheat sheet</h3><p class="muted">Use these hypothetical commands from the correct branch and repository state. Replace example IDs and paths with verified values.</p><div class="cheat-actions"><button type="button" class="action" id="print-cheat">Print cheat sheet</button></div><div class="table-wrap" role="region" aria-label="Intent" tabindex="0"><table><thead><tr><th scope="col">Intent</th><th scope="col">Commands</th><th scope="col">What to check</th></tr></thead><tbody><tr><td>Inspect</td><td><code>git status -sb</code> · <code>git diff</code> · <code>git diff --staged</code></td><td>Current branch, unstaged tracked patch and staged patch.</td></tr><tr><td>Inspect history</td><td><code>git log --graph --oneline --all</code> · <code>git show HEAD</code></td><td>Commit topology and the current commit&#x27;s patch.</td></tr><tr><td>Compare upstream</td><td><code>git fetch origin</code> · <code>git log --left-right --oneline &#x27;HEAD...@{upstream}&#x27;</code></td><td>Fetch refreshes local refs. The log shows each side&#x27;s unique commits.</td></tr><tr><td>Stage and record</td><td><code>git add -p</code> · <code>git diff --staged</code> · <code>git commit -m &quot;Message&quot;</code></td><td>Stage selected hunks, verify the patch, then record locally.</td></tr><tr><td>Switch tasks</td><td><code>git stash push -u -m &quot;WIP&quot;</code> · <code>git switch main</code> · <code>git stash list</code></td><td>Save tracked and untracked work locally. Return, then apply the verified entry.</td></tr><tr><td>Integrate</td><td><code>git merge --ff-only origin/main</code> · <code>git rebase origin/main</code></td><td>These are alternatives. Fast-forward when possible. Rebase for a private feature if appropriate.</td></tr><tr><td>Resolve conflicts</td><td><code>git status</code> · <code>git add -- path</code> · <code>git rebase --continue</code></td><td>Stage the business-correct resolution and continue the operation in progress.</td></tr><tr><td>Backport</td><td><code>git cherry-pick -x fix-id</code></td><td>Apply one approved patch to a clean release-based branch.</td></tr><tr><td>Unstage or undo</td><td><code>git restore --staged -- path</code> · <code>git reset --mixed HEAD^</code> · <code>git revert landed-id</code></td><td>Unstage a path, move a private tip, or create an inverse commit for review.</td></tr><tr><td>Recover</td><td><code>git reflog HEAD</code> · <code>git show recovered-id</code> · <code>git branch rescue/booking recovered-id</code></td><td>Find, inspect and anchor a saved commit.</td></tr><tr><td>Isolate a regression</td><td><code>git bisect start bad-id good-id</code> · <code>git bisect run ./test-script</code> · <code>git bisect reset</code></td><td>Classify reproducibly. Keep the test script available across revisions.</td></tr><tr><td>Publish and tag</td><td><code>git push -u origin feature/booking</code> · <code>git tag -a v2.4.1 -m &quot;Release&quot; commit-id</code> · <code>git push origin refs/tags/v2.4.1</code></td><td>Publish the feature ref and the explicit release ref when ready. A tag command by itself is local.</td></tr></tbody></table></div></section>
+<section class="revision-panel " id="undo"><h3>Restore, reset, revert and reflog</h3><div class="table-wrap" role="region" aria-label="Intent" tabindex="0"><table><thead><tr><th scope="col">Intent</th><th scope="col">Command</th><th scope="col">Local effect</th><th scope="col">Shared effect and checks</th></tr></thead><tbody><tr><td>Discard unstaged changes to a tracked file</td><td><code>git restore -- path</code></td><td>Copies index to working tree. Index and branch stay where they are.</td><td>None. Check git diff first.</td></tr><tr><td>Unstage a path</td><td><code>git restore --staged -- path</code></td><td>Copies HEAD to index. Working file and branch are unchanged.</td><td>None. Verify both diffs.</td></tr><tr><td>Uncommit a private tip; keep staged snapshot</td><td><code>git reset --soft HEAD^</code></td><td>Moves branch. Index and working tree are left as-is.</td><td>Only local until a push. Use for private commits and inspect the index.</td></tr><tr><td>Uncommit a private tip; keep files as edits</td><td><code>git reset --mixed HEAD^</code></td><td>Moves branch and resets the index to the target. Working tree remains as-is.</td><td>Only local until a push. Inspect the unstaged patch.</td></tr><tr><td>Move a private tip and make checkout match</td><td><code>git reset --hard target-id</code></td><td>Moves branch and resets index and tracked files. Obstructing untracked paths may be deleted.</td><td>Only local until a push. Preserve needed files and commits first.</td></tr><tr><td>Undo a published change through review</td><td><code>git revert landed-id</code></td><td>Creates a new inverse commit on success. Original commits stay reachable. Can pause on conflicts.</td><td>Shared target changes when the revert PR lands.</td></tr><tr><td>Find a previously referenced commit</td><td><code>git reflog HEAD → git branch rescue/name id</code></td><td>Reflog inspects locally. Branch anchors the chosen commit without switching the checkout.</td><td>None unless the new ref is pushed.</td></tr></tbody></table></div><p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-restore">git-restore</a> · <a href="https://git-scm.com/docs/git-reset">git-reset</a> · <a href="https://git-scm.com/docs/git-revert">git-revert</a> · <a href="https://git-scm.com/docs/git-reflog">git-reflog</a></p></section>
+<section class="revision-panel " id="integration"><h3>Merge, rebase, squash and cherry-pick</h3><div class="table-wrap" role="region" aria-label="Operation" tabindex="0"><table><thead><tr><th scope="col">Operation</th><th scope="col">What lands</th><th scope="col">History and traceability</th><th scope="col">When to choose it or undo it</th></tr></thead><tbody><tr><td>Fast-forward local merge</td><td>Moves target ref forward along its ancestry.</td><td>Original IDs kept. No merge commit.</td><td>Use when target is an ancestor. Undo a landed change by reverting the relevant commit or commits.</td></tr><tr><td>Merge commit</td><td>Combines full histories at a two-parent integration commit.</td><td>Original feature IDs retained and PR boundary visible.</td><td>Use for preserved topology. Verify the mainline before reverting the merge.</td></tr><tr><td>Rebase</td><td>Replays a commit series on another base.</td><td>Replayed local commits generally receive new IDs. GitHub rebase merge creates new IDs for landed commits.</td><td>Use local rebase for private work. On GitHub, verify each landed ID before undoing several changes.</td></tr><tr><td>Squash merge</td><td>Lands the combined change as one new target commit on GitHub.</td><td>One landed ID. PR holds detailed review history. Original feature commits aren&#x27;t connected to the target by this operation.</td><td>Useful for one logical PR change. Revert the landed squash commit.</td></tr><tr><td>Cherry-pick</td><td>Copies a selected commit&#x27;s effect onto a chosen destination.</td><td>Usually a new ID. Record the source when backporting across public branches.</td><td>Use for a narrow backport or forward-port. Check dependencies and equivalence, then revert the destination&#x27;s ID if needed.</td></tr></tbody></table></div><p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-merge">git-merge</a> · <a href="https://git-scm.com/docs/git-rebase">git-rebase</a> · <a href="https://git-scm.com/docs/git-cherry-pick">git-cherry-pick</a> · <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/configuring-pull-request-merges/about-merge-methods-on-github">GitHub merge methods</a></p></section>
+<section class="revision-panel " id="labs"><h3>Five hands-on labs</h3><p>Run each block in Bash. Each lab creates its own temporary repository, uses practice-only data, and removes its temporary files when the block exits. The shared-branch lab pushes only to a disposable local remote. No GitHub account is required.</p><article class="lab" id="lab-1"><h4>Lab 1 · Resolve a booking-rule conflict</h4><p>Two hypothetical DrivePulse developers change the same return expression. Keep both rules and test all four input combinations.</p><dl><dt>Prerequisites</dt><dd>Git and JDK 11 or later. The repository uses a standalone Java file to keep the lab dependency-free.</dd><dt>Expected result</dt><dd>The expected merge conflict appears in BookingRule.java. The combined implementation passes all four Java cases, the merge has two parents, and git status is clean.</dd></dl><div class="code-box"><div class="code-bar"><span>Bash · setup, exercise and verification</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>(
+set -euo pipefail
+lab_dir=$(mktemp -d)
+trap &#x27;rm -rf -- &quot;$lab_dir&quot;&#x27; EXIT
+git init -q -b main &quot;$lab_dir/repo&quot;
+cd &quot;$lab_dir/repo&quot;
+git config user.name &quot;Git Interview Lab&quot;
+git config user.email &quot;git-lab@example.invalid&quot;
+git config commit.gpgSign false
+git config tag.gpgSign false
+git config core.hooksPath &quot;$lab_dir/hooks&quot;
+
+# Setup
+cat &gt; BookingRule.java &lt;&lt;&#x27;JAVA&#x27;
+class BookingRule {
+    static boolean allowed(boolean open, boolean existing) {
+        return true;
+    }
+}
+JAVA
+cat &gt; BookingRuleTest.java &lt;&lt;&#x27;JAVA&#x27;
+class BookingRuleTest {
+    public static void main(String[] args) {
+        check(true, false, true);
+        check(true, true, false);
+        check(false, false, false);
+        check(false, true, false);
+    }
+
+    private static void check(boolean open, boolean existing, boolean expected) {
+        if (BookingRule.allowed(open, existing) != expected) {
+            throw new AssertionError(&quot;open=&quot; + open + &quot;, existing=&quot; + existing);
+        }
+    }
+}
+JAVA
+git add BookingRule.java BookingRuleTest.java
+git commit -qm &quot;Start booking rule&quot;
+git switch -qc feature/duplicate-rule
+sed &#x27;s/return true;/return !existing;/&#x27; BookingRule.java &gt; BookingRule.tmp
+mv BookingRule.tmp BookingRule.java
+git commit -qam &quot;Reject duplicate bookings&quot;
+git switch -q main
+sed &#x27;s/return true;/return open;/&#x27; BookingRule.java &gt; BookingRule.tmp
+mv BookingRule.tmp BookingRule.java
+git commit -qam &quot;Reject unavailable slots&quot;
+if git merge --no-edit feature/duplicate-rule; then
+  echo &quot;Expected a merge conflict&quot;
+  exit 1
+fi
+test &quot;$(git diff --name-only --diff-filter=U)&quot; = BookingRule.java
+git status --short
+git show :1:BookingRule.java
+git show :2:BookingRule.java
+git show :3:BookingRule.java
+
+# Exercise and verification
+cat &gt; BookingRule.java &lt;&lt;&#x27;JAVA&#x27;
+class BookingRule {
+    static boolean allowed(boolean open, boolean existing) {
+        return open &amp;&amp; !existing;
+    }
+}
+JAVA
+git add BookingRule.java
+git diff --staged --check
+test -z &quot;$(git diff --name-only --diff-filter=U)&quot;
+javac -d &quot;$lab_dir/classes&quot; BookingRule.java BookingRuleTest.java
+java -cp &quot;$lab_dir/classes&quot; BookingRuleTest
+git commit --no-edit
+git rev-parse --verify HEAD^2
+test -z &quot;$(git status --porcelain)&quot;
+git log --graph --oneline --all
+printf &quot;Lab 1 passed\n&quot;
+)</code></pre></div><p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-merge">git-merge</a> · <a href="https://git-scm.com/docs/git-show">git-show</a></p></article><article class="lab" id="lab-2"><h4>Lab 2 · Recover a lost commit</h4><p>Create a commit on a temporary branch, delete that branch and recover its commit from the local HEAD reflog.</p><dl><dt>Prerequisites</dt><dd>Git. The forced deletion applies only to the disposable practice branch.</dd><dt>Expected result</dt><dd>HEAD reflog still shows the commit, rescue/booking contains the original file and commit, and main stays checked out at its original tip.</dd></dl><div class="code-box"><div class="code-bar"><span>Bash · setup, exercise and verification</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>(
+set -euo pipefail
+lab_dir=$(mktemp -d)
+trap &#x27;rm -rf -- &quot;$lab_dir&quot;&#x27; EXIT
+git init -q -b main &quot;$lab_dir/repo&quot;
+cd &quot;$lab_dir/repo&quot;
+git config user.name &quot;Git Interview Lab&quot;
+git config user.email &quot;git-lab@example.invalid&quot;
+git config commit.gpgSign false
+git config tag.gpgSign false
+git config core.hooksPath &quot;$lab_dir/hooks&quot;
+
+# Setup
+printf &#x27;base\n&#x27; &gt; policy.txt
+git add policy.txt
+git commit -qm &quot;Create base&quot;
+main_tip=$(git rev-parse HEAD)
+git switch -qc temporary/booking
+printf &#x27;recover booking rule\n&#x27; &gt; booking.txt
+git add booking.txt
+git commit -qm &quot;Save booking recovery example&quot;
+git switch -q main
+git branch -D temporary/booking
+git reflog HEAD --format=&#x27;%h %gs&#x27;
+
+# Exercise and verification
+# The subject match is unique in this fresh lab repository
+lost=$(git reflog HEAD --format=&#x27;%H %gs&#x27; |
+  awk &#x27;/commit: Save booking recovery example$/ { print $1; exit }&#x27;)
+test -n &quot;$lost&quot;
+git show --stat &quot;$lost&quot;
+git branch rescue/booking &quot;$lost&quot;
+test &quot;$(git rev-parse rescue/booking)&quot; = &quot;$lost&quot;
+test &quot;$(git show rescue/booking:booking.txt)&quot; = &quot;recover booking rule&quot;
+test &quot;$(git branch --show-current)&quot; = main
+test &quot;$(git rev-parse HEAD)&quot; = &quot;$main_tip&quot;
+printf &quot;Lab 2 passed\n&quot;
+)</code></pre></div><p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-reflog">git-reflog</a> · <a href="https://git-scm.com/docs/git-branch">git-branch</a></p></article><article class="lab" id="lab-3"><h4>Lab 3 · Revert a shared branch safely</h4><p>Publish a bad change to a local bare remote, then bring a second clone forward after a reviewed-revert simulation.</p><dl><dt>Prerequisites</dt><dd>Git. The local bare remote has no GitHub rules. A non-fast-forward reset is unnecessary for this exercise.</dd><dt>Expected result</dt><dd>The peer receives the revert with a fast-forward. The original bad commit remains an ancestor of main and the peer sees the restored behavior.</dd></dl><div class="code-box"><div class="code-bar"><span>Bash · setup, exercise and verification</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>(
+set -euo pipefail
+lab_dir=$(mktemp -d)
+trap &#x27;rm -rf -- &quot;$lab_dir&quot;&#x27; EXIT
+git init -q -b main &quot;$lab_dir/repo&quot;
+cd &quot;$lab_dir/repo&quot;
+git config user.name &quot;Git Interview Lab&quot;
+git config user.email &quot;git-lab@example.invalid&quot;
+git config commit.gpgSign false
+git config tag.gpgSign false
+git config core.hooksPath &quot;$lab_dir/hooks&quot;
+
+# Setup
+printf &#x27;booking enabled\n&#x27; &gt; booking.txt
+git add booking.txt
+git commit -qm &quot;Enable booking&quot;
+git init -q --bare -b main &quot;$lab_dir/origin.git&quot;
+git remote add origin &quot;$lab_dir/origin.git&quot;
+git push -q -u origin main
+printf &#x27;booking disabled\n&#x27; &gt; booking.txt
+git commit -qam &quot;Break booking by disabling it&quot;
+bad=$(git rev-parse HEAD)
+git push -q origin main
+git clone -q &quot;$lab_dir/origin.git&quot; &quot;$lab_dir/peer&quot;
+test &quot;$(git -C &quot;$lab_dir/peer&quot; rev-parse HEAD)&quot; = &quot;$bad&quot;
+
+# Exercise and verification
+git switch -qc revert/booking origin/main
+git revert --no-edit &quot;$bad&quot;
+git show --stat HEAD
+test &quot;$(cat booking.txt)&quot; = &quot;booking enabled&quot;
+git push -q -u origin revert/booking
+# Simulate approval and integration in this disposable repository
+git switch -q main
+git merge -q --ff-only revert/booking
+git push -q origin main
+git -C &quot;$lab_dir/peer&quot; pull --ff-only
+git -C &quot;$lab_dir/peer&quot; merge-base --is-ancestor &quot;$bad&quot; HEAD
+test &quot;$(git -C &quot;$lab_dir/peer&quot; show HEAD:booking.txt)&quot; = &quot;booking enabled&quot;
+git -C &quot;$lab_dir/peer&quot; log -3 --oneline
+printf &quot;Lab 3 passed\n&quot;
+)</code></pre></div><p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-revert">git-revert</a> · <a href="https://git-scm.com/docs/git-pull">git-pull</a> · <a href="https://git-scm.com/docs/git-push">git-push</a></p></article><article class="lab" id="lab-4"><h4>Lab 4 · Bisect a Java regression</h4><p>Pinpoint the first charge-calculation regression with an external harness. Verify that an unrelated broken build returns skip status.</p><dl><dt>Prerequisites</dt><dd>Git and a JDK. The harness compiles into a temporary directory and uses no Maven or external dependencies.</dd><dt>Expected result</dt><dd>Known good returns 0. Known bad returns 1. The unrelated untestable revision returns 125. Bisect finds the commit that introduced the wrong total, and reset returns to main.</dd></dl><div class="code-box"><div class="code-bar"><span>Bash · setup, exercise and verification</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>(
+set -euo pipefail
+lab_dir=$(mktemp -d)
+trap &#x27;rm -rf -- &quot;$lab_dir&quot;&#x27; EXIT
+git init -q -b main &quot;$lab_dir/repo&quot;
+cd &quot;$lab_dir/repo&quot;
+git config user.name &quot;Git Interview Lab&quot;
+git config user.email &quot;git-lab@example.invalid&quot;
+git config commit.gpgSign false
+git config tag.gpgSign false
+git config core.hooksPath &quot;$lab_dir/hooks&quot;
+
+# Setup
+printf &#x27;class BillingRule { static int total() { return 100; } }\n&#x27; &gt; BillingRule.java
+git add BillingRule.java
+git commit -qm &quot;Set baseline total&quot;
+git tag billing-good
+printf &#x27;class BillingRule { broken }\n&#x27; &gt; BillingRule.java
+git commit -qam &quot;Introduce unrelated compile break&quot;
+untestable=$(git rev-parse HEAD)
+printf &#x27;class BillingRule { static int total() { return 100; } }\n&#x27; &gt; BillingRule.java
+git commit -qam &quot;Restore compilation&quot;
+printf &#x27;documentation\n&#x27; &gt; notes.txt
+git add notes.txt
+git commit -qm &quot;Document billing rule&quot;
+printf &#x27;class BillingRule { static int total() { return 99; } }\n&#x27; &gt; BillingRule.java
+git commit -qam &quot;Introduce wrong billing total&quot;
+culprit=$(git rev-parse HEAD)
+printf &#x27;more documentation\n&#x27; &gt;&gt; notes.txt
+git commit -qam &quot;Update notes&quot;
+printf &#x27;latest documentation\n&#x27; &gt;&gt; notes.txt
+git commit -qam &quot;Add release notes&quot;
+git tag billing-bad
+
+cat &gt; &quot;$lab_dir/check-billing.sh&quot; &lt;&lt;&#x27;BASH&#x27;
+#!/usr/bin/env bash
+build=$(mktemp -d) || exit 128
+trap &#x27;rm -rf &quot;$build&quot;&#x27; EXIT
+cat &gt; &quot;$build/BillingCheck.java&quot; &lt;&lt;&#x27;JAVA&#x27;
+class BillingCheck {
+    public static void main(String[] args) {
+        System.exit(BillingRule.total() == 100 ? 0 : 1);
+    }
+}
+JAVA
+javac -d &quot;$build&quot; BillingRule.java &quot;$build/BillingCheck.java&quot; || exit 125
+java -cp &quot;$build&quot; BillingCheck
+BASH
+
+# Exercise and verification
+git switch -q --detach billing-good
+bash &quot;$lab_dir/check-billing.sh&quot;
+git switch -q --detach billing-bad
+result=0
+bash &quot;$lab_dir/check-billing.sh&quot; || result=$?
+test &quot;$result&quot; -eq 1
+git switch -q --detach &quot;$untestable&quot;
+result=0
+bash &quot;$lab_dir/check-billing.sh&quot; || result=$?
+test &quot;$result&quot; -eq 125
+git switch -q main
+git bisect start billing-bad billing-good
+git bisect skip &quot;$untestable&quot;
+git bisect run bash &quot;$lab_dir/check-billing.sh&quot;
+test &quot;$(git rev-parse refs/bisect/bad)&quot; = &quot;$culprit&quot;
+git bisect log
+git bisect reset
+test &quot;$(git branch --show-current)&quot; = main
+test &quot;$(git rev-parse HEAD)&quot; = &quot;$(git rev-parse billing-bad)&quot;
+printf &quot;Lab 4 passed\n&quot;
+)</code></pre></div><p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-bisect">git-bisect</a></p></article><article class="lab" id="lab-5"><h4>Lab 5 · Release and forward-port a hotfix</h4><p>Branch from a deployed tag, build a versioned Java JAR, then forward-port the small billing fix while preserving unreleased main work.</p><dl><dt>Prerequisites</dt><dd>Git and JDK 17 or later. The deploy step is simulated by running the release JAR locally.</dd><dt>Expected result</dt><dd>The release tag points to a billing fix that excludes unreleased.txt. The JAR outputs 100. Active main keeps unreleased.txt and receives the billing fix.</dd></dl><div class="code-box"><div class="code-bar"><span>Bash · setup, exercise and verification</span><span class="code-tools"><span role="status" aria-live="polite"></span><button class="copy" type="button">Copy</button></span></div><pre tabindex="0"><code>(
+set -euo pipefail
+lab_dir=$(mktemp -d)
+trap &#x27;rm -rf -- &quot;$lab_dir&quot;&#x27; EXIT
+git init -q -b main &quot;$lab_dir/repo&quot;
+cd &quot;$lab_dir/repo&quot;
+git config user.name &quot;Git Interview Lab&quot;
+git config user.email &quot;git-lab@example.invalid&quot;
+git config commit.gpgSign false
+git config tag.gpgSign false
+git config core.hooksPath &quot;$lab_dir/hooks&quot;
+
+# Setup
+cat &gt; Billing.java &lt;&lt;&#x27;JAVA&#x27;
+class Billing {
+    public static void main(String[] args) {
+        System.out.println(99);
+    }
+}
+JAVA
+git add Billing.java
+git commit -qm &quot;Release baseline&quot;
+git tag -a v1.0.0 -m &quot;Deployed 1.0.0&quot;
+printf &#x27;future reporting feature\n&#x27; &gt; unreleased.txt
+git add unreleased.txt
+git commit -qm &quot;Add unreleased reporting work&quot;
+git switch -qc hotfix/billing &#x27;v1.0.0^{commit}&#x27;
+sed &#x27;s/println(99)/println(100)/&#x27; Billing.java &gt; Billing.tmp
+mv Billing.tmp Billing.java
+git commit -qam &quot;Correct billing total&quot;
+
+# Exercise and verification
+mkdir -p &quot;$lab_dir/classes&quot;
+javac -d &quot;$lab_dir/classes&quot; Billing.java
+jar --create --file &quot;$lab_dir/billing-1.0.1.jar&quot; --main-class Billing -C &quot;$lab_dir/classes&quot; .
+test &quot;$(java -jar &quot;$lab_dir/billing-1.0.1.jar&quot;)&quot; = 100
+git tag -a v1.0.1 -m &quot;Billing hotfix release&quot;
+test &quot;$(git cat-file -t v1.0.1)&quot; = tag
+fix=$(git rev-parse &#x27;v1.0.1^{commit}&#x27;)
+test &quot;$fix&quot; = &quot;$(git rev-parse HEAD)&quot;
+test &quot;$(git diff --name-only v1.0.0 v1.0.1)&quot; = Billing.java
+test -z &quot;$(git ls-tree -r --name-only v1.0.1 -- unreleased.txt)&quot;
+git switch -qc forward-port/billing main
+git cherry-pick -x &quot;$fix&quot;
+git switch -q main
+git merge -q --ff-only forward-port/billing
+test &quot;$(cat unreleased.txt)&quot; = &quot;future reporting feature&quot;
+test &quot;$(java Billing.java)&quot; = 100
+test &quot;$(git rev-parse HEAD)&quot; != &quot;$fix&quot;
+git log --graph --oneline --decorate --all
+printf &quot;Lab 5 passed\n&quot;
+)</code></pre></div><p class="refs">Official documentation · <a href="https://git-scm.com/docs/git-tag">git-tag</a> · <a href="https://git-scm.com/docs/git-cherry-pick">git-cherry-pick</a> · <a href="https://git-scm.com/docs/git-merge">git-merge</a></p></article></section>
+<section class="revision-panel rapid" id="rapid"><h3>15 rapid-fire questions</h3><ol><li><details><summary>What does HEAD usually point to?</summary><p>The current local branch ref. In detached HEAD it points directly to a commit.</p></details></li><li><details><summary>What does git add -p change?</summary><p>The index for the hunks I choose.</p></details></li><li><details><summary>What is origin/main?</summary><p>A local remote-tracking ref for main on origin.</p></details></li><li><details><summary>Does fetch edit checked-out Java files?</summary><p>Ordinary fetch refreshes objects and refs without integrating into the checkout.</p></details></li><li><details><summary>What does git diff --staged compare?</summary><p>The proposed index snapshot against HEAD by default.</p></details></li><li><details><summary>How do you include an untracked test in a stash?</summary><p>Use git stash push -u.</p></details></li><li><details><summary>When can a merge fast-forward?</summary><p>When the current tip is an ancestor of the incoming tip.</p></details></li><li><details><summary>What does git rebase --abort do?</summary><p>Cancels the current rebase and goes back to the original branch or starting position.</p></details></li><li><details><summary>Which ID do you revert after a GitHub squash merge?</summary><p>The squash commit that landed on the target branch.</p></details></li><li><details><summary>What does revert -m 1 select?</summary><p>Parent 1 as the mainline when computing the inverse of a merge. I verify parents first.</p></details></li><li><details><summary>Does reset --soft update working files?</summary><p>It moves the current tip and leaves both the index and working tree as they were.</p></details></li><li><details><summary>Is reflog a server-side backup?</summary><p>It records local ref moves. Entries can expire.</p></details></li><li><details><summary>What exit code skips a revision during bisect run?</summary><p>125.</p></details></li><li><details><summary>Can an organization Read reviewer satisfy a write-required approval?</summary><p>They can review and give feedback. A required approval needs a qualifying reviewer with write permissions or the relevant code-owner approval.</p></details></li><li><details><summary>Does a Git tag identify the deployed image?</summary><p>It identifies the source object. Verify the build record and running image digest separately.</p></details></li></ol></section>
+<section class="revision-panel " id="ranking"><h3>Priority ranking</h3><p>Start with ranks 1–8, then cover ranks 9–15. Revisit ranks 16–20 to reinforce daily workflow and release traceability.</p><ol class="rank"><li><a href="#q19">Q19 · Revert a broken DrivePulse merge</a><br><span class="muted">Shared recovery and operational judgment</span></li><li><a href="#q11">Q11 · Restore, reset or revert</a><br><span class="muted">Select the right undo operation</span></li><li><a href="#q16">Q16 · Pull request to merge</a><br><span class="muted">Explain a normal review and CI workflow</span></li><li><a href="#q7">Q07 · Resolve a Java merge conflict</a><br><span class="muted">Preserve Java business behavior during conflicts</span></li><li><a href="#q3">Q03 · Fetch, pull and divergence</a><br><span class="muted">Diagnose divergence before integrating</span></li><li><a href="#q6">Q06 · Fast-forward, merge or rebase</a><br><span class="muted">Explain integration trade-offs</span></li><li><a href="#q20">Q20 · Release and forward-port a Tardis hotfix</a><br><span class="muted">Release a narrow hotfix and propagate it</span></li><li><a href="#q8">Q08 · Recover a paused rebase</a><br><span class="muted">Resolve or abort a paused replay</span></li><li><a href="#q17">Q17 · Read access and branch protection</a><br><span class="muted">Distinguish access roles and branch rules</span></li><li><a href="#q14">Q14 · Amend, split and publish safely</a><br><span class="muted">Explain safe use of local rewriting</span></li><li><a href="#q13">Q13 · Recover with reflog</a><br><span class="muted">Recover without moving the active branch</span></li><li><a href="#q1">Q01 · Index, history and HEAD</a><br><span class="muted">Explain the three snapshots and HEAD</span></li><li><a href="#q10">Q10 · GitHub merge options</a><br><span class="muted">Identify the landed IDs to audit or revert</span></li><li><a href="#q9">Q09 · Backport with cherry-pick</a><br><span class="muted">Backport with scope and dependency checks</span></li><li><a href="#q15">Q15 · Bisect a Java regression</a><br><span class="muted">Diagnose a reproducible regression</span></li><li><a href="#q18">Q18 · Annotated tags and release traceability</a><br><span class="muted">Trace the artifact back to a released revision</span></li><li><a href="#q5">Q05 · Stash and untracked work</a><br><span class="muted">Protect incomplete local work</span></li><li><a href="#q12">Q12 · Commit on the wrong branch</a><br><span class="muted">Move a misplaced commit without losing it</span></li><li><a href="#q2">Q02 · Branches, remotes and upstreams</a><br><span class="muted">Explain upstream and remote-tracking refs</span></li><li><a href="#q4">Q04 · Inspect before committing</a><br><span class="muted">Review staged and unstaged changes</span></li></ol></section>
+<section class="revision-panel " id="plan"><h3>30-minute revision plan</h3><div class="table-wrap" role="region" aria-label="Minutes" tabindex="0"><table><thead><tr><th scope="col">Minutes</th><th scope="col">Focus</th><th scope="col">Task</th></tr></thead><tbody><tr><td>00:00–05:00</td><td>Inspect before integrating</td><td>Say Q01 and Q03 aloud, then use the cheat sheet to explain the diff baselines.</td></tr><tr><td>05:00–11:00</td><td>Explain history choices</td><td>Practise Q06 and Q11. For each undo action name the working tree, index and branch effects.</td></tr><tr><td>11:00–17:00</td><td>Resolve and recover</td><td>Talk through Q07 and Q08, then run the short reflog lab or explain its verification from memory.</td></tr><tr><td>17:00–23:00</td><td>Collaborate on GitHub</td><td>Answer Q16 and Q17. Explain what a Read reviewer can do and what may block merge.</td></tr><tr><td>23:00–30:00</td><td>Handle a release problem</td><td>Practise Q19 and Q20. End by tracing tag, CI run and artifact, then answer three rapid-fire prompts without notes.</td></tr></tbody></table></div></section>
+<section class="revision-panel " id="checklist"><h3>Review checklist</h3><p class="muted">Your browser remembers checked items on this copy when local storage is available.</p><label class="check"><input id="check-1" data-check type="checkbox"> I can name the branch, upstream and state of the index before choosing a command.</label><label class="check"><input id="check-2" data-check type="checkbox"> I can explain which commands affect local state and which actions publish history.</label><label class="check"><input id="check-3" data-check type="checkbox"> I can recover a lost commit without moving my active branch.</label><label class="check"><input id="check-4" data-check type="checkbox"> I can resolve a Java conflict and name the tests that preserve both approved rules.</label><label class="check"><input id="check-5" data-check type="checkbox"> I can explain the difference between feedback, required approval and merge permission on GitHub.</label><label class="check"><input id="check-6" data-check type="checkbox"> I have run all five labs and checked their expected results.</label><label class="check"><input id="check-7" data-check type="checkbox"> I can trace a rollback or hotfix from the deployed artifact back to its commit.</label><label class="check"><input id="check-8" data-check type="checkbox"> I can give first-person answers and describe sample incidents as hypothetical.</label></section></section>
+</main>
+</div>
+<script>
+const namespace = "interview-preparation-section-13";
+const reviewed = [...document.querySelectorAll("[data-question]")];
+const checklist = [...document.querySelectorAll("[data-check]")];
+const progress = document.getElementById("review-progress");
+const count = document.getElementById("review-count");
+
+function renderProgress() {
+  const total = reviewed.filter((input) => input.checked).length;
+  progress.value = total;
+  count.textContent = total + " of " + reviewed.length + " questions reviewed";
+}
+function keyFor(input) {
+  return namespace + ":" + input.id;
+}
+for (const input of [...reviewed, ...checklist]) {
+  try { input.checked = localStorage.getItem(keyFor(input)) === "yes"; } catch {}
+  input.addEventListener("change", () => {
+    try { localStorage.setItem(keyFor(input), input.checked ? "yes" : "no"); } catch {}
+    renderProgress();
+  });
+}
+renderProgress();
+
+function markLocation() {
+  for (const link of document.querySelectorAll(".contents a[href]")) {
+    if (link.getAttribute("href") === location.hash) {
+      link.setAttribute("aria-current", "location");
+      const group = link.closest("details");
+      if (group) group.open = true;
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
+}
+addEventListener("hashchange", markLocation);
+markLocation();
+
+function selectCommand(code) {
+  const selection = getSelection();
+  const range = document.createRange();
+  range.selectNodeContents(code);
+  selection.removeAllRanges();
+  selection.addRange(range);
+}
+for (const button of document.querySelectorAll(".copy")) {
+  button.addEventListener("click", async () => {
+    const box = button.closest(".code-box");
+    const code = box.querySelector("code");
+    const feedback = box.querySelector("[role=status]");
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      feedback.textContent = "Copied";
+      return;
+    } catch {}
+    selectCommand(code);
+    try {
+      if (document.execCommand("copy")) {
+        getSelection().removeAllRanges();
+        feedback.textContent = "Copied";
+        return;
+      }
+    } catch {}
+    feedback.textContent = "Selected. Use Ctrl+C or ⌘C.";
+  });
+}
+
+const cheatPrint = document.getElementById("print-cheat");
+cheatPrint.addEventListener("click", () => {
+  document.body.classList.add("print-cheat");
+  window.print();
+});
+addEventListener("afterprint", () => document.body.classList.remove("print-cheat"));
+</script>
+</body>
+</html>

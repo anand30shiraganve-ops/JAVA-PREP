@@ -1,0 +1,1326 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Java interview guide for design patterns, SOLID, clean code and behavior-preserving refactoring.">
+<title>Section 15 · Design Patterns, SOLID &amp; Clean Code | Interview Preparation</title>
+<style>:root {
+  color-scheme: light;
+  --ink: #182f28;
+  --body: #263b33;
+  --muted: #4c665b;
+  --accent: #17664f;
+  --line: #cbded4;
+  --paper: #fff;
+  --wash: #f4f8f6;
+  --sidebar: #eaf3ee;
+  --code: #142722;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1.1rem; }
+body { margin: 0; color: var(--body); background: var(--wash); font: 1rem/1.62 'Segoe UI', system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: .17em; }
+a:hover { color: #103e32; }
+:focus-visible { outline: 3px solid #167758; outline-offset: 3px; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; color: var(--ink); line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 4.8vw, 4.2rem); max-width: 15em; margin: .42rem 0 1rem; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); margin: .25rem 0 1rem; }
+h3 { font-size: clamp(1.35rem, 2.8vw, 1.8rem); margin: .25rem 0 1rem; }
+h4 { color: var(--ink); margin: 1rem 0 .35rem; font-size: 1rem; }
+p { margin: 0 0 .8rem; }
+li + li { margin-top: .24rem; }
+button { cursor: pointer; }
+code { font: .87em/1.55 'Cascadia Code', Consolas, monospace; }
+p code, td code { background: #eaf3ee; border-radius: .2rem; padding: .06rem .2rem; overflow-wrap: anywhere; }
+.skip { position: absolute; z-index: 2; left: 1rem; top: -10rem; background: white; padding: .6rem; }
+.skip:focus { top: .3rem; }
+.shell { max-width: 96rem; margin: auto; min-height: 100vh; display: grid; grid-template-columns: 18rem minmax(0, 1fr); }
+.sidebar { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; padding: 1.35rem 1rem 1.8rem; background: var(--sidebar); border-right: 1px solid var(--line); }
+.sidebar h2 { font: 700 1rem/1.4 system-ui, sans-serif; letter-spacing: 0; margin: .8rem 0 .4rem; }
+.sidebar details { margin-top: .55rem; padding: .55rem 0 0; border-top: 1px solid var(--line); }
+.sidebar summary { font-size: .87rem; }
+.sidebar ol, .sidebar ul { padding-left: 1.5rem; font-size: .83rem; margin: .45rem 0; }
+.sidebar li { margin: .22rem 0; }
+.sidebar a[aria-current=location] { background: #cee6d8; border-radius: .2rem; font-weight: 700; }
+.sidebar li[data-reviewed]::marker { color: var(--accent); font-weight: 800; }
+progress { accent-color: var(--accent); width: 100%; height: .9rem; vertical-align: middle; }
+#question-progress { font-size: .84rem; color: var(--muted); }
+main { min-width: 0; padding: clamp(1rem, 4vw, 3.75rem); max-width: 75rem; }
+.hero { padding: clamp(1rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: .9rem; background: #e6f2eb; }
+.eyebrow { color: var(--accent); font-weight: 750; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
+.hero .deck { font-size: 1.12rem; max-width: 47rem; }
+.hero .context { border-top: 1px solid #bdd6c8; margin-top: 1rem; padding-top: 1rem; max-width: 53rem; }
+.jumps, .question-nav { display: flex; gap: .6rem .9rem; flex-wrap: wrap; align-items: center; margin-top: .75rem; }
+.pill, .action { display: inline-flex; align-items: center; width: fit-content; text-decoration: none; background: #fff; color: #164e3d; border: 1px solid #93bbac; border-radius: .42rem; padding: .32rem .68rem; font: 650 .86rem/1.45 system-ui, sans-serif; }
+.pill:hover, .action:hover, .action[aria-pressed=true] { background: #d5eddf; }
+.action:disabled { opacity: .65; cursor: default; }
+.section-top { margin: 2.45rem 0 1rem; padding-top: .6rem; border-top: 3px solid var(--accent); }
+.card, .question { margin-bottom: 1.15rem; padding: clamp(.95rem, 3vw, 2rem); background: var(--paper); border: 1px solid var(--line); border-radius: .85rem; min-width: 0; }
+.question.is-reviewed { border-left: 4px solid #609c82; }
+.answer { margin: 1rem 0; padding: .85rem 1rem; background: #edf6f1; border-left: 4px solid var(--accent); border-radius: 0 .5rem .5rem 0; }
+.answer h4 { margin-top: 0; }
+.answer p:last-child { margin: 0; }
+.scope { margin: .75rem 0 .85rem; display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: .3rem .75rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: .5rem; }
+.scope dt { font-weight: 700; color: var(--ink); }
+.scope dd { margin: 0; }
+details { padding: .2rem 0; }
+summary { cursor: pointer; font-weight: 700; color: #164e3d; }
+.followups { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .9rem 0; padding: .55rem 0; }
+.followups details { margin: .35rem 0 .35rem 1.1rem; }
+.followups details p { margin: .3rem 0 .5rem .95rem; }
+.refs { color: var(--muted); font-size: .88rem; margin: .35rem 0 .75rem; }
+.mistake { background: #f8f3e9; padding: .65rem .8rem; border-left: 3px solid #a87535; border-radius: 0 .4rem .4rem 0; }
+.question-nav { justify-content: space-between; padding-top: .75rem; border-top: 1px solid var(--line); }
+.code-file { border: 1px solid var(--line); border-radius: .5rem; margin: .7rem 0; }
+.code-file summary { padding: .35rem .6rem; overflow-wrap: anywhere; }
+.code-wrap { background: var(--code); color: #e3f2eb; border-radius: .48rem; }
+.code-file .code-wrap { border-top-left-radius: 0; border-top-right-radius: 0; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .38rem .65rem; border-bottom: 1px solid #476457; color: #d7eae1; font-size: .79rem; overflow-wrap: anywhere; }
+.code-head .action { background: #285a49; color: white; border-color: #8ab7a4; white-space: nowrap; }
+.code-wrap pre { margin: 0; padding: .85rem; overflow: auto; line-height: 1.47; tab-size: 4; }
+.code-wrap code { font-size: .83rem; }
+table { width: 100%; border-collapse: collapse; font-size: .89rem; }
+th, td { border-bottom: 1px solid var(--line); padding: .52rem .55rem; text-align: left; vertical-align: top; }
+th { background: #edf6f1; color: var(--ink); line-height: 1.4; }
+.table-wrap { overflow-x: auto; }
+.table-wrap table { min-width: 570px; }
+.sheet-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.sheet-grid section { border: 1px solid var(--line); border-radius: .5rem; padding: .65rem .75rem; }
+.sheet-grid h3 { font-size: 1.1rem; }
+.sheet-grid dl { margin: 0; font-size: .89rem; }
+.sheet-grid dt { font-weight: 700; color: var(--ink); }
+.sheet-grid dd { margin: .12rem 0 .55rem; }
+.lab-steps { margin: 0 0 .7rem; padding-left: 1.4rem; }
+#rapid li { padding: .32rem 0; }
+.check-row { display: flex; align-items: flex-start; gap: .55rem; margin: .55rem 0; }
+.check-row input { margin-top: .35rem; accent-color: var(--accent); width: 1.05rem; height: 1.05rem; }
+.review-all summary { margin: .6rem 0; }
+.review-all label { font-size: .9rem; }
+.storage-note, .small { color: var(--muted); font-size: .88rem; }
+.run-status { border-left: 4px solid var(--accent); }
+footer { padding-bottom: 2rem; }
+@media (max-width: 850px) {
+  .shell { display: block; }
+  .sidebar { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: .85rem 1rem; }
+  .sheet-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 470px) {
+  .scope { grid-template-columns: 1fr; gap: .1rem; }
+  .scope dd { margin-bottom: .35rem; }
+  .question-nav { gap: .4rem; }
+}
+@media print {
+  @page { margin: 13mm; }
+  .sidebar, .skip, .jumps, .question-nav, button, .code-head, .no-print { display: none !important; }
+  .shell, main { display: block; margin: 0; padding: 0; max-width: none; min-height: 0; }
+  body { color: black; background: white; }
+  .question, .card { border: 0; padding: 0; }
+  body.print-cheat main > :not(#cheat) { display: none !important; }
+  body.print-cheat #cheat { margin: 0; }
+  body.print-cheat .sheet-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.print-cheat .sheet-grid dl { font-size: 10pt; }
+}
+
+.copy-feedback { margin-right: .35rem; }
+.check-row input { flex: none; }
+#skill-meter { width: min(100%, 24rem); }
+#labs .lab-steps li { margin: .25rem 0; }
+#cheat .sheet-grid dd { line-height: 1.45; }
+@media print {
+  body.print-cheat #cheat .sheet-grid { gap: 6mm; }
+  body.print-cheat #cheat .sheet-grid section { break-inside: avoid; }
+}
+</style></head>
+<body><a class="skip" href="#q01">Skip to Question 1</a><div class="shell">
+<aside class="sidebar"><div class="eyebrow">Section 15</div>
+<progress id="question-meter" max="20" value="0" aria-label="Questions reviewed"></progress>
+<div id="question-progress" role="status">0 of 20 questions reviewed</div>
+<nav id="toc" aria-label="Table of contents"><h2>Table of contents</h2><details open><summary>Part A · SOLID principles</summary><ol start="1"><li data-toc="q01"><a href="#q01">Single Responsibility</a></li><li data-toc="q02"><a href="#q02">Open/Closed</a></li><li data-toc="q03"><a href="#q03">Liskov Substitution</a></li><li data-toc="q04"><a href="#q04">Interface Segregation</a></li><li data-toc="q05"><a href="#q05">Dependency inversion and injection</a></li></ol></details><details><summary>Part B · Creational and structural patterns</summary><ol start="6"><li data-toc="q06"><a href="#q06">Factory variants</a></li><li data-toc="q07"><a href="#q07">Builder and validation</a></li><li data-toc="q08"><a href="#q08">Adapter</a></li><li data-toc="q09"><a href="#q09">Decorator, Proxy and transactions</a></li><li data-toc="q10"><a href="#q10">Facade</a></li></ol></details><details><summary>Part C · Behavioral patterns and Spring applications</summary><ol start="11"><li data-toc="q11"><a href="#q11">Strategy and Spring wiring</a></li><li data-toc="q12"><a href="#q12">Template Method versus Strategy</a></li><li data-toc="q13"><a href="#q13">Observer, Spring events and Kafka</a></li><li data-toc="q14"><a href="#q14">Validation chain</a></li><li data-toc="q15"><a href="#q15">Booking lifecycle and State</a></li></ol></details><details><summary>Part D · Clean code, refactoring and trade-offs</summary><ol start="16"><li data-toc="q16"><a href="#q16">Safe service refactoring</a></li><li data-toc="q17"><a href="#q17">Immutable value objects</a></li><li data-toc="q18"><a href="#q18">Layer boundaries</a></li><li data-toc="q19"><a href="#q19">Spring singleton scope</a></li><li data-toc="q20"><a href="#q20">Complete Tardis billing refactor</a></li></ol></details><details open><summary>Final revision</summary><ul><li><a href="#cheat">One-page cheat sheet</a></li><li><a href="#decision">Pattern decision table</a></li><li><a href="#labs">Five hands-on labs</a></li><li><a href="#rapid">15 rapid-fire questions</a></li><li><a href="#ranking">Priority ranking</a></li><li><a href="#plan">30-minute revision plan</a></li><li><a href="#review">Review checklist</a></li><li><a href="#sources">Official references</a></li></ul></details></nav></aside>
+<main>
+<header class="hero" id="top">
+  <div class="eyebrow">Interview Preparation · Section 15</div>
+  <h1>Design Patterns, SOLID &amp; Clean Code</h1>
+  <p class="deck">20 interview answers to practise aloud in 60–90 seconds, with five Java labs on choosing a design and refactoring while preserving behavior.</p>
+  <div class="context">
+    <p><strong>Résumé context.</strong> Your résumé describes 4+ years at GlobalLogic India building Java and Spring Boot applications. It describes DrivePulse test-drive booking and a Notification microservice, plus Tardis activity, attendance and billing generation with Kafka and Spring Scheduler triggers. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-d073744ce8a88191ba8e888edf1cd062_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Anand_Full_Stack_Resume.pdf</a></p>
+    <p><strong>Hypothetical practice.</strong> All proposed classes, patterns, rates, rules, provider behaviors, transaction and delivery choices, refactorings, tests and failure cases in this guide are practice examples. The first-person answers model how you would approach them in an interview.</p>
+  </div>
+  <div class="jumps"><a class="pill" href="#q01">Start questions</a>
+    <a class="pill" href="#version">Version setup</a><a class="pill" href="#labs">Hands-on labs</a>
+    <a class="pill" href="#plan">30-minute plan</a><a class="pill" href="#review">Review checklist</a>
+  </div>
+</header>
+<section class="card section-top" id="continuity"><h2>Connections to earlier sections</h2>
+  <ul>
+    <li>Use polymorphism and encapsulation to explain substitutable contracts and lifecycle behavior in Q3 and Q15. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-c90d231524b881918220635e10831108_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 02 · Core Java &amp; OOP</a></li>
+    <li>Apply Spring constructor injection, proxying and transaction boundaries to Q5, Q9, Q11 and Q18. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-dc92edfd94788191b0c17379d1534f3a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 03 · Spring Boot, MVC &amp; JPA</a></li>
+    <li>Apply service boundaries, local transactions and failure handling to Q10 and Q13. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-7621c0289be081919ea6cbc298988ace_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 04 · Microservices &amp; Distributed Systems</a></li>
+    <li>Reuse deterministic fixtures, tests for failure and database-boundary verification in Q14, Q16 and Q20. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-a1ab58b8a0e481919231f339e72ddbea_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 14 · JUnit 5, Mockito &amp; Integration Testing</a></li>
+  </ul>
+  <details><summary>Sections 01–14 in Library</summary><p class="small"><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-2e25ecb307ec8191bd3fbb10ea5c3d7d_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 01</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-c90d231524b881918220635e10831108_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 02</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-dc92edfd94788191b0c17379d1534f3a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 03</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-7621c0289be081919ea6cbc298988ace_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 04</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-10cb9f76a1308191be034346ddb7d962_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 05</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-e326dedb67488191abec6ddf62919071_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 06</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-2078efe0759c819181faa45f72fce314_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 07</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-f7d42a56c1e48191a6511a241a26395e_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 08</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-887c23f9f4088191a7ada4cc378a718f_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 09</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-8b1539a076608191b82b7d74e1db773c_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 10</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-3770e7973ae88191902a583babe69a0f_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 11</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-9ff7d32fe684819195f2dfb83fa3abba_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 12</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-ce9f5b8e61ec8191a44d4abec3090a5a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 13</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-a1ab58b8a0e481919231f339e72ddbea_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 14</a></p></details>
+</section>
+<section class="card" id="version"><h2>Versions for the practice project</h2>
+  <p>The standalone labs use a Java 21 JDK and run with <code>java File.java</code>. The Lab 1 Spring extension uses Java 21, Spring Boot 3.4.13, Maven 3.9.12 and Surefire 3.5.4, matching the relevant Section 14 versions. The Spring Boot parent manages the Spring and JUnit dependencies. Lab 5 uses Java 21’s <code>List.getFirst()</code>.</p>
+  <p class="refs"><a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html">Java 21 source-file launcher</a> · <a href="https://docs.spring.io/spring-boot/3.4/system-requirements.html">Spring Boot 3.4.13 system requirements</a> · <a href="https://maven.apache.org/surefire-archives/surefire-3.5.4/maven-surefire-plugin/">Maven Surefire 3.5.4</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html#getFirst()">Java 21 List.getFirst()</a></p>
+</section>
+
+<section aria-labelledby="part-A"><header class="section-top"><div class="eyebrow">Part A</div><h2 id="part-A">SOLID principles</h2></header>
+<article class="question" id="q01" aria-labelledby="q01-title">
+<div class="eyebrow">Question 01</div>
+<h3 id="q01-title">How would you apply the Single Responsibility Principle to a DrivePulse booking service that validates requests, persists bookings, and sends notifications?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I look at what causes each part of the service to change. An API field format can change with the HTTP contract. Slot eligibility changes with dealership policy. Persistence changes with how we safeguard reservations, and notification transport changes with provider requirements. I’d keep a booking application service that coordinates one use case. It invokes booking rules, attempts to reserve the slot inside the database transaction, and records any notification intent at the right boundary. I’d put a real collision guarantee in the database or reservation mechanism because a pre-check can race.</p><p>The trade-off is more boundaries to follow, so I’d extract responsibilities where there are different owners, reasons to change, or failure modes. For a small workflow with one stable rule, a private validation method and a repository call can be sufficient. I’d first protect the existing error codes, rejected-request behavior and write/notification order. A change to delivery timing belongs in its own tested change.</p></div>
+
+<p class="small"><a href="#lab-3">Run Lab 3 · Booking validation chain</a></p>
+<p><strong>Booking checks before extraction.</strong> Assert the same error and zero writes for an invalid request, one successful reservation for an eligible slot, and no confirmation for a rejected or conflicting write. Keep the current timing of successful confirmation in the test. Use a real database for the collision guarantee.</p>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Where would “the slot must be in the future” live?</summary><p>In the domain or a booking rule called by the use case. I’d inject a Clock and test exactly at the boundary.</p></details>
+<details><summary>Does SRP put every operation in its own class?</summary><p>No. I’d keep operations together when they change for the same business reason. Coordinating the booking use case is itself a responsibility.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Splitting methods by size and letting a notifier call inside the transaction define booking success.</p><nav class="question-nav" aria-label="Question 01 navigation"><a href="#toc">← Contents</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q02">Q02 →</a></nav></article>
+<article class="question" id="q02" aria-labelledby="q02-title">
+<div class="eyebrow">Question 02</div>
+<h3 id="q02-title">How would you apply the Open/Closed Principle when Tardis adds another billing calculation rule?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d identify what varies. If the new rule only changes an hourly rate and all contracts use the same formula, a rate table or configuration entry already handles the change cleanly. I’d verify a representative result for each rate and keep the current design. If several clients need independently changing algorithms, for example a flat amount, per-hour billing, or tiered billing, I’d define a BillingRule contract. The billing service would select a registered rule by business code, calculate the total, and continue the same save and notification workflow.</p><p>The trade-off is that a registry adds wiring and decisions about unsupported or duplicate codes. That earns its place when new rules arrive regularly or have dependencies of their own. I’d add tests for the new calculation and rerun the existing totals and side-effect tests. I’m aiming to keep the stable billing flow closed to this common type of change. Changes to the calculation contract itself may still require changes to that flow.</p></div>
+
+<p class="small"><a href="#lab-1">Run Lab 1 · Billing Strategy</a></p>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Does Open/Closed prohibit changing the registry or enum?</summary><p>No. Configuration and composition are expected change points. A closed enum is a valid trade-off if changing recognized business codes should require a code review.</p></details>
+<details><summary>How do you handle two customer groups needing the same formula?</summary><p>I’d reuse the same calculation and supply different data. Creating two classes with identical formulas would hide the real variation.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Replacing a configuration value with a new subtype for every customer.</p><nav class="question-nav" aria-label="Question 02 navigation"><a href="#q01">← Q01</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q03">Q03 →</a></nav></article>
+<article class="question" id="q03" aria-labelledby="q03-title">
+<div class="eyebrow">Question 03</div>
+<h3 id="q03-title">What is the Liskov Substitution Principle, and how would you fix an implementation that breaks its caller’s expectations?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I use Liskov Substitution to check whether a caller can use any implementation of a contract and still rely on the same promises. Imagine a NotificationSender promises to send a message with a subject and body. An SMS implementation throws if the subject is present, while callers are allowed to supply one. That implementation has strengthened a precondition. I’d move the subject into an EmailMessage accepted by an EmailSender. Where a caller needs interchangeable delivery, I’d define a shared TextSender contract that takes a recipient appropriate for the selected channel and the text both implementations support.</p><p>The trade-off is more precise types and a little mapping at the boundary. If all valid callers need only basic text and common receipts, one shared text interface is sufficient. I’d use shared contract tests for guarantees like returning an acceptance receipt on success and classifying provider rejections consistently. I’d also check that every argument the common contract allows works through the caller’s interface.</p></div>
+
+<details class="code-file"><summary>Java excerpt · contract mismatch and redesigned message types. Provider clients and implementations of the redesigned ports are application code.</summary><div class="code-wrap"><div class="code-head"><span>Java excerpt · contract mismatch and redesigned message types. Provider clients and implementations of the redesigned ports are application code.</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>interface NotificationSender {
+    // Subject may be supplied for any valid call.
+    void send(String recipient, String subject, String body);
+}
+
+final class BrokenSmsSender implements NotificationSender {
+    @Override
+    public void send(String recipient, String subject, String body) {
+        if (subject != null &amp;&amp; !subject.isBlank()) {
+            throw new UnsupportedOperationException(&quot;SMS cannot carry a subject&quot;);
+        }
+        // Delegate to the SMS client.
+    }
+}
+
+// Redesigned contracts. Callers choose the capability they need.
+record TextMessage(String recipient, String text) {}
+record EmailMessage(String recipient, String subject, String body) {}
+
+interface TextSender {
+    void send(TextMessage message);
+}
+
+interface EmailSender {
+    void send(EmailMessage message);
+}
+</code></pre></div></details>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Can a subtype add guarantees?</summary><p>Yes, if it still honors the original guarantees, accepts all inputs the contract permits, and preserves the promised exceptions and invariants.</p></details>
+<details><summary>Is throwing an exception always an LSP violation?</summary><p>No. A provider rejection or timeout can be valid if the interface specifies it. Throwing for an input the interface promises to support is the mismatch.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Using UnsupportedOperationException in an implementation whose interface promises that operation.</p><nav class="question-nav" aria-label="Question 03 navigation"><a href="#q02">← Q02</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q04">Q04 →</a></nav></article>
+<article class="question" id="q04" aria-labelledby="q04-title">
+<div class="eyebrow">Question 04</div>
+<h3 id="q04-title">How would you apply the Interface Segregation Principle to email, SMS, and WhatsApp implementations?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d look at the interfaces from each caller’s perspective. A booking confirmation use case might only need to send a message and get an acceptance result. A support workflow might need carrier delivery status. An email campaign might need attachments, while WhatsApp may require a preapproved template. If one provider interface promises all of those operations, implementations inherit methods that they can only stub out or throw from. I’d keep a small shared contract when semantics align, then add capability-specific interfaces where callers actually need them.</p><p>The trade-off is more types and more explicit provider selection. I’d avoid an interface per tiny action when the same clients always need those actions together. For three transports that genuinely support the same plain-message operation, a single NotificationSender interface with one method can be enough. I’d add contract tests for acceptance and error mapping so a planner and a notifier agree on what “sent” means.</p></div>
+
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Would a delivery-status operation go on every sender?</summary><p>I’d expose it separately when the support client needs it and only some providers can honor it. Acceptance and delivery are different states.</p></details>
+<details><summary>How is ISP different from LSP here?</summary><p>ISP shapes contracts around client needs. LSP checks whether an implementation preserves the guarantees of whichever contract it implements.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Filling optional operations with empty implementations or null results that callers interpret as success.</p><nav class="question-nav" aria-label="Question 04 navigation"><a href="#q03">← Q03</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q05">Q05 →</a></nav></article>
+<article class="question" id="q05" aria-labelledby="q05-title">
+<div class="eyebrow">Question 05</div>
+<h3 id="q05-title">How does the Dependency Inversion Principle differ from dependency injection?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I think of DIP as deciding which way the source-code dependencies point. A Tardis billing use case owns the invoices it needs to save and defines a small InvoiceStore port in its application boundary. A JPA adapter implements that port and maps the domain representation to persistence. Now billing logic can change without pulling provider or framework details into its decisions. Dependency injection is how the service receives that collaborator. I’d use a Spring constructor to supply it and keep required fields final. A plain unit test can call the same constructor with a fake.</p><p>I accept the interface and mapping because storage details change independently and because the boundary lets me test the use case on its own. If a concrete helper is a stable in-process calculation with no external effects, injecting it can be sufficient. Simply constructor-injecting a concrete vendor client still leaves the business logic dependent on that API, so DI by itself doesn’t demonstrate inversion.</p></div>
+<p class="refs"><a href="https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired.html">Spring constructor and collection injection</a></p>
+<details class="code-file"><summary>Spring excerpt · register a bean implementing InvoiceStore in the surrounding application. Spring uses the single constructor without @Autowired.</summary><div class="code-wrap"><div class="code-head"><span>Spring excerpt · register a bean implementing InvoiceStore in the surrounding application. Spring uses the single constructor without @Autowired.</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>import java.math.BigDecimal;
+import org.springframework.stereotype.Service;
+
+record Invoice(String employeeId, BigDecimal total) {}
+
+interface InvoiceStore {
+    Invoice save(Invoice invoice);
+}
+
+@Service
+final class RecordInvoice {
+    private final InvoiceStore store;
+
+    RecordInvoice(InvoiceStore store) {
+        this.store = store;
+    }
+
+    Invoice execute(String employeeId, BigDecimal total) {
+        return store.save(new Invoice(employeeId, total));
+    }
+}
+</code></pre></div></details>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Who owns the port?</summary><p>I’d put it with the use case or domain that needs the capability. Its methods should express that caller’s needs.</p></details>
+<details><summary>What if two spring beans implement the same port?</summary><p>For one fixed wiring choice I’d use a qualifier, a primary bean, or explicit configuration. If the choice depends on each request, I’d inject and validate a registry.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Copying every repository method into a port and exposing persistence details in each use case.</p><nav class="question-nav" aria-label="Question 05 navigation"><a href="#q04">← Q04</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q06">Q06 →</a></nav></article>
+</section>
+<section aria-labelledby="part-B"><header class="section-top"><div class="eyebrow">Part B</div><h2 id="part-B">Creational and structural patterns</h2></header>
+<article class="question" id="q06" aria-labelledby="q06-title">
+<div class="eyebrow">Question 06</div>
+<h3 id="q06-title">How do a simple factory, Factory Method, and Abstract Factory differ?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I start with what has to be created. A simple factory can use a switch or map to return a notification sender for the selected channel. A GoF Factory Method is a creation hook that a subclass overrides, while the base creator uses that product in its workflow. An Abstract Factory is a contract for creating a family of related products, for example a vendor-specific sender and delivery-status client that must be compatible. Those two GoF patterns address different reasons for varying creation.</p><p>For DrivePulse practice, I’d use a channel-to-sender lookup over Spring-managed adapters if I just need to pick an existing instance. If a caller actually needs a fresh object assembled with per-request inputs, a small factory method in the everyday sense can handle that without inheritance. I’d consider Abstract Factory when creating a whole vendor family together prevents mismatches. The trade-off is extra types and wiring. With one configured sender, direct constructor injection already expresses the entire dependency.</p></div>
+
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Is a static creation method the GoF Factory Method?</summary><p>A static helper can be a handy factory. The GoF pattern relies on an overridable creation hook used by a creator.</p></details>
+<details><summary>What if the provider is fixed at deployment?</summary><p>I’d wire the selected adapter once using configuration and inject it. I’d avoid looking it up on every send.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Calling Spring bean lookup a GoF Factory Method without an overridable creator hook.</p><nav class="question-nav" aria-label="Question 06 navigation"><a href="#q05">← Q05</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q07">Q07 →</a></nav></article>
+<article class="question" id="q07" aria-labelledby="q07-title">
+<div class="eyebrow">Question 07</div>
+<h3 id="q07-title">When would you use a Builder for a booking request or billing configuration?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d use a constructor or record for a small, fixed set of fields. A named static factory can express a meaningful variant, such as sameDayBooking, or centralize conversion from transport data. A Builder helps when several optional settings, defaults, or similar parameter types make construction hard to read. Someone looking at withGracePeriod or withNotificationChannel can see which input they are setting. A record describes the completed value. I can combine a record with a Builder if I need both styles.</p><p>I keep invariants in the path that constructs the final object, such as a record’s compact constructor. That way a caller that bypasses the Builder still can’t create a time window with end before start. I’d keep syntax and binding checks in the request boundary and checks requiring availability or permissions in the use case. A Builder adds API surface and may defer errors to build time, so I’d skip it for a clear two- or three-value constructor.</p></div>
+<p class="refs"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Record.html">Java Record contract</a></p>
+<details class="code-file"><summary>Java excerpt · the complete range value type. Create it from a constructor, a static factory, or a Builder that collects optional settings.</summary><div class="code-wrap"><div class="code-head"><span>Java excerpt · the complete range value type. Create it from a constructor, a static factory, or a Builder that collects optional settings.</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>import java.time.Instant;
+import java.util.Objects;
+
+record BookingWindow(Instant startsAt, Instant endsAt) {
+    BookingWindow {
+        Objects.requireNonNull(startsAt, &quot;start&quot;);
+        Objects.requireNonNull(endsAt, &quot;end&quot;);
+        if (!endsAt.isAfter(startsAt)) {
+            throw new IllegalArgumentException(&quot;End must be after start&quot;);
+        }
+    }
+}
+</code></pre></div></details>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Does a record make a List component immutable?</summary><p>The record is shallowly immutable. I’d make a defensive copy such as List.copyOf and check whether the contained values are themselves mutable.</p></details>
+<details><summary>Where should defaults live?</summary><p>I’d put creation defaults in the named factory or Builder for that creation path and validate the final object centrally. I’d test defaults as part of the public contract.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Validating only in the Builder and leaving the public constructor able to create invalid values.</p><nav class="question-nav" aria-label="Question 07 navigation"><a href="#q06">← Q06</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q08">Q08 →</a></nav></article>
+<article class="question" id="q08" aria-labelledby="q08-title">
+<div class="eyebrow">Question 08</div>
+<h3 id="q08-title">How would you integrate notification providers with different request formats, responses, and error codes?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d define a notification port in terms of what the booking flow needs, such as a request, an acceptance reference, and a small set of failure categories. Each adapter converts the message into the vendor payload, calls its client, and maps the response back. For example, I’d translate a vendor’s throttling response into a retryable category if its contract supports retry. I’d also preserve useful diagnostics such as request IDs and retry hints while keeping customer message content out of logs. A timeout can leave the acceptance result unknown, so retries need a provider-supported idempotency key or a reconciliation plan.</p><p>The trade-off is maintaining mapping code for each provider and keeping it aligned with vendor contract changes. I’d use a fake client to assert payloads and response mapping, then a provider contract test where available. When a vendor API already matches a small one-off internal caller and provider details do not cross the boundary, a private mapping method may be enough.</p></div>
+
+<p class="small"><a href="#lab-2">Run Lab 2 · Notification Adapter</a></p>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Does a 202 response prove delivery?</summary><p>It proves acceptance in this practice contract. I’d use a delivery callback or status endpoint to track what happened afterward.</p></details>
+<details><summary>Where does retry policy live?</summary><p>I’d let the adapter classify provider failures and preserve retry hints. The layer owning deadlines, idempotency and retry budgets can decide whether to retry.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Leaking vendor HTTP statuses into booking rules or mapping all failures to the same retriable outcome.</p><nav class="question-nav" aria-label="Question 08 navigation"><a href="#q07">← Q07</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q09">Q09 →</a></nav></article>
+<article class="question" id="q09" aria-labelledby="q09-title">
+<div class="eyebrow">Question 09</div>
+<h3 id="q09-title">How do Decorator and Proxy differ, and what does Spring’s proxy-based transaction behavior depend on?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d use a Decorator to add a composable behavior around a collaborator, such as measuring the elapsed time of a NotificationSender. The caller uses the same port and I can stack the wrapper with other concerns. A Proxy is a stand-in that mediates access. Spring’s transactional proxy intercepts an eligible call, applies transaction handling using the configured manager, and invokes the target. The shape can look similar, so I tell the interviewer what responsibility the wrapper has.</p><p>In Spring’s default proxy mode the method call must reach the Spring-managed proxy. If createBooking calls this.saveBooking on the same target, the inner annotation contributes no separate advice. An outer boundary may already have opened a transaction, so I verify the actual behavior. I’d put the transaction on the public use-case method or call a distinct managed collaborator when I need a different boundary. That structure costs an extra boundary. For a simple explicit timing hook at one site, I may need no wrapper.</p></div>
+<p class="refs"><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html">Spring @Transactional and proxy mode</a> · <a href="https://docs.spring.io/spring-framework/reference/core/aop/proxying.html">Spring proxying mechanisms</a></p>
+<details class="code-file"><summary>Spring excerpt · Booking, BookingRepository, and the configured transaction infrastructure are application dependencies.</summary><div class="code-wrap"><div class="code-head"><span>Spring excerpt · Booking, BookingRepository, and the configured transaction infrastructure are application dependencies.</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+class BookingWriter {
+    private final BookingRepository repository;
+
+    BookingWriter(BookingRepository repository) {
+        this.repository = repository;
+    }
+
+    @Transactional
+    public Booking save(Booking booking) {
+        return repository.save(booking);
+    }
+}
+
+// Inject BookingWriter in a separate bean and invoke writer.save(booking).
+// Spring transaction management and a transaction manager must be configured.
+</code></pre></div></details>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Does choosing a class-based proxy fix self-invocation?</summary><p>No. The internal target call still bypasses advice. A final method also cannot be overridden by a subclass-based proxy.</p></details>
+<details><summary>How would you prove the boundary works?</summary><p>I’d call through the injected bean in an integration test without a surrounding test transaction, trigger a failure, then query in a separate transaction to check rollback.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Moving a transactional annotation to an internally called helper and assuming its propagation setting still takes effect.</p><nav class="question-nav" aria-label="Question 09 navigation"><a href="#q08">← Q08</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q10">Q10 →</a></nav></article>
+<article class="question" id="q10" aria-labelledby="q10-title">
+<div class="eyebrow">Question 10</div>
+<h3 id="q10-title">How would you use a Facade to simplify a booking workflow for a caller?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d give the controller or another caller a single booking operation that accepts a command and returns a booking result. The facade can assemble application-level steps like checking eligibility, reserving a slot, and arranging confirmation. The domain model and rules own decisions such as whether the requested date is eligible or the booking can change state. I want the same invariants to apply when another entry point, such as a scheduling job, uses the capability.</p><p>The trade-off is that a facade can become a large service if it keeps accumulating domain rules and integrations. I’d keep its API centred on a use case and give it explicit dependencies. If I’m coordinating multiple services, a facade call does not give me one database transaction across them. I’d define which step owns each commit and what callers should see after a partial failure. If a single service already provides a clear booking operation, I’d expose it directly and skip the extra wrapper.</p></div>
+
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>How is a Facade different from an Adapter?</summary><p>I use a facade to simplify access to several operations. I use an adapter to translate a collaborator’s contract into an interface my application expects.</p></details>
+<details><summary>Can a facade expose lower-level APIs too?</summary><p>Specialized clients may use lower-level APIs when appropriate. I’d keep the common facade contract cohesive and make sure alternate paths still enforce the same domain rules.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Making the facade the only place with eligibility rules, so a second entry point bypasses them.</p><nav class="question-nav" aria-label="Question 10 navigation"><a href="#q09">← Q09</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q11">Q11 →</a></nav></article>
+</section>
+<section aria-labelledby="part-C"><header class="section-top"><div class="eyebrow">Part C</div><h2 id="part-C">Behavioral patterns and Spring applications</h2></header>
+<article class="question" id="q11" aria-labelledby="q11-title">
+<div class="eyebrow">Question 11</div>
+<h3 id="q11-title">How would you implement Tardis billing strategies in Spring Boot and handle duplicate or unsupported registrations?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d give each BillingRule a stable business code and a calculation method. A Spring configuration can register rule beans and inject a List of them into the billing service. I’d build an immutable map indexed by the business code when creating the service. A duplicate code is a configuration error, so I’d fail creation of that bean with the duplicate code in the message. An incoming unsupported plan is a request or data error. I’d reject it explicitly at the boundary rather than silently applying a different rate. If customers have additional configurable inputs, I’d pass a typed calculation context.</p><p>That design buys independent rule tests and a common billing workflow, with an up-front cost in registration and debugging. A switch can be clearer for two tiny stable formulas, and a rate table suits formulas that differ only by a constant. I’d test the rule outputs, registration errors, and an actual Spring context to prove the beans are wired together the way I expect.</p></div>
+<p class="refs"><a href="https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired.html">Spring constructor and collection injection</a></p>
+<p class="small"><a href="#lab-1">Run Lab 1 · Billing Strategy</a></p>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Why inject a List instead of Map&lt;String, BillingRule&gt;?</summary><p>Spring’s autowired map keys are bean names. I’d index the list by the business code so renaming a bean cannot silently change supported billing plans.</p></details>
+<details><summary>What about a mandatory billing plan with no bean?</summary><p>When the expected codes are known, I’d validate their presence during initialization as well as checking duplicates. With lazy initialization, I’d explicitly validate at startup if fast failure is required.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Using bean order to resolve duplicate strategies and making billing depend on whichever bean happens to come first.</p><nav class="question-nav" aria-label="Question 11 navigation"><a href="#q10">← Q10</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q12">Q12 →</a></nav></article>
+<article class="question" id="q12" aria-labelledby="q12-title">
+<div class="eyebrow">Question 12</div>
+<h3 id="q12-title">How do Template Method and Strategy solve different kinds of variation in a billing workflow?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d use Template Method when subclasses need a shared workflow with an intentional extension point. A base class might expose a final bill operation that validates input, invokes an overridable calculate step, and persists the invoice. The base class controls step order. Strategy keeps the same order in a regular service but composes a BillingRule for the variable calculation. The service can pick a different rule for each bill without changing the enclosing service type.</p><p>For Tardis practice I’d start with Strategy when calculation is the only variable part. It gives me focused tests and avoids a deep hierarchy. The trade-off is selecting and wiring collaborators. I’d consider Template Method where there is a stable family of always-related steps and inheritance is already a natural fit. If no new variants are expected, I’d keep one normal method with named helpers. In a Spring service I’d keep the transactional entry point eligible for proxying. A final template can live in plain Java with a separate transactional entry point if needed.</p></div>
+<p class="refs"><a href="https://docs.spring.io/spring-framework/reference/core/aop/proxying.html">Spring proxying mechanisms</a></p>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Could I combine the two?</summary><p>Yes. A fixed workflow can itself delegate one step to a Strategy. I’d do that only if the workflow and calculation vary independently enough to justify both.</p></details>
+<details><summary>What happens if a subclass needs to skip validation?</summary><p>I’d reconsider whether it belongs in the same workflow. A hook that lets callers bypass a required invariant weakens the template’s contract.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Creating a hierarchy for one replaceable formula, then copying the base workflow whenever the sequence changes.</p><nav class="question-nav" aria-label="Question 12 navigation"><a href="#q11">← Q11</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q13">Q13 →</a></nav></article>
+<article class="question" id="q13" aria-labelledby="q13-title">
+<div class="eyebrow">Question 13</div>
+<h3 id="q13-title">How does Observer relate to Spring application events and Kafka?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I describe Observer as a publisher announcing a change to interested subscribers. A Spring application event is a useful in-process example. The default multicaster invokes listeners in the publishing thread unless configured otherwise. If a plain listener runs inside a transaction, it can act before commit. With TransactionalEventListener I can bind to a phase, normally AFTER_COMMIT, and by default there is no delivery when publication happens outside a transaction. That helps with local timing, while the callback still depends on the running process.</p><p>I’d use Kafka where independently deployed services need durable brokered communication and consume at their own pace. I’d design for possible replay, key by the entity where per-partition ordering matters, and make consumers idempotent. A database commit and an ordinary Kafka publish are separate effects. If a booking or invoice event must survive a crash between them, I’d record an outbox entry in the same database transaction and publish it with retry. A direct method call is simpler for one synchronous collaborator.</p></div>
+<p class="refs"><a href="https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/context/event/SimpleApplicationEventMulticaster.html">Spring 6.2 event multicaster</a> · <a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/event.html">Spring transaction-bound events</a> · <a href="https://kafka.apache.org/40/design/design/#message-delivery-semantics">Apache Kafka delivery semantics</a></p>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Does AFTER_COMMIT make delivery durable?</summary><p>No. It aligns local execution with commit. A crash can still prevent execution, so I’d use a durable handoff for mandatory delivery.</p></details>
+<details><summary>If a Kafka message is received twice, what would you protect?</summary><p>I’d store a stable processed event ID or enforce a business uniqueness constraint with the database update. External sends need their own idempotency or reconciliation.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Assuming a broker transaction automatically makes external notifications and database writes exactly once.</p><nav class="question-nav" aria-label="Question 13 navigation"><a href="#q12">← Q12</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q14">Q14 →</a></nav></article>
+<article class="question" id="q14" aria-labelledby="q14-title">
+<div class="eyebrow">Question 14</div>
+<h3 id="q14-title">When would you use Chain of Responsibility for booking validation, and how would you choose fail-fast or collect-all?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d use an ordered chain when booking checks can evolve independently and the order matters. For example, a missing customer identifier and an invalid start time can be evaluated independently. I’d return both field errors to help the UI correct them in one request. I’d stop early when a prerequisite is missing, when a check requires sensitive information the caller hasn’t been authorized to access, or when the next step would make an expensive database or remote request on invalid input. A practical chain can collect cheap independent checks and cleanly enter a second phase only if they pass.</p><p>The trade-off is that the execution order and whether a rule short-circuits need to be visible. I’d use an explicit ordered list, stable error codes, and tests that prove fail-fast skips later rules and collect-all has deterministic order. If all validation fits in three straightforward conditions, a small named method can be clearer. Slot uniqueness still needs enforcement when I write the reservation.</p></div>
+
+<p class="small"><a href="#lab-3">Run Lab 3 · Booking validation chain</a></p>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Is collecting every error the classic behavior of Chain of Responsibility?</summary><p>Classic implementations often stop once a handler handles a request. Accumulating errors is a pipeline variant where each applicable rule contributes a result.</p></details>
+<details><summary>How do you test time-dependent checks?</summary><p>I’d inject a fixed clock, then cover one second below the cutoff, exactly at the cutoff, and a missing timestamp without relying on wall-clock time.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Calling all expensive or dependent checks even when required fields are absent.</p><nav class="question-nav" aria-label="Question 14 navigation"><a href="#q13">← Q13</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q15">Q15 →</a></nav></article>
+<article class="question" id="q15" aria-labelledby="q15-title">
+<div class="eyebrow">Question 15</div>
+<h3 id="q15-title">How would you model a booking lifecycle with State, and when are an enum and transition rules enough?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d list valid events per booking status before choosing the representation. For example, REQUESTED supports confirmation or cancellation, CONFIRMED supports completion or cancellation, and terminal states reject further changes. I’d start with an enum and one transition function in the booking domain object. A caller sends a command like COMPLETE, and the domain applies a valid transition or raises a specific error while leaving the current status intact. The resulting error can be mapped to a conflict at the API edge when appropriate.</p><p>I’d consider State objects if each status accumulates different operation logic, such as eligibility and required data for several actions. State distributes behavior across objects, with a trade-off in file count and how easily I can audit the complete transition graph. I’d keep the stored status explicit and test valid and invalid pairs, terminal states and unchanged state on rejection. A database version check or guarded update is still needed for concurrent commands on the same persisted booking.</p></div>
+
+<p class="small"><a href="#lab-4">Run Lab 4 · Booking state transitions</a></p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Current status</th><th scope="col">Allowed commands</th></tr></thead><tbody><tr><th scope="row">Requested</th><td>Confirm → Confirmed. Cancel → Cancelled.</td></tr><tr><th scope="row">Confirmed</th><td>Complete → Completed. Cancel → Cancelled.</td></tr><tr><th scope="row">Completed / Cancelled</th><td>Reject further commands in this exercise.</td></tr></tbody></table></div>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>How would you stop confirmation and cancellation overwriting each other?</summary><p>I’d use an optimistic version or conditional update and reload on conflict. Then I’d evaluate the command again under the business retry policy.</p></details>
+<details><summary>Should a duplicate CONFIRM command always be invalid?</summary><p>The practice state model rejects it. In a retried API I might return the original success for the same idempotency key. I’d make that an explicit contract.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Exposing a public status setter that allows transitions outside the domain rules.</p><nav class="question-nav" aria-label="Question 15 navigation"><a href="#q14">← Q14</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q16">Q16 →</a></nav></article>
+</section>
+<section aria-labelledby="part-D"><header class="section-top"><div class="eyebrow">Part D</div><h2 id="part-D">Clean code, refactoring and trade-offs</h2></header>
+<article class="question" id="q16" aria-labelledby="q16-title">
+<div class="eyebrow">Question 16</div>
+<h3 id="q16-title">What would you flag in a long Java service method with nested conditions, unclear names, and duplicated validation?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d first map the visible behavior. Which invalid condition wins when two are true? What exception or response do clients see? When are the repository and notifier called? I’d add characterization tests covering one success, each failure branch, and cases where two invalid inputs compete. Then I’d rename variables to express the business meaning and extract any repeated pure predicate while keeping the same call positions. I’d flatten nesting with guard clauses one branch at a time and rerun the tests after each small change.</p><p>I’d consolidate validations only once I’ve verified they have the same meaning, error contract, and ordering. For example, moving an expensive availability check ahead of basic input validation can change both latency and the returned error. The trade-off is doing several reviewable edits instead of a larger rewrite. If clearer names and a couple of named methods make it easy to read, I’d stop there. A pattern is worthwhile when the tests and upcoming changes reveal a real boundary.</p></div>
+
+<p class="small"><a href="#lab-5">Run Lab 5 · Behavior-preserving billing refactor</a></p>
+<p><strong>Regression example.</strong> Lab 5 uses a negative-hours request with an unknown plan to check that the negative-hours error wins, with zero side effects. A save failure must skip the notifier, and the premium total must retain its rounding. Run the suite before and after each edit.</p>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>What tests matter if you change condition order?</summary><p>I’d test inputs that hit multiple invalid conditions and verify the existing error precedence and whether any dependency was invoked.</p></details>
+<details><summary>What if a duplicated check is actually a bug?</summary><p>I’d capture the current behavior before the refactor, agree the desired behavior, then change it with a dedicated regression test in a separate step.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Reordering guards, extracting code and changing error messages in one commit without checking the existing contract.</p><nav class="question-nav" aria-label="Question 16 navigation"><a href="#q15">← Q15</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q17">Q17 →</a></nav></article>
+<article class="question" id="q17" aria-labelledby="q17-title">
+<div class="eyebrow">Question 17</div>
+<h3 id="q17-title">How would you model a billing amount or booking time window as an immutable value object?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d use a value object when a group of fields carries a rule I want every caller to respect. For billing, Money can contain a BigDecimal and a Currency. I’d normalize its scale according to a defined policy to make equality meaningful, and apply rounding at a deliberate business step. BigDecimal equality includes scale, so I’d test that values like 10.0 and 10.00 compare as intended under the chosen representation. I’d avoid constructing currency values from binary floating-point inputs.</p><p>For a booking range I’d use start and end Instants and require start to be strictly before end. I’d make the interval convention explicit, for example start-inclusive and end-exclusive, and resolve local user input in the dealership zone before constructing the range. I’d handle ambiguous or missing local times where daylight-saving transitions apply. These types add mapping and an extra concept. A single Instant or a BigDecimal is sufficient where no shared rules or cross-field invariants need protection.</p></div>
+<p class="refs"><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Record.html">Java Record contract</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html#equals(java.lang.Object)">Java 21 BigDecimal comparison and scale</a> · <a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html">Java Instant</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/zone/ZoneRules.html#getValidOffsets(java.time.LocalDateTime)">Java 21 ZoneRules and local offsets</a></p>
+<details class="code-file"><summary>Java excerpt · amount equality includes normalized scale and currency. This example uses ISO currency precision and rejects excess precision.</summary><div class="code-wrap"><div class="code-head"><span>Java excerpt · amount equality includes normalized scale and currency. This example uses ISO currency precision and rejects excess precision.</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.Currency;
+import java.util.Objects;
+
+record BillingAmount(BigDecimal amount, Currency currency) {
+    BillingAmount {
+        Objects.requireNonNull(amount, &quot;amount&quot;);
+        Objects.requireNonNull(currency, &quot;currency&quot;);
+
+        int scale = currency.getDefaultFractionDigits();
+        if (scale &lt; 0) {
+            throw new IllegalArgumentException(&quot;Unsupported currency: &quot; + currency);
+        }
+        // Round earlier at the agreed billing step. Reject excess precision here.
+        amount = amount.setScale(scale, RoundingMode.UNNECESSARY);
+    }
+}
+</code></pre></div></details>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Should the amount reject negative values?</summary><p>That depends on its domain. I might reject negatives in ChargeAmount while allowing signed values in Money for refunds or adjustments.</p></details>
+<details><summary>How would you verify the time-window invariant?</summary><p>I’d test zero-length, reversed, and adjacent ranges, plus time-zone conversion at the input boundary where local times are interpreted.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Relying on record equality for raw BigDecimal values without choosing how scale affects identity.</p><nav class="question-nav" aria-label="Question 17 navigation"><a href="#q16">← Q16</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q18">Q18 →</a></nav></article>
+<article class="question" id="q18" aria-labelledby="q18-title">
+<div class="eyebrow">Question 18</div>
+<h3 id="q18-title">How do you keep controllers, services, repositories, and external adapters focused?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d let the controller bind the HTTP request, apply field and format validation, and translate application errors into HTTP responses through a consistent exception mapper. The booking or billing use case owns coordination, application authorization, business validation and the local transaction boundary. The domain owns invariants that must hold across entry points. A repository deals with persistence concerns such as queries and mapping, with database constraints as the backstop for concurrent writes. An external adapter translates a provider’s payload and failure into the application’s language.</p><p>I’d keep the transaction around the data changes that must commit together. A slow external call inside it can hold locks or connections and still leaves external side effects when the database rolls back. If notification delivery is required after commit, I’d discuss a durable handoff. Clear layers help isolate errors and test each boundary, with a cost in mapping and types. For straightforward CRUD I’d keep a small service and modest models, adding ports where dependencies or domain rules warrant them.</p></div>
+<p class="refs"><a href="https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html">Spring MVC validation</a> · <a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html">Spring @Transactional and proxy mode</a></p>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Where do database conflicts become HTTP 409?</summary><p>I’d map the recognized database conflict to an application error at the persistence or application boundary, then translate that error in the HTTP layer.</p></details>
+<details><summary>Who enforces invariants when Kafka and HTTP both update bookings?</summary><p>I’d use the shared use case and domain rules. Each entry point can retain its own transport-specific validation and error handling.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Letting the controller enforce business rules that non-HTTP callers never execute.</p><nav class="question-nav" aria-label="Question 18 navigation"><a href="#q17">← Q17</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q19">Q19 →</a></nav></article>
+<article class="question" id="q19" aria-labelledby="q19-title">
+<div class="eyebrow">Question 19</div>
+<h3 id="q19-title">When is a Spring singleton-scoped bean appropriate, and how do you keep it safe under concurrency?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d use the default singleton scope for a service whose dependencies can be shared and whose per-request data stays in method arguments or local variables. Spring keeps one shared bean instance for a bean definition within a container. A GoF Singleton controls instance creation from inside the class, usually with a static accessor or enum. With Spring, separate bean definitions can create separate instances of the same class, and separate containers can create their own beans.</p><p>I’d avoid fields such as currentBooking or currentInvoice because requests can interleave and overwrite each other. A final field is appropriate for an immutable configuration or a thread-safe collaborator, but final alone doesn’t make a mutable list or map safe. I’d use immutable collections or an explicitly thread-safe cache where caching is needed and handle compound operations carefully. Keeping per-request data in locals is simple and cheap. I’d choose a request scope only when there is genuine request lifecycle state, and durable shared state belongs in an appropriate external store.</p></div>
+<p class="refs"><a href="https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html">Spring bean scopes</a></p>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>Would making a service prototype fix all concurrency issues?</summary><p>No. A directly injected prototype resolves when the singleton is created unless a provider or another lookup mechanism is used. Shared collaborators also need to be safe.</p></details>
+<details><summary>How would you review a singleton service for thread safety?</summary><p>I’d inspect fields, mutations after construction, dependencies and compound operations. I’d look for request data or unsafe lazy initialization shared across threads.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Assuming singleton scope serializes method calls or makes shared state safe.</p><nav class="question-nav" aria-label="Question 19 navigation"><a href="#q18">← Q18</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#q20">Q20 →</a></nav></article>
+<article class="question" id="q20" aria-labelledby="q20-title">
+<div class="eyebrow">Question 20</div>
+<h3 id="q20-title">How would you refactor a Tardis billing service that selects a policy, writes an invoice, and sends a notification?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d begin by describing the existing behavior in this hypothetical Tardis service. It rejects negative hours before checking the plan, computes a decimal total with the existing rounding rule, saves the invoice, then passes the stored invoice to the notifier and returns it. I’d write characterization tests before moving anything. I’d cover both plans, fractional and zero hours, invalid input, save failure, and notifier failure. My first edit would extract the pure calculation into a named method while keeping validation precedence and orchestration in the same order.</p><p>I’d run the same contract scenarios on the old and new implementations. In a real Spring service I’d also protect the transaction from accidental changes with a test through the managed entry point. If future policies require independent calculation behavior, I’d consider Strategy next. If notification failure should affect commits differently, that’s a product decision with its own tests. I’d stop after the extraction if the method reads clearly and the current rates only vary by data.</p></div>
+<p class="refs"><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html">Spring @Transactional and proxy mode</a></p>
+<p class="small"><a href="#lab-5">Run Lab 5 · Behavior-preserving billing refactor</a></p>
+<h4>Starting point and smallest useful change</h4><p>Both methods run in Lab 5. Dependencies, port interfaces and the test fixture are defined there.</p>
+<details class="code-file"><summary>Before · Java method excerpt</summary><div class="code-wrap"><div class="code-head"><span>Before · Java method excerpt</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>public Invoice bill(String employeeId, String plan, BigDecimal hours) {
+    if (hours.signum() &lt; 0) {
+        throw new IllegalArgumentException(&quot;Negative hours&quot;);
+    }
+    BigDecimal rate;
+    if (&quot;STANDARD&quot;.equals(plan)) {
+        rate = new BigDecimal(&quot;50.00&quot;);
+    } else if (&quot;PREMIUM&quot;.equals(plan)) {
+        rate = new BigDecimal(&quot;75.00&quot;);
+    } else {
+        throw new IllegalArgumentException(&quot;Unknown plan: &quot; + plan);
+    }
+    BigDecimal total = hours.multiply(rate).setScale(2, RoundingMode.HALF_UP);
+    Invoice saved = repository.save(new Invoice(employeeId, total));
+    notifier.send(saved);
+    return saved;
+}
+</code></pre></div></details>
+<details class="code-file"><summary>After · Java method excerpt</summary><div class="code-wrap"><div class="code-head"><span>After · Java method excerpt</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>public Invoice bill(String employeeId, String plan, BigDecimal hours) {
+    BigDecimal total = calculateTotal(plan, hours);
+    Invoice saved = repository.save(new Invoice(employeeId, total));
+    notifier.send(saved);
+    return saved;
+}
+
+private BigDecimal calculateTotal(String plan, BigDecimal hours) {
+    if (hours.signum() &lt; 0) {
+        throw new IllegalArgumentException(&quot;Negative hours&quot;);
+    }
+    BigDecimal rate;
+    if (&quot;STANDARD&quot;.equals(plan)) {
+        rate = new BigDecimal(&quot;50.00&quot;);
+    } else if (&quot;PREMIUM&quot;.equals(plan)) {
+        rate = new BigDecimal(&quot;75.00&quot;);
+    } else {
+        throw new IllegalArgumentException(&quot;Unknown plan: &quot; + plan);
+    }
+    return hours.multiply(rate).setScale(2, RoundingMode.HALF_UP);
+}
+</code></pre></div></details>
+<div class="table-wrap"><table><thead><tr><th scope="col">Behavior to preserve</th><th scope="col">What the same tests check in both implementations</th></tr></thead><tbody><tr><th scope="row">Calculation</th><td>Standard and premium amounts, half-up rounding at a tie, and zero-hours output.</td></tr><tr><th scope="row">Invalid input</th><td>Negative hours take precedence over an unknown plan. Neither error writes or notifies.</td></tr><tr><th scope="row">Success</th><td>Save before notification. The stored invoice instance goes to the notifier and caller.</td></tr><tr><th scope="row">Dependency failure</th><td>A save failure prevents notification. A notifier failure propagates after the fake stores the invoice.</td></tr></tbody></table></div>
+<p><strong>Spring verification.</strong> Add an integration test through the existing managed bean to check actual rollback or commit behavior. The fake repository deliberately models a completed write on return. It does not establish how any real transaction handles a propagated notification error.</p>
+<details class="followups"><summary>Two interviewer follow-ups</summary>
+<details><summary>What changes if you add an outbox?</summary><p>I’d agree on the new externally visible contract. Delivery becomes asynchronous and may be retried. I’d test atomic persistence of the invoice and outbox entry, duplicates, and eventual delivery separately.</p></details>
+<details><summary>Why check that the stored invoice is used?</summary><p>Persistence may add fields or return an updated instance. Sending or returning the pre-save object might change an observable value even if the numeric total is identical.</p></details>
+</details><p class="mistake"><strong>Common mistake.</strong> Moving notification after commit as part of a cleanup and silently changing failure behavior.</p><nav class="question-nav" aria-label="Question 20 navigation"><a href="#q19">← Q19</a><button class="action" type="button" data-review aria-pressed="false">Mark reviewed</button><a href="#cheat">Final revision →</a></nav></article>
+</section>
+<section class="card section-top" id="cheat"><h2>One-page cheat sheet</h2><p class="no-print"><button class="action" id="print-cheat" type="button">Print cheat sheet</button></p><div class="sheet-grid">
+<section><h3>SOLID</h3><dl><dt>Single Responsibility</dt><dd>Group code that changes for the same reason.</dd><dt>Open/Closed</dt><dd>Define extension points around known variation. Use data for data changes.</dd><dt>Liskov Substitution</dt><dd>Keep caller guarantees for inputs, results, errors and invariants.</dd><dt>Interface Segregation</dt><dd>Express the capabilities each client needs.</dd><dt>Dependency Inversion</dt><dd>Let the use case own its ports. Inject adapters at composition time.</dd></dl></section>
+<section><h3>Patterns</h3><dl><dt>Factory variants</dt><dd>Simple factory selects. Factory Method uses a creator hook. Abstract Factory creates compatible products.</dd><dt>Builder</dt><dd>Guide construction. Enforce invariants in the final value.</dd><dt>Adapter / Facade</dt><dd>Translate an interface / simplify a workflow.</dd><dt>Decorator / Proxy</dt><dd>Compose behavior / mediate access.</dd><dt>Strategy / Template Method</dt><dd>Compose a variable algorithm / inherit hooks in a fixed sequence.</dd><dt>Observer</dt><dd>Notify subscribers. Check durability, timing and failure semantics.</dd><dt>Chain / State</dt><dd>Order checks / vary behavior by lifecycle status.</dd></dl></section>
+<section><h3>Code smells</h3><dl><dt>Long method and deep nesting</dt><dd>Name the business steps. Use guards while keeping error precedence.</dd><dt>Duplicated validation</dt><dd>Check that inputs, failure and timing mean the same thing.</dd><dt>Primitive obsession</dt><dd>Use a value object when multiple fields share an invariant.</dd><dt>Provider types in business code</dt><dd>Translate to an application port at the boundary.</dd><dt>Shared mutable fields</dt><dd>Keep request state local. Check shared collaborators for thread safety.</dd><dt>Pattern for one stable branch</dt><dd>Keep the simplest design that protects the current behavior.</dd></dl></section>
+</div></section>
+<section class="card" id="decision"><h2>Pattern decision table</h2><div class="table-wrap"><table><thead><tr><th scope="col">Pattern</th><th scope="col">Problem it solves</th><th scope="col">Trade-off</th><th scope="col">When a simpler design is sufficient</th></tr></thead><tbody><tr><th scope="row">Factory</th><td>Centralize creation or choose a provider</td><td>A registry or creator adds wiring. Abstract Factory also couples compatible product families.</td><td>Inject one configured sender. Use a switch for a few stable choices.</td></tr><tr><th scope="row">Strategy</th><td>Swap a calculation while keeping the use-case sequence</td><td>Requires a shared contract, selection, and clear handling of duplicates or unknown codes.</td><td>Use a rate table for data-only differences or a short switch for stable formulas.</td></tr><tr><th scope="row">Template Method</th><td>Fix workflow order while subclasses vary selected steps</td><td>Inheritance couples variants to the base class and its hooks.</td><td>Keep one method with named helpers. Compose a rule if only one step varies.</td></tr><tr><th scope="row">Adapter</th><td>Translate a third-party contract into an application port</td><td>Own request, response, and error mappings as the provider evolves.</td><td>A private mapping method can serve one stable caller.</td></tr><tr><th scope="row">Decorator</th><td>Wrap the same interface with composable behavior</td><td>Wrapper order affects timing and other behaviors such as retry.</td><td>Use a local timing or logging call for one usage.</td></tr><tr><th scope="row">Proxy</th><td>Mediate access or apply interception such as transactions</td><td>Advice depends on the invocation path and proxy eligibility.</td><td>Use explicit calls or an explicit transaction template when that boundary is clearer.</td></tr><tr><th scope="row">Facade</th><td>Expose one coarse-grained operation over several collaborators</td><td>Can accumulate unrelated orchestration and conceal partial failures.</td><td>Expose the existing use-case method directly when it already provides a clear entry point.</td></tr><tr><th scope="row">State</th><td>Encapsulate behavior that changes with lifecycle state</td><td>More types make the full transition graph harder to see.</td><td>Keep an enum and explicit transition rules for a small lifecycle.</td></tr></tbody></table></div></section>
+<section class="section-top" id="labs"><h2>Five hands-on labs</h2>
+<div class="card run-status" id="lab-results"><h3>Run results</h3>
+<p>All five standalone commands exited successfully with OpenJDK 21.0.13.1. Lab 5 ran seven scenarios against each implementation. The optional Spring wiring test was not run because Maven was unavailable in this environment.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Run</th><th scope="col">Observed output</th></tr></thead><tbody><tr><th scope="row"><a href="#lab-1">Billing Strategy</a></th><td>PASS lab 1: 6 strategy checks</td></tr><tr><th scope="row"><a href="#lab-2">Notification Adapter</a></th><td>PASS lab 2: 6 adapter checks</td></tr><tr><th scope="row"><a href="#lab-3">Booking validation chain</a></th><td>PASS lab 3: 5 validation checks</td></tr><tr><th scope="row"><a href="#lab-4">Booking state transitions</a></th><td>PASS lab 4: 9 transition scenarios</td></tr><tr><th scope="row"><a href="#lab-5">Behavior-preserving billing refactor</a></th><td>PASS lab 5: legacy, 7 scenarios / PASS lab 5: refactored, 7 scenarios</td></tr></tbody></table></div>
+</div>
+<article class="card" id="lab-1"><h3>Lab 1 · Billing Strategy</h3>
+<p>Add independent billing calculations without changing the use-case flow. The Spring extension exercises the actual collection wiring. <a href="#q11">Question 11</a></p>
+<h4>Prerequisites and run</h4>
+<ol class="lab-steps"><li>Use a Java 21 JDK. Check <code>java -version</code> in the terminal.</li>
+<li>Save the complete file below as <code>BillingStrategyLab.java</code> in an empty practice directory.</li>
+<li>From that directory run the command below. The Java launcher compiles and runs the source file. The checks throw on failure without an <code>-ea</code> flag.</li></ol>
+<details class="code-file"><summary>BillingStrategyLab.java</summary><div class="code-wrap"><div class="code-head"><span>BillingStrategyLab.java</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code data-file="BillingStrategyLab.java">import java.math.BigDecimal;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+
+public class BillingStrategyLab {
+    public interface BillingRule {
+        String code();
+        BigDecimal total(int hours);
+    }
+
+    public static final class StandardRule implements BillingRule {
+        public String code() { return &quot;STANDARD&quot;; }
+
+        public BigDecimal total(int hours) {
+            return new BigDecimal(&quot;50.00&quot;).multiply(BigDecimal.valueOf(hours));
+        }
+    }
+
+    public static final class PremiumRule implements BillingRule {
+        public String code() { return &quot;PREMIUM&quot;; }
+
+        public BigDecimal total(int hours) {
+            return new BigDecimal(&quot;75.00&quot;).multiply(BigDecimal.valueOf(hours));
+        }
+    }
+
+    public static final class BillingService {
+        private final Map&lt;String, BillingRule&gt; rules;
+
+        public BillingService(List&lt;BillingRule&gt; registeredRules) {
+            Map&lt;String, BillingRule&gt; byCode = new HashMap&lt;&gt;();
+            for (BillingRule rule : registeredRules) {
+                String code = Objects.requireNonNull(rule.code(), &quot;rule code&quot;);
+                if (byCode.putIfAbsent(code, rule) != null) {
+                    throw new IllegalStateException(&quot;Duplicate billing rule: &quot; + code);
+                }
+            }
+            rules = Map.copyOf(byCode);
+        }
+
+        public BigDecimal total(String code, int hours) {
+            if (hours &lt; 0) {
+                throw new IllegalArgumentException(&quot;Hours must be non-negative&quot;);
+            }
+            BillingRule rule = code == null ? null : rules.get(code);
+            if (rule == null) {
+                throw new IllegalArgumentException(&quot;Unsupported billing rule: &quot; + code);
+            }
+            return rule.total(hours);
+        }
+    }
+
+    public static void main(String[] args) {
+        BillingService service = new BillingService(
+                List.of(new StandardRule(), new PremiumRule()));
+        equal(new BigDecimal(&quot;100.00&quot;), service.total(&quot;STANDARD&quot;, 2));
+        equal(new BigDecimal(&quot;150.00&quot;), service.total(&quot;PREMIUM&quot;, 2));
+        equal(new BigDecimal(&quot;0.00&quot;), service.total(&quot;STANDARD&quot;, 0));
+        rejects(IllegalArgumentException.class, &quot;Unsupported billing rule: UNKNOWN&quot;,
+                () -&gt; service.total(&quot;UNKNOWN&quot;, 2));
+        rejects(IllegalArgumentException.class, &quot;Hours must be non-negative&quot;,
+                () -&gt; service.total(&quot;STANDARD&quot;, -1));
+        rejects(IllegalStateException.class, &quot;Duplicate billing rule: STANDARD&quot;,
+                () -&gt; new BillingService(List.of(new StandardRule(), new StandardRule())));
+        System.out.println(&quot;PASS lab 1: 6 strategy checks&quot;);
+    }
+
+    static void equal(Object expected, Object actual) {
+        if (!Objects.equals(expected, actual)) {
+            throw new AssertionError(&quot;Expected &quot; + expected + &quot; but got &quot; + actual);
+        }
+    }
+
+    static void rejects(Class&lt;? extends RuntimeException&gt; type, String message, Runnable call) {
+        try {
+            call.run();
+        } catch (RuntimeException failure) {
+            if (!type.isInstance(failure)) {
+                throw new AssertionError(&quot;Unexpected exception type&quot;, failure);
+            }
+            equal(message, failure.getMessage());
+            return;
+        }
+        throw new AssertionError(&quot;Expected &quot; + type.getSimpleName());
+    }
+}
+</code></pre></div></details>
+<div class="code-wrap"><div class="code-head"><span>Run</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>java BillingStrategyLab.java
+</code></pre></div>
+<div class="code-wrap"><div class="code-head"><span>Expected output</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>PASS lab 1: 6 strategy checks
+</code></pre></div>
+<p><strong>Verify.</strong> Confirm 100.00 and 150.00 for two hours, 0.00 for zero hours, and explicit errors for an unknown plan, negative hours and a duplicate registration.</p>
+<p><strong>Try it.</strong> Register a rule with the same code as PREMIUM and confirm that the duplicate check identifies PREMIUM before any bill is calculated.</p>
+<h4>Optional Spring wiring test with Maven</h4>
+<p>Use a Java 21 JDK, Maven 3.9.12 and access to Maven Central or a populated Maven cache. In a separate Maven project directory, save the POM at its root and copy both Java files into <code>src/test/java</code> exactly as shown, without a package declaration. The suite starts a small Spring context with explicit configuration and checks business-code selection and startup failure when two beans register the same code.</p>
+<details class="code-file"><summary>pom.xml</summary><div class="code-wrap"><div class="code-head"><span>pom.xml</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code data-file="pom.xml">&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
+         xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+         xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0
+                             https://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
+    &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+    &lt;parent&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+        &lt;version&gt;3.4.13&lt;/version&gt;
+        &lt;relativePath/&gt;
+    &lt;/parent&gt;
+    &lt;groupId&gt;interview.practice&lt;/groupId&gt;
+    &lt;artifactId&gt;billing-strategy-lab&lt;/artifactId&gt;
+    &lt;version&gt;1.0.0&lt;/version&gt;
+    &lt;properties&gt;
+        &lt;java.version&gt;21&lt;/java.version&gt;
+    &lt;/properties&gt;
+    &lt;dependencies&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter&lt;/artifactId&gt;
+        &lt;/dependency&gt;
+        &lt;dependency&gt;
+            &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+            &lt;artifactId&gt;spring-boot-starter-test&lt;/artifactId&gt;
+            &lt;scope&gt;test&lt;/scope&gt;
+        &lt;/dependency&gt;
+    &lt;/dependencies&gt;
+    &lt;build&gt;
+        &lt;plugins&gt;
+            &lt;plugin&gt;
+                &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+                &lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;
+                &lt;version&gt;3.5.4&lt;/version&gt;
+            &lt;/plugin&gt;
+        &lt;/plugins&gt;
+    &lt;/build&gt;
+&lt;/project&gt;
+</code></pre></div></details>
+<details class="code-file"><summary>src/test/java/BillingStrategyWiringTest.java</summary><div class="code-wrap"><div class="code-head"><span>src/test/java/BillingStrategyWiringTest.java</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code data-file="BillingStrategyWiringTest.java">import java.math.BigDecimal;
+import java.util.List;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.runner.ApplicationContextRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+class BillingStrategyWiringTest {
+    private final ApplicationContextRunner runner = new ApplicationContextRunner()
+            .withUserConfiguration(BillingConfiguration.class);
+
+    @Test
+    void wiresRulesUsingTheirBusinessCodes() {
+        runner.run(context -&gt; {
+            assertThat(context).hasSingleBean(BillingStrategyLab.BillingService.class);
+            var service = context.getBean(BillingStrategyLab.BillingService.class);
+            assertThat(service.total(&quot;STANDARD&quot;, 2)).isEqualByComparingTo(&quot;100.00&quot;);
+            assertThat(service.total(&quot;PREMIUM&quot;, 2)).isEqualByComparingTo(new BigDecimal(&quot;150.00&quot;));
+            assertThatThrownBy(() -&gt; service.total(&quot;standardRule&quot;, 2))
+                    .isInstanceOf(IllegalArgumentException.class)
+                    .hasMessage(&quot;Unsupported billing rule: standardRule&quot;);
+        });
+    }
+
+    @Test
+    void rejectsDuplicateCodesAtContextStartup() {
+        runner.withBean(&quot;anotherStandardRule&quot;, BillingStrategyLab.BillingRule.class,
+                        BillingStrategyLab.StandardRule::new)
+                .run(context -&gt; assertThat(context.getStartupFailure())
+                        .hasRootCauseInstanceOf(IllegalStateException.class)
+                        .hasStackTraceContaining(&quot;Duplicate billing rule: STANDARD&quot;));
+    }
+
+    @Configuration(proxyBeanMethods = false)
+    static class BillingConfiguration {
+        @Bean
+        BillingStrategyLab.BillingRule standardRule() {
+            return new BillingStrategyLab.StandardRule();
+        }
+
+        @Bean
+        BillingStrategyLab.BillingRule premiumRule() {
+            return new BillingStrategyLab.PremiumRule();
+        }
+
+        @Bean
+        BillingStrategyLab.BillingService billingService(List&lt;BillingStrategyLab.BillingRule&gt; rules) {
+            return new BillingStrategyLab.BillingService(rules);
+        }
+    }
+}
+</code></pre></div></details>
+<div class="code-wrap"><div class="code-head"><span>Run from the Maven project root</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>mvn -Dtest=BillingStrategyWiringTest test
+</code></pre></div>
+<p><strong>Expected.</strong> Two tests pass with zero failures and errors. Check the Maven summary or <code>target/surefire-reports</code>.</p>
+<p class="refs"><a href="https://docs.spring.io/spring-boot/3.4/api/java/org/springframework/boot/test/context/runner/ApplicationContextRunner.html">Spring Boot 3.4.13 ApplicationContextRunner</a> · <a href="https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired.html">Spring constructor and collection injection</a> · <a href="https://maven.apache.org/surefire-archives/surefire-3.5.4/maven-surefire-plugin/">Maven Surefire 3.5.4</a></p>
+</article>
+<article class="card" id="lab-2"><h3>Lab 2 · Notification Adapter</h3>
+<p>Use a fake vendor client to test both directions of the mapping. The response codes are hypothetical. <a href="#q08">Question 08</a></p>
+<h4>Prerequisites and run</h4>
+<ol class="lab-steps"><li>Use a Java 21 JDK. Check <code>java -version</code> in the terminal.</li>
+<li>Save the complete file below as <code>NotificationAdapterLab.java</code> in an empty practice directory.</li>
+<li>From that directory run the command below. The Java launcher compiles and runs the source file. The checks throw on failure without an <code>-ea</code> flag.</li></ol>
+<details class="code-file"><summary>NotificationAdapterLab.java</summary><div class="code-wrap"><div class="code-head"><span>NotificationAdapterLab.java</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code data-file="NotificationAdapterLab.java">import java.util.Objects;
+
+public class NotificationAdapterLab {
+    record Message(String recipient, String body) {}
+    record Receipt(String providerId) {}
+    record VendorRequest(String destination, String content) {}
+    record VendorReply(int code, String reference) {}
+
+    interface NotificationSender {
+        Receipt send(Message message);
+    }
+
+    interface VendorClient {
+        VendorReply submit(VendorRequest request);
+    }
+
+    enum FailureKind { INVALID_RECIPIENT, THROTTLED, UNEXPECTED }
+
+    static final class DeliveryFailure extends RuntimeException {
+        private final FailureKind kind;
+
+        DeliveryFailure(FailureKind kind) {
+            super(kind.name());
+            this.kind = kind;
+        }
+    }
+
+    static final class SmsAdapter implements NotificationSender {
+        private final VendorClient client;
+
+        SmsAdapter(VendorClient client) {
+            this.client = client;
+        }
+
+        public Receipt send(Message message) {
+            VendorReply reply = client.submit(
+                    new VendorRequest(message.recipient(), message.body()));
+            return switch (reply.code()) {
+                case 202 -&gt; {
+                    if (reply.reference() == null || reply.reference().isBlank()) {
+                        throw new DeliveryFailure(FailureKind.UNEXPECTED);
+                    }
+                    yield new Receipt(reply.reference());
+                }
+                case 422 -&gt; throw new DeliveryFailure(FailureKind.INVALID_RECIPIENT);
+                case 429 -&gt; throw new DeliveryFailure(FailureKind.THROTTLED);
+                default -&gt; throw new DeliveryFailure(FailureKind.UNEXPECTED);
+            };
+        }
+    }
+
+    public static void main(String[] args) {
+        Message message = new Message(&quot;+15550101000&quot;, &quot;Booking confirmed&quot;);
+        var sender = new SmsAdapter(request -&gt; {
+            equal(new VendorRequest(&quot;+15550101000&quot;, &quot;Booking confirmed&quot;), request);
+            return new VendorReply(202, &quot;vendor-42&quot;);
+        });
+        equal(new Receipt(&quot;vendor-42&quot;), sender.send(message));
+
+        rejects(422, null, FailureKind.INVALID_RECIPIENT, message);
+        rejects(429, null, FailureKind.THROTTLED, message);
+        rejects(503, null, FailureKind.UNEXPECTED, message);
+        rejects(202, &quot; &quot;, FailureKind.UNEXPECTED, message);
+        System.out.println(&quot;PASS lab 2: 6 adapter checks&quot;);
+    }
+
+    static void rejects(int code, String reference, FailureKind kind, Message message) {
+        var sender = new SmsAdapter(request -&gt; new VendorReply(code, reference));
+        try {
+            sender.send(message);
+        } catch (DeliveryFailure failure) {
+            equal(kind, failure.kind);
+            return;
+        }
+        throw new AssertionError(&quot;Expected failure for vendor code &quot; + code);
+    }
+
+    static void equal(Object expected, Object actual) {
+        if (!Objects.equals(expected, actual)) {
+            throw new AssertionError(&quot;Expected &quot; + expected + &quot; but got &quot; + actual);
+        }
+    }
+}
+</code></pre></div></details>
+<div class="code-wrap"><div class="code-head"><span>Run</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>java NotificationAdapterLab.java
+</code></pre></div>
+<div class="code-wrap"><div class="code-head"><span>Expected output</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>PASS lab 2: 6 adapter checks
+</code></pre></div>
+<p><strong>Verify.</strong> Verify the recipient and body appear in the vendor payload, 202 returns an acceptance ID, 422 and 429 receive distinct categories, and an unknown or malformed reply fails safely.</p>
+<p><strong>Try it.</strong> Change the fake’s body expectation to the wrong string and confirm that the test catches the mismatch. Then restore the expected body.</p>
+</article>
+<article class="card" id="lab-3"><h3>Lab 3 · Booking validation chain</h3>
+<p>Use a fixed clock and compare independent field errors with early termination. <a href="#q14">Question 14</a></p>
+<h4>Prerequisites and run</h4>
+<ol class="lab-steps"><li>Use a Java 21 JDK. Check <code>java -version</code> in the terminal.</li>
+<li>Save the complete file below as <code>BookingValidationLab.java</code> in an empty practice directory.</li>
+<li>From that directory run the command below. The Java launcher compiles and runs the source file. The checks throw on failure without an <code>-ea</code> flag.</li></ol>
+<details class="code-file"><summary>BookingValidationLab.java</summary><div class="code-wrap"><div class="code-head"><span>BookingValidationLab.java</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code data-file="BookingValidationLab.java">import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.ZoneOffset;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+
+public class BookingValidationLab {
+    record BookingRequest(String customerId, Instant startsAt) {}
+    record Violation(String field, String code) {}
+
+    interface BookingRule {
+        Optional&lt;Violation&gt; validate(BookingRequest request);
+    }
+
+    enum Mode { FIRST_ERROR, ALL_ERRORS }
+
+    static final class ValidationChain {
+        private final List&lt;BookingRule&gt; rules;
+
+        ValidationChain(List&lt;BookingRule&gt; rules) {
+            this.rules = List.copyOf(rules);
+        }
+
+        List&lt;Violation&gt; validate(BookingRequest request, Mode mode) {
+            Objects.requireNonNull(request);
+            Objects.requireNonNull(mode);
+            List&lt;Violation&gt; errors = new ArrayList&lt;&gt;();
+            for (BookingRule rule : rules) {
+                Optional&lt;Violation&gt; violation = rule.validate(request);
+                if (violation.isPresent()) {
+                    errors.add(violation.get());
+                    if (mode == Mode.FIRST_ERROR) {
+                        break;
+                    }
+                }
+            }
+            return List.copyOf(errors);
+        }
+    }
+
+    static ValidationChain bookingRules(Clock clock) {
+        BookingRule customer = request -&gt;
+                request.customerId() == null || request.customerId().isBlank()
+                        ? Optional.of(new Violation(&quot;customerId&quot;, &quot;REQUIRED&quot;))
+                        : Optional.empty();
+        BookingRule start = request -&gt; {
+            if (request.startsAt() == null) {
+                return Optional.of(new Violation(&quot;startsAt&quot;, &quot;REQUIRED&quot;));
+            }
+            Instant earliestStart = clock.instant().plus(Duration.ofMinutes(30));
+            return request.startsAt().isBefore(earliestStart)
+                    ? Optional.of(new Violation(&quot;startsAt&quot;, &quot;TOO_SOON&quot;))
+                    : Optional.empty();
+        };
+        return new ValidationChain(List.of(customer, start));
+    }
+
+    public static void main(String[] args) {
+        Instant now = Instant.parse(&quot;2026-12-22T09:00:00Z&quot;);
+        var chain = bookingRules(Clock.fixed(now, ZoneOffset.UTC));
+        var invalid = new BookingRequest(&quot; &quot;, now.plusSeconds(1799));
+        var customerError = new Violation(&quot;customerId&quot;, &quot;REQUIRED&quot;);
+        var timeError = new Violation(&quot;startsAt&quot;, &quot;TOO_SOON&quot;);
+
+        equal(List.of(customerError), chain.validate(invalid, Mode.FIRST_ERROR));
+        equal(List.of(customerError, timeError), chain.validate(invalid, Mode.ALL_ERRORS));
+        equal(List.of(), chain.validate(
+                new BookingRequest(&quot;C-42&quot;, now.plusSeconds(1800)), Mode.ALL_ERRORS));
+        equal(List.of(new Violation(&quot;startsAt&quot;, &quot;REQUIRED&quot;)),
+                chain.validate(new BookingRequest(&quot;C-42&quot;, null), Mode.ALL_ERRORS));
+
+        var shortCircuit = new ValidationChain(List.of(
+                request -&gt; Optional.of(customerError),
+                request -&gt; { throw new AssertionError(&quot;Second rule should be skipped&quot;); }));
+        equal(List.of(customerError), shortCircuit.validate(invalid, Mode.FIRST_ERROR));
+        System.out.println(&quot;PASS lab 3: 5 validation checks&quot;);
+    }
+
+    static void equal(Object expected, Object actual) {
+        if (!Objects.equals(expected, actual)) {
+            throw new AssertionError(&quot;Expected &quot; + expected + &quot; but got &quot; + actual);
+        }
+    }
+}
+</code></pre></div></details>
+<div class="code-wrap"><div class="code-head"><span>Run</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>java BookingValidationLab.java
+</code></pre></div>
+<div class="code-wrap"><div class="code-head"><span>Expected output</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>PASS lab 3: 5 validation checks
+</code></pre></div>
+<p><strong>Verify.</strong> Check first error, full ordered errors, a start exactly 30 minutes away, a missing timestamp, and the fact that a later rule never runs in fail-fast mode.</p>
+<p><strong>Try it.</strong> Change the comparison to reject equality with the earliest start and confirm the exact-cutoff case fails. Restore the inclusive cutoff.</p>
+</article>
+<article class="card" id="lab-4"><h3>Lab 4 · Booking state transitions</h3>
+<p>Run an enum-based state machine with explicit transition rules. <a href="#q15">Question 15</a></p>
+<h4>Prerequisites and run</h4>
+<ol class="lab-steps"><li>Use a Java 21 JDK. Check <code>java -version</code> in the terminal.</li>
+<li>Save the complete file below as <code>BookingStateLab.java</code> in an empty practice directory.</li>
+<li>From that directory run the command below. The Java launcher compiles and runs the source file. The checks throw on failure without an <code>-ea</code> flag.</li></ol>
+<details class="code-file"><summary>BookingStateLab.java</summary><div class="code-wrap"><div class="code-head"><span>BookingStateLab.java</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code data-file="BookingStateLab.java">import java.util.Objects;
+import java.util.Optional;
+
+public class BookingStateLab {
+    enum Status { REQUESTED, CONFIRMED, COMPLETED, CANCELLED }
+    enum Event { CONFIRM, COMPLETE, CANCEL }
+
+    static final class Booking {
+        private Status status = Status.REQUESTED;
+
+        Status status() {
+            return status;
+        }
+
+        void apply(Event event) {
+            Status next = transition(status, Objects.requireNonNull(event))
+                    .orElseThrow(() -&gt; new IllegalStateException(
+                            &quot;Cannot &quot; + event + &quot; from &quot; + status));
+            status = next;
+        }
+
+        private static Optional&lt;Status&gt; transition(Status current, Event event) {
+            return switch (current) {
+                case REQUESTED -&gt; switch (event) {
+                    case CONFIRM -&gt; Optional.of(Status.CONFIRMED);
+                    case CANCEL -&gt; Optional.of(Status.CANCELLED);
+                    case COMPLETE -&gt; Optional.empty();
+                };
+                case CONFIRMED -&gt; switch (event) {
+                    case COMPLETE -&gt; Optional.of(Status.COMPLETED);
+                    case CANCEL -&gt; Optional.of(Status.CANCELLED);
+                    case CONFIRM -&gt; Optional.empty();
+                };
+                case COMPLETED, CANCELLED -&gt; Optional.empty();
+            };
+        }
+    }
+
+    public static void main(String[] args) {
+        var booking = new Booking();
+        equal(Status.REQUESTED, booking.status());
+        rejects(booking, Event.COMPLETE, &quot;Cannot COMPLETE from REQUESTED&quot;);
+        booking.apply(Event.CONFIRM);
+        equal(Status.CONFIRMED, booking.status());
+        rejects(booking, Event.CONFIRM, &quot;Cannot CONFIRM from CONFIRMED&quot;);
+        booking.apply(Event.COMPLETE);
+        equal(Status.COMPLETED, booking.status());
+        rejects(booking, Event.CANCEL, &quot;Cannot CANCEL from COMPLETED&quot;);
+
+        var cancelled = new Booking();
+        cancelled.apply(Event.CANCEL);
+        equal(Status.CANCELLED, cancelled.status());
+        rejects(cancelled, Event.CONFIRM, &quot;Cannot CONFIRM from CANCELLED&quot;);
+
+        var confirmed = new Booking();
+        confirmed.apply(Event.CONFIRM);
+        confirmed.apply(Event.CANCEL);
+        equal(Status.CANCELLED, confirmed.status());
+        System.out.println(&quot;PASS lab 4: 9 transition scenarios&quot;);
+    }
+
+    static void rejects(Booking booking, Event event, String message) {
+        Status original = booking.status();
+        try {
+            booking.apply(event);
+        } catch (IllegalStateException failure) {
+            equal(message, failure.getMessage());
+            equal(original, booking.status());
+            return;
+        }
+        throw new AssertionError(&quot;Expected rejected transition: &quot; + event);
+    }
+
+    static void equal(Object expected, Object actual) {
+        if (!Objects.equals(expected, actual)) {
+            throw new AssertionError(&quot;Expected &quot; + expected + &quot; but got &quot; + actual);
+        }
+    }
+}
+</code></pre></div></details>
+<div class="code-wrap"><div class="code-head"><span>Run</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>java BookingStateLab.java
+</code></pre></div>
+<div class="code-wrap"><div class="code-head"><span>Expected output</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>PASS lab 4: 9 transition scenarios
+</code></pre></div>
+<p><strong>Verify.</strong> Check the full requested → confirmed → completed path, both cancellation paths, duplicate confirmation, terminal-state rejection, and retained status after an invalid transition.</p>
+<p><strong>Try it.</strong> Add a deliberate second COMPLETE after completion and check that the same rejection helper proves the status remains COMPLETED.</p>
+</article>
+<article class="card" id="lab-5"><h3>Lab 5 · Behavior-preserving billing refactor</h3>
+<p>Run one characterization suite against two implementations using a fake repository and notifier. <a href="#q20">Question 20</a></p>
+<h4>Prerequisites and run</h4>
+<ol class="lab-steps"><li>Use a Java 21 JDK. Check <code>java -version</code> in the terminal.</li>
+<li>Save the complete file below as <code>BillingRefactorLab.java</code> in an empty practice directory.</li>
+<li>From that directory run the command below. The Java launcher compiles and runs the source file. The checks throw on failure without an <code>-ea</code> flag.</li></ol>
+<details class="code-file"><summary>BillingRefactorLab.java</summary><div class="code-wrap"><div class="code-head"><span>BillingRefactorLab.java</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code data-file="BillingRefactorLab.java">import java.math.BigDecimal;
+import java.math.RoundingMode;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+public class BillingRefactorLab {
+    record Invoice(String employeeId, BigDecimal total) {}
+
+    interface InvoiceRepository {
+        Invoice save(Invoice invoice);
+    }
+
+    interface BillingNotifier {
+        void send(Invoice invoice);
+    }
+
+    interface BillingUseCase {
+        Invoice bill(String employeeId, String plan, BigDecimal hours);
+    }
+
+    interface BillingFactory {
+        BillingUseCase create(InvoiceRepository repository, BillingNotifier notifier);
+    }
+
+    static final class LegacyBillingService implements BillingUseCase {
+        private final InvoiceRepository repository;
+        private final BillingNotifier notifier;
+
+        LegacyBillingService(InvoiceRepository repository, BillingNotifier notifier) {
+            this.repository = repository;
+            this.notifier = notifier;
+        }
+
+        public Invoice bill(String employeeId, String plan, BigDecimal hours) {
+            if (hours.signum() &lt; 0) {
+                throw new IllegalArgumentException(&quot;Negative hours&quot;);
+            }
+            BigDecimal rate;
+            if (&quot;STANDARD&quot;.equals(plan)) {
+                rate = new BigDecimal(&quot;50.00&quot;);
+            } else if (&quot;PREMIUM&quot;.equals(plan)) {
+                rate = new BigDecimal(&quot;75.00&quot;);
+            } else {
+                throw new IllegalArgumentException(&quot;Unknown plan: &quot; + plan);
+            }
+            BigDecimal total = hours.multiply(rate).setScale(2, RoundingMode.HALF_UP);
+            Invoice saved = repository.save(new Invoice(employeeId, total));
+            notifier.send(saved);
+            return saved;
+        }
+    }
+
+    static final class RefactoredBillingService implements BillingUseCase {
+        private final InvoiceRepository repository;
+        private final BillingNotifier notifier;
+
+        RefactoredBillingService(InvoiceRepository repository, BillingNotifier notifier) {
+            this.repository = repository;
+            this.notifier = notifier;
+        }
+
+        public Invoice bill(String employeeId, String plan, BigDecimal hours) {
+            BigDecimal total = calculateTotal(plan, hours);
+            Invoice saved = repository.save(new Invoice(employeeId, total));
+            notifier.send(saved);
+            return saved;
+        }
+
+        private BigDecimal calculateTotal(String plan, BigDecimal hours) {
+            if (hours.signum() &lt; 0) {
+                throw new IllegalArgumentException(&quot;Negative hours&quot;);
+            }
+            BigDecimal rate;
+            if (&quot;STANDARD&quot;.equals(plan)) {
+                rate = new BigDecimal(&quot;50.00&quot;);
+            } else if (&quot;PREMIUM&quot;.equals(plan)) {
+                rate = new BigDecimal(&quot;75.00&quot;);
+            } else {
+                throw new IllegalArgumentException(&quot;Unknown plan: &quot; + plan);
+            }
+            return hours.multiply(rate).setScale(2, RoundingMode.HALF_UP);
+        }
+    }
+
+    static final class Fixtures {
+        final List&lt;String&gt; calls = new ArrayList&lt;&gt;();
+        final List&lt;Invoice&gt; writes = new ArrayList&lt;&gt;();
+        Invoice delivered;
+        boolean failSave;
+        boolean failNotify;
+
+        BillingUseCase service(BillingFactory factory) {
+            return factory.create(invoice -&gt; {
+                calls.add(&quot;save&quot;);
+                if (failSave) {
+                    throw new IllegalStateException(&quot;Database unavailable&quot;);
+                }
+                Invoice stored = new Invoice(invoice.employeeId(), invoice.total());
+                writes.add(stored);
+                return stored;
+            }, invoice -&gt; {
+                calls.add(&quot;send&quot;);
+                if (failNotify) {
+                    throw new IllegalStateException(&quot;Provider unavailable&quot;);
+                }
+                delivered = invoice;
+            });
+        }
+    }
+
+    static void characterize(BillingFactory factory) {
+        success(factory, &quot;STANDARD&quot;, &quot;2&quot;, &quot;100.00&quot;);
+        success(factory, &quot;PREMIUM&quot;, &quot;1.0006&quot;, &quot;75.05&quot;);
+        success(factory, &quot;STANDARD&quot;, &quot;0&quot;, &quot;0.00&quot;);
+
+        var invalid = new Fixtures();
+        var service = invalid.service(factory);
+        rejects(IllegalArgumentException.class, &quot;Negative hours&quot;,
+                () -&gt; service.bill(&quot;E-1&quot;, &quot;UNKNOWN&quot;, new BigDecimal(&quot;-1&quot;)));
+        equal(List.of(), invalid.calls);
+        rejects(IllegalArgumentException.class, &quot;Unknown plan: UNKNOWN&quot;,
+                () -&gt; service.bill(&quot;E-1&quot;, &quot;UNKNOWN&quot;, BigDecimal.ONE));
+        equal(List.of(), invalid.calls);
+
+        var databaseDown = new Fixtures();
+        databaseDown.failSave = true;
+        rejects(IllegalStateException.class, &quot;Database unavailable&quot;,
+                () -&gt; databaseDown.service(factory).bill(&quot;E-1&quot;, &quot;STANDARD&quot;, BigDecimal.ONE));
+        equal(List.of(&quot;save&quot;), databaseDown.calls);
+        equal(List.of(), databaseDown.writes);
+        equal(null, databaseDown.delivered);
+
+        var providerDown = new Fixtures();
+        providerDown.failNotify = true;
+        rejects(IllegalStateException.class, &quot;Provider unavailable&quot;,
+                () -&gt; providerDown.service(factory).bill(&quot;E-1&quot;, &quot;STANDARD&quot;, BigDecimal.ONE));
+        equal(List.of(&quot;save&quot;, &quot;send&quot;), providerDown.calls);
+        equal(List.of(new Invoice(&quot;E-1&quot;, new BigDecimal(&quot;50.00&quot;))), providerDown.writes);
+        equal(null, providerDown.delivered);
+    }
+
+    static void success(BillingFactory factory, String plan, String hours, String total) {
+        var fixture = new Fixtures();
+        Invoice result = fixture.service(factory).bill(&quot;E-1&quot;, plan, new BigDecimal(hours));
+        equal(List.of(&quot;save&quot;, &quot;send&quot;), fixture.calls);
+        equal(List.of(new Invoice(&quot;E-1&quot;, new BigDecimal(total))), fixture.writes);
+        if (result != fixture.writes.getFirst() || result != fixture.delivered) {
+            throw new AssertionError(&quot;The persisted invoice must be sent and returned&quot;);
+        }
+    }
+
+    public static void main(String[] args) {
+        characterize(LegacyBillingService::new);
+        System.out.println(&quot;PASS lab 5: legacy, 7 scenarios&quot;);
+        characterize(RefactoredBillingService::new);
+        System.out.println(&quot;PASS lab 5: refactored, 7 scenarios&quot;);
+    }
+
+    static void equal(Object expected, Object actual) {
+        if (!Objects.equals(expected, actual)) {
+            throw new AssertionError(&quot;Expected &quot; + expected + &quot; but got &quot; + actual);
+        }
+    }
+
+    static void rejects(Class&lt;? extends RuntimeException&gt; type, String message, Runnable call) {
+        try {
+            call.run();
+        } catch (RuntimeException failure) {
+            if (!type.isInstance(failure)) {
+                throw new AssertionError(&quot;Unexpected exception type&quot;, failure);
+            }
+            equal(message, failure.getMessage());
+            return;
+        }
+        throw new AssertionError(&quot;Expected &quot; + type.getSimpleName());
+    }
+}
+</code></pre></div></details>
+<div class="code-wrap"><div class="code-head"><span>Run</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>java BillingRefactorLab.java
+</code></pre></div>
+<div class="code-wrap"><div class="code-head"><span>Expected output</span><div><span class="copy-feedback" role="status"></span> <button class="action" type="button" data-copy>Copy</button></div></div><pre tabindex="0"><code>PASS lab 5: legacy, 7 scenarios
+PASS lab 5: refactored, 7 scenarios
+</code></pre></div>
+<p><strong>Verify.</strong> Check standard billing, half-up premium rounding, zero hours, validation precedence, unknown plan, save failure and notifier failure. The fake lets you see exact save/send order and checks that the saved object is returned and sent.</p>
+<p><strong>Try it.</strong> Change rounding to HALF_DOWN in the refactored service only. The legacy run should pass and the premium tie-case check should fail. Restore HALF_UP and rerun.</p>
+<p>The fake retains the saved record when notification fails. Add a Spring integration test with a real transaction before drawing conclusions about database commit behavior in a service that uses <code>@Transactional</code>.</p>
+</article>
+</section>
+<section class="card" id="rapid"><h2>15 rapid-fire questions</h2><ol><li><details><summary>What counts as a reason to change under SRP?</summary><p>A distinct business policy, owner or external contract.</p></details></li><li><details><summary>When does configuration already satisfy OCP?</summary><p>When the algorithm stays fixed and only data such as rates changes.</p></details></li><li><details><summary>What does LSP say about a precondition?</summary><p>An implementation must accept the inputs the caller’s contract permits.</p></details></li><li><details><summary>What signals an ISP problem?</summary><p>Clients depend on unrelated operations or implementations must throw for unsupported methods.</p></details></li><li><details><summary>Can I use DI while violating DIP?</summary><p>Yes. Constructor injection can still inject a concrete provider API into business code.</p></details></li><li><details><summary>What does Abstract Factory create?</summary><p>A family of compatible products, such as a sender and its vendor status client.</p></details></li><li><details><summary>Does a Java record deeply freeze its values?</summary><p>No. It is shallowly immutable. Copy mutable inputs and consider their elements.</p></details></li><li><details><summary>Is vendor acceptance proof of delivery?</summary><p>No. Track delivery with a callback or status lookup when needed.</p></details></li><li><details><summary>Why does a Spring transactional self-call miss advice?</summary><p>The target invokes itself directly, bypassing the proxy.</p></details></li><li><details><summary>Why avoid Spring bean names as billing codes?</summary><p>Bean names are wiring identifiers. Business codes should stay stable across bean renames.</p></details></li><li><details><summary>What is the default transactional listener phase?</summary><p>AFTER_COMMIT. Without a transaction it is skipped by default.</p></details></li><li><details><summary>What makes collect-all validation safe?</summary><p>Independent checks or explicit prerequisites, plus deterministic ordering.</p></details></li><li><details><summary>Can an enum transition guard solve concurrent writes?</summary><p>Only in memory. Persistence needs a version or conditional update.</p></details></li><li><details><summary>Why can BigDecimal equality surprise you?</summary><p>equals compares value and scale. compareTo compares numerical value.</p></details></li><li><details><summary>What does a characterization test assert?</summary><p>Observable existing behavior, including relevant failures and side effects.</p></details></li></ol></section>
+<section class="card" id="ranking"><h2>Priority ranking</h2><p>Ordered for a Java and Spring Boot interview at roughly five years of experience.</p><ol><li><a href="#q20">Q20 · Complete Tardis billing refactor</a> <span class="small">Explain the full refactor and its stopping point.</span></li><li><a href="#q09">Q09 · Decorator, Proxy and transactions</a> <span class="small">Explain the proxy path and prove rollback.</span></li><li><a href="#q05">Q05 · Dependency inversion and injection</a> <span class="small">Separate dependency direction from dependency wiring.</span></li><li><a href="#q11">Q11 · Strategy and Spring wiring</a> <span class="small">Explain duplicate strategy wiring and runtime selection.</span></li><li><a href="#q13">Q13 · Observer, Spring events and Kafka</a> <span class="small">Explain commit timing, durability and duplicate delivery.</span></li><li><a href="#q16">Q16 · Safe service refactoring</a> <span class="small">Walk through error precedence and safe small edits.</span></li><li><a href="#q18">Q18 · Layer boundaries</a> <span class="small">Place rules, transactions and error translation.</span></li><li><a href="#q01">Q01 · Single Responsibility</a> <span class="small">Explain reasons to change in a booking flow.</span></li><li><a href="#q03">Q03 · Liskov Substitution</a> <span class="small">Spot a broken client contract.</span></li><li><a href="#q15">Q15 · Booking lifecycle and State</a> <span class="small">Reject an invalid transition and protect concurrent writes.</span></li><li><a href="#q08">Q08 · Adapter</a> <span class="small">Map provider failures into domain language.</span></li><li><a href="#q17">Q17 · Immutable value objects</a> <span class="small">Explain scale, equality and time-zone boundaries.</span></li><li><a href="#q19">Q19 · Spring singleton scope</a> <span class="small">Explain bean scope and shared mutable state.</span></li><li><a href="#q02">Q02 · Open/Closed</a> <span class="small">Choose between data, switch and extension points.</span></li><li><a href="#q06">Q06 · Factory variants</a> <span class="small">Distinguish the three factory concepts.</span></li><li><a href="#q14">Q14 · Validation chain</a> <span class="small">Choose fail-fast or collect-all deliberately.</span></li><li><a href="#q12">Q12 · Template Method versus Strategy</a> <span class="small">Compare composition with inheritance.</span></li><li><a href="#q07">Q07 · Builder and validation</a> <span class="small">Place invariants and choose a creation API.</span></li><li><a href="#q10">Q10 · Facade</a> <span class="small">Explain what a facade coordinates.</span></li><li><a href="#q04">Q04 · Interface Segregation</a> <span class="small">Split capabilities around callers.</span></li></ol></section>
+<section class="card" id="plan"><h2>30-minute revision plan</h2><div class="table-wrap"><table><thead><tr><th scope="col">Minute</th><th scope="col">Practice</th></tr></thead><tbody><tr><th scope="row">00–05</th><td>Read the cheat sheet, then answer Q1, Q3 and Q5 aloud. Give one genuine reason to introduce or skip an abstraction.</td></tr><tr><th scope="row">05–11</th><td>Use the decision table with Q6, Q8, Q9 and Q11. Say where a call crosses the Spring proxy and what happens with a duplicate billing code.</td></tr><tr><th scope="row">11–17</th><td>Rehearse Q13 and Q15. Explain when an event becomes durable and how a stale state update fails.</td></tr><tr><th scope="row">17–25</th><td>Run Lab 5. Explain the starting method, the private extraction, and the error or side effect proved by each failure case.</td></tr><tr><th scope="row">25–30</th><td>Answer rapid-fire items 5, 9, 11, 13 and 15 without notes. Update the review checklist and flag one answer to repeat.</td></tr></tbody></table></div></section>
+<section class="card" id="review"><h2>Review checklist</h2>
+<p class="storage-note">Progress is saved in this browser when storage is available. Open the same file in the same browser to resume.</p>
+<p id="storage-note" class="mistake" role="status" hidden>Browser storage is unavailable. Changes will last for this visit.</p>
+<progress id="skill-meter" max="8" value="0" aria-label="Skills rehearsed"></progress>
+<p id="skill-progress" class="small" role="status">0 of 8 skills rehearsed</p>
+<label class="check-row"><input type="checkbox" data-skill-input="1"> Explain each SOLID principle with a concrete Java example.</label><label class="check-row"><input type="checkbox" data-skill-input="2"> Choose Strategy or a rate table and explain the trade-off.</label><label class="check-row"><input type="checkbox" data-skill-input="3"> Explain Spring proxy invocation and self-invocation.</label><label class="check-row"><input type="checkbox" data-skill-input="4"> Trace an in-process event, Kafka delivery and commit timing.</label><label class="check-row"><input type="checkbox" data-skill-input="5"> Reject invalid booking transitions and explain concurrency protection.</label><label class="check-row"><input type="checkbox" data-skill-input="6"> Explain and run the legacy and refactored billing characterization checks.</label><label class="check-row"><input type="checkbox" data-skill-input="7"> Complete all five labs and verify the expected results.</label><label class="check-row"><input type="checkbox" data-skill-input="8"> Finish the 15 rapid-fire questions without reading the answers.</label>
+<details class="review-all"><summary>All 20 questions</summary><label class="check-row"><input type="checkbox" data-question-input="q01"> <span>Q01 · Single Responsibility</span></label><label class="check-row"><input type="checkbox" data-question-input="q02"> <span>Q02 · Open/Closed</span></label><label class="check-row"><input type="checkbox" data-question-input="q03"> <span>Q03 · Liskov Substitution</span></label><label class="check-row"><input type="checkbox" data-question-input="q04"> <span>Q04 · Interface Segregation</span></label><label class="check-row"><input type="checkbox" data-question-input="q05"> <span>Q05 · Dependency inversion and injection</span></label><label class="check-row"><input type="checkbox" data-question-input="q06"> <span>Q06 · Factory variants</span></label><label class="check-row"><input type="checkbox" data-question-input="q07"> <span>Q07 · Builder and validation</span></label><label class="check-row"><input type="checkbox" data-question-input="q08"> <span>Q08 · Adapter</span></label><label class="check-row"><input type="checkbox" data-question-input="q09"> <span>Q09 · Decorator, Proxy and transactions</span></label><label class="check-row"><input type="checkbox" data-question-input="q10"> <span>Q10 · Facade</span></label><label class="check-row"><input type="checkbox" data-question-input="q11"> <span>Q11 · Strategy and Spring wiring</span></label><label class="check-row"><input type="checkbox" data-question-input="q12"> <span>Q12 · Template Method versus Strategy</span></label><label class="check-row"><input type="checkbox" data-question-input="q13"> <span>Q13 · Observer, Spring events and Kafka</span></label><label class="check-row"><input type="checkbox" data-question-input="q14"> <span>Q14 · Validation chain</span></label><label class="check-row"><input type="checkbox" data-question-input="q15"> <span>Q15 · Booking lifecycle and State</span></label><label class="check-row"><input type="checkbox" data-question-input="q16"> <span>Q16 · Safe service refactoring</span></label><label class="check-row"><input type="checkbox" data-question-input="q17"> <span>Q17 · Immutable value objects</span></label><label class="check-row"><input type="checkbox" data-question-input="q18"> <span>Q18 · Layer boundaries</span></label><label class="check-row"><input type="checkbox" data-question-input="q19"> <span>Q19 · Spring singleton scope</span></label><label class="check-row"><input type="checkbox" data-question-input="q20"> <span>Q20 · Complete Tardis billing refactor</span></label></details>
+</section>
+<section class="card" id="sources"><h2>Official references</h2><ul><li><a href="https://docs.spring.io/spring-boot/3.4/system-requirements.html">Spring Boot 3.4.13 system requirements</a></li><li><a href="https://maven.apache.org/surefire-archives/surefire-3.5.4/maven-surefire-plugin/">Maven Surefire 3.5.4</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html">Java 21 source-file launcher</a></li><li><a href="https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired.html">Spring constructor and collection injection</a></li><li><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/declarative/annotations.html">Spring @Transactional and proxy mode</a></li><li><a href="https://docs.spring.io/spring-framework/reference/core/aop/proxying.html">Spring proxying mechanisms</a></li><li><a href="https://docs.spring.io/spring-framework/reference/data-access/transaction/event.html">Spring transaction-bound events</a></li><li><a href="https://docs.spring.io/spring-framework/docs/6.2.x/javadoc-api/org/springframework/context/event/SimpleApplicationEventMulticaster.html">Spring 6.2 event multicaster</a></li><li><a href="https://kafka.apache.org/40/design/design/#message-delivery-semantics">Apache Kafka delivery semantics</a></li><li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/lang/Record.html">Java Record contract</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html#equals(java.lang.Object)">Java 21 BigDecimal comparison and scale</a></li><li><a href="https://docs.oracle.com/en/java/javase/17/docs/api/java.base/java/time/Instant.html">Java Instant</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/zone/ZoneRules.html#getValidOffsets(java.time.LocalDateTime)">Java 21 ZoneRules and local offsets</a></li><li><a href="https://docs.spring.io/spring-framework/reference/core/beans/factory-scopes.html">Spring bean scopes</a></li><li><a href="https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html">Spring MVC validation</a></li><li><a href="https://docs.spring.io/spring-boot/3.4/api/java/org/springframework/boot/test/context/runner/ApplicationContextRunner.html">Spring Boot 3.4.13 ApplicationContextRunner</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html#getFirst()">Java 21 List.getFirst()</a></li></ul></section>
+<footer><a href="#top">Back to top ↑</a></footer></main></div><script>const key = 'interview-preparation.section15.review.v1';
+const cards = [...document.querySelectorAll('.question')];
+const questionInputs = [...document.querySelectorAll('[data-question-input]')];
+const skillInputs = [...document.querySelectorAll('[data-skill-input]')];
+const storageNote = document.querySelector('#storage-note');
+const reviewed = new Set();
+const rehearsed = new Set();
+
+try {
+  const saved = JSON.parse(localStorage.getItem(key) || '{}');
+  const priorQuestions = Array.isArray(saved.questions) ? saved.questions : [];
+  const priorSkills = Array.isArray(saved.skills) ? saved.skills : [];
+  for (const card of cards) {
+    if (priorQuestions.includes(card.id)) reviewed.add(card.id);
+  }
+  for (const input of skillInputs) {
+    if (priorSkills.includes(input.dataset.skillInput)) rehearsed.add(input.dataset.skillInput);
+  }
+} catch {
+  storageNote.hidden = false;
+}
+
+function renderProgress() {
+  for (const card of cards) {
+    const checked = reviewed.has(card.id);
+    const button = card.querySelector('[data-review]');
+    button.setAttribute('aria-pressed', String(checked));
+    button.textContent = checked ? 'Reviewed ✓' : 'Mark reviewed';
+    card.classList.toggle('is-reviewed', checked);
+    document.querySelector('[data-toc="' + card.id + '"]').toggleAttribute('data-reviewed', checked);
+  }
+  for (const input of questionInputs) input.checked = reviewed.has(input.dataset.questionInput);
+  for (const input of skillInputs) input.checked = rehearsed.has(input.dataset.skillInput);
+  document.querySelector('#question-meter').value = reviewed.size;
+  document.querySelector('#question-progress').textContent =
+    reviewed.size + ' of ' + cards.length + ' questions reviewed';
+  document.querySelector('#skill-meter').value = rehearsed.size;
+  document.querySelector('#skill-progress').textContent =
+    rehearsed.size + ' of ' + skillInputs.length + ' skills rehearsed';
+}
+
+function update(items, id, checked) {
+  if (checked) items.add(id);
+  else items.delete(id);
+  try {
+    localStorage.setItem(key, JSON.stringify({ questions: [...reviewed], skills: [...rehearsed] }));
+  } catch {
+    storageNote.hidden = false;
+  }
+  renderProgress();
+}
+
+for (const button of document.querySelectorAll('[data-review]')) {
+  button.addEventListener('click', () => {
+    const id = button.closest('.question').id;
+    update(reviewed, id, !reviewed.has(id));
+  });
+}
+for (const input of questionInputs) {
+  input.addEventListener('change', () => update(reviewed, input.dataset.questionInput, input.checked));
+}
+for (const input of skillInputs) {
+  input.addEventListener('change', () => update(rehearsed, input.dataset.skillInput, input.checked));
+}
+
+function highlightLocation() {
+  for (const link of document.querySelectorAll('#toc a[aria-current]')) link.removeAttribute('aria-current');
+  const current = [...document.querySelectorAll('#toc a')].find(link => link.hash === location.hash);
+  if (current) {
+    current.setAttribute('aria-current', 'location');
+    current.closest('details').open = true;
+  }
+}
+window.addEventListener('hashchange', highlightLocation);
+highlightLocation();
+renderProgress();
+
+function selectCode(code) {
+  const range = document.createRange();
+  range.selectNodeContents(code);
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+}
+
+for (const button of document.querySelectorAll('[data-copy]')) {
+  button.addEventListener('click', async () => {
+    const code = button.closest('.code-wrap').querySelector('code');
+    const status = button.parentElement.querySelector('[role=status]');
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      status.textContent = 'Copied';
+    } catch {
+      selectCode(code);
+      const copied = document.execCommand('copy');
+      status.textContent = copied ? 'Copied' : 'Selected. Press Ctrl+C or Command+C to copy.';
+    }
+  });
+}
+
+document.querySelector('#print-cheat').addEventListener('click', () => {
+  document.body.classList.add('print-cheat');
+  window.print();
+});
+window.addEventListener('afterprint', () => document.body.classList.remove('print-cheat'));
+</script></body></html>

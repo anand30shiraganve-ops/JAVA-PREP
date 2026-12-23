@@ -1,0 +1,1116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Java interview guide for Docker, Kubernetes, Spring Boot and production troubleshooting.">
+<title>Section 16 · Docker &amp; Kubernetes Advanced Scenarios | Interview Preparation</title><style>:root {
+  color-scheme: light;
+  --ink: #182f28;
+  --body: #263b33;
+  --muted: #4c665b;
+  --accent: #17664f;
+  --line: #cbded4;
+  --paper: #fff;
+  --wash: #f4f8f6;
+  --sidebar: #eaf3ee;
+  --code: #142722;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1.1rem; }
+body { margin: 0; color: var(--body); background: var(--wash); font: 1rem/1.62 'Segoe UI', system-ui, sans-serif; }
+a { color: var(--accent); text-underline-offset: .17em; }
+a:hover { color: #103e32; }
+:focus-visible { outline: 3px solid #167758; outline-offset: 3px; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; color: var(--ink); line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 4.8vw, 4.2rem); max-width: 15em; margin: .42rem 0 1rem; }
+h2 { font-size: clamp(1.55rem, 3vw, 2.2rem); margin: .25rem 0 1rem; }
+h3 { font-size: clamp(1.35rem, 2.8vw, 1.8rem); margin: .25rem 0 1rem; }
+h4 { color: var(--ink); margin: 1rem 0 .35rem; font-size: 1rem; }
+p { margin: 0 0 .8rem; }
+li + li { margin-top: .24rem; }
+button { cursor: pointer; }
+code { font: .87em/1.55 'Cascadia Code', Consolas, monospace; }
+p code, td code { background: #eaf3ee; border-radius: .2rem; padding: .06rem .2rem; overflow-wrap: anywhere; }
+.skip { position: absolute; z-index: 2; left: 1rem; top: -10rem; background: white; padding: .6rem; }
+.skip:focus { top: .3rem; }
+.shell { max-width: 96rem; margin: auto; min-height: 100vh; display: grid; grid-template-columns: 18rem minmax(0, 1fr); }
+.sidebar { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; padding: 1.35rem 1rem 1.8rem; background: var(--sidebar); border-right: 1px solid var(--line); }
+.sidebar h2 { font: 700 1rem/1.4 system-ui, sans-serif; letter-spacing: 0; margin: .8rem 0 .4rem; }
+.sidebar details { margin-top: .55rem; padding: .55rem 0 0; border-top: 1px solid var(--line); }
+.sidebar summary { font-size: .87rem; }
+.sidebar ol, .sidebar ul { padding-left: 1.5rem; font-size: .83rem; margin: .45rem 0; }
+.sidebar li { margin: .22rem 0; }
+.sidebar a[aria-current=location] { background: #cee6d8; border-radius: .2rem; font-weight: 700; }
+.sidebar li[data-reviewed]::marker { color: var(--accent); font-weight: 800; }
+progress { accent-color: var(--accent); width: 100%; height: .9rem; vertical-align: middle; }
+#question-progress { font-size: .84rem; color: var(--muted); }
+main { min-width: 0; padding: clamp(1rem, 4vw, 3.75rem); max-width: 75rem; }
+.hero { padding: clamp(1rem, 3vw, 2.25rem); border: 1px solid var(--line); border-radius: .9rem; background: #e6f2eb; }
+.eyebrow { color: var(--accent); font-weight: 750; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; }
+.hero .deck { font-size: 1.12rem; max-width: 47rem; }
+.hero .context { border-top: 1px solid #bdd6c8; margin-top: 1rem; padding-top: 1rem; max-width: 53rem; }
+.jumps, .question-nav { display: flex; gap: .6rem .9rem; flex-wrap: wrap; align-items: center; margin-top: .75rem; }
+.pill, .action { display: inline-flex; align-items: center; width: fit-content; text-decoration: none; background: #fff; color: #164e3d; border: 1px solid #93bbac; border-radius: .42rem; padding: .32rem .68rem; font: 650 .86rem/1.45 system-ui, sans-serif; }
+.pill:hover, .action:hover, .action[aria-pressed=true] { background: #d5eddf; }
+.action:disabled { opacity: .65; cursor: default; }
+.section-top { margin: 2.45rem 0 1rem; padding-top: .6rem; border-top: 3px solid var(--accent); }
+.card, .question { margin-bottom: 1.15rem; padding: clamp(.95rem, 3vw, 2rem); background: var(--paper); border: 1px solid var(--line); border-radius: .85rem; min-width: 0; }
+.question.is-reviewed { border-left: 4px solid #609c82; }
+.answer { margin: 1rem 0; padding: .85rem 1rem; background: #edf6f1; border-left: 4px solid var(--accent); border-radius: 0 .5rem .5rem 0; }
+.answer h4 { margin-top: 0; }
+.answer p:last-child { margin: 0; }
+.scope { margin: .75rem 0 .85rem; display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: .3rem .75rem; padding: .7rem .85rem; border: 1px solid var(--line); border-radius: .5rem; }
+.scope dt { font-weight: 700; color: var(--ink); }
+.scope dd { margin: 0; }
+details { padding: .2rem 0; }
+summary { cursor: pointer; font-weight: 700; color: #164e3d; }
+.followups { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .9rem 0; padding: .55rem 0; }
+.followups details { margin: .35rem 0 .35rem 1.1rem; }
+.followups details p { margin: .3rem 0 .5rem .95rem; }
+.refs { color: var(--muted); font-size: .88rem; margin: .35rem 0 .75rem; }
+.mistake { background: #f8f3e9; padding: .65rem .8rem; border-left: 3px solid #a87535; border-radius: 0 .4rem .4rem 0; }
+.question-nav { justify-content: space-between; padding-top: .75rem; border-top: 1px solid var(--line); }
+.code-file { border: 1px solid var(--line); border-radius: .5rem; margin: .7rem 0; }
+.code-file summary { padding: .35rem .6rem; overflow-wrap: anywhere; }
+.code-wrap { background: var(--code); color: #e3f2eb; border-radius: .48rem; }
+.code-file .code-wrap { border-top-left-radius: 0; border-top-right-radius: 0; }
+.code-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .38rem .65rem; border-bottom: 1px solid #476457; color: #d7eae1; font-size: .79rem; overflow-wrap: anywhere; }
+.code-head .action { background: #285a49; color: white; border-color: #8ab7a4; white-space: nowrap; }
+.code-wrap pre { margin: 0; padding: .85rem; overflow: auto; line-height: 1.47; tab-size: 4; }
+.code-wrap code { font-size: .83rem; }
+table { width: 100%; border-collapse: collapse; font-size: .89rem; }
+th, td { border-bottom: 1px solid var(--line); padding: .52rem .55rem; text-align: left; vertical-align: top; }
+th { background: #edf6f1; color: var(--ink); line-height: 1.4; }
+.table-wrap { overflow-x: auto; }
+.table-wrap table { min-width: 570px; }
+.sheet-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .9rem; }
+.sheet-grid section { border: 1px solid var(--line); border-radius: .5rem; padding: .65rem .75rem; }
+.sheet-grid h3 { font-size: 1.1rem; }
+.sheet-grid dl { margin: 0; font-size: .89rem; }
+.sheet-grid dt { font-weight: 700; color: var(--ink); }
+.sheet-grid dd { margin: .12rem 0 .55rem; }
+.lab-steps { margin: 0 0 .7rem; padding-left: 1.4rem; }
+#rapid li { padding: .32rem 0; }
+.check-row { display: flex; align-items: flex-start; gap: .55rem; margin: .55rem 0; }
+.check-row input { margin-top: .35rem; accent-color: var(--accent); width: 1.05rem; height: 1.05rem; }
+.review-all summary { margin: .6rem 0; }
+.review-all label { font-size: .9rem; }
+.storage-note, .small { color: var(--muted); font-size: .88rem; }
+.run-status { border-left: 4px solid var(--accent); }
+footer { padding-bottom: 2rem; }
+@media (max-width: 850px) {
+  .shell { display: block; }
+  .sidebar { position: static; max-height: none; border-right: 0; border-bottom: 1px solid var(--line); padding: .85rem 1rem; }
+  .sheet-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 470px) {
+  .scope { grid-template-columns: 1fr; gap: .1rem; }
+  .scope dd { margin-bottom: .35rem; }
+  .question-nav { gap: .4rem; }
+}
+@media print {
+  @page { margin: 13mm; }
+  .sidebar, .skip, .jumps, .question-nav, button, .code-head, .no-print { display: none !important; }
+  .shell, main { display: block; margin: 0; padding: 0; max-width: none; min-height: 0; }
+  body { color: black; background: white; }
+  .question, .card { border: 0; padding: 0; }
+  body.print-cheat main > :not(#cheat) { display: none !important; }
+  body.print-cheat #cheat { margin: 0; }
+  body.print-cheat .sheet-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body.print-cheat .sheet-grid dl { font-size: 10pt; }
+}
+
+.copy-feedback { margin-right: .35rem; }
+.check-row input { flex: none; }
+#skill-meter { width: min(100%, 24rem); }
+#labs .lab-steps li { margin: .25rem 0; }
+#cheat .sheet-grid dd { line-height: 1.45; }
+@media print {
+  body.print-cheat #cheat .sheet-grid { gap: 6mm; }
+  body.print-cheat #cheat .sheet-grid section { break-inside: avoid; }
+}
+
+main { overflow-wrap: anywhere; }
+.excerpt-note { margin: .2rem .65rem .55rem; font-size: .9rem; }
+#reference-list { columns: 2; }
+#reference-list li { break-inside: avoid; }
+.code-head > span:last-of-type { display: flex; align-items: center; }
+#question-progress { min-height: 1.45em; }
+@media (max-width: 700px) {
+  #reference-list { columns: 1; }
+}
+@media print {
+  body.print-cheat #cheat .sheet-grid dl { font-size: 9.5pt; }
+}
+</style></head>
+<body><a class="skip" href="#q01">Skip to Question 1</a><div class="shell">
+<aside class="sidebar"><div class="eyebrow">Section 16</div>
+<progress id="question-meter" max="25" value="0" aria-label="Questions reviewed"></progress>
+<div id="question-progress" role="status">0 of 25 questions reviewed</div>
+<nav id="toc" aria-label="Table of contents"><h2>Table of contents</h2><details open><summary>Part A · Docker and Spring Boot Containers</summary><ol start="1"><li data-toc="q01"><a href="#q01">Multi-stage builds</a></li><li data-toc="q02"><a href="#q02">Base image and non-root</a></li><li data-toc="q03"><a href="#q03">ENTRYPOINT and shutdown</a></li><li data-toc="q04"><a href="#q04">JVM heap and OOM</a></li><li data-toc="q05"><a href="#q05">Local versus CI</a></li></ol></details><details><summary>Part B · Kubernetes Deployment and Networking</summary><ol start="6"><li data-toc="q06"><a href="#q06">Workload controllers</a></li><li data-toc="q07"><a href="#q07">Ingress and Service routing</a></li><li data-toc="q08"><a href="#q08">Startup, readiness and liveness</a></li><li data-toc="q09"><a href="#q09">ConfigMaps and Secrets</a></li><li data-toc="q10"><a href="#q10">Rolling update and drain</a></li></ol></details><details><summary>Part C · Reliability and Scaling</summary><ol start="11"><li data-toc="q11"><a href="#q11">Requests and limits</a></li><li data-toc="q12"><a href="#q12">HPA and Kafka lag</a></li><li data-toc="q13"><a href="#q13">PDB and topology spread</a></li><li data-toc="q14"><a href="#q14">Kafka consumer rollout</a></li><li data-toc="q15"><a href="#q15">Idempotent billing CronJob</a></li></ol></details><details><summary>Part D · Production Troubleshooting</summary><ol start="16"><li data-toc="q16"><a href="#q16">CrashLoopBackOff</a></li><li data-toc="q17"><a href="#q17">Pending and ImagePullBackOff</a></li><li data-toc="q18"><a href="#q18">Intermittent 502 and 503</a></li><li data-toc="q19"><a href="#q19">CPU throttling and latency</a></li><li data-toc="q20"><a href="#q20">Pod restarts under load</a></li></ol></details><details><summary>Part E · Delivery, Security and End-to-End Design</summary><ol start="21"><li data-toc="q21"><a href="#q21">Promote by digest</a></li><li data-toc="q22"><a href="#q22">Least privilege</a></li><li data-toc="q23"><a href="#q23">Database migration</a></li><li data-toc="q24"><a href="#q24">Booking observability</a></li><li data-toc="q25"><a href="#q25">DrivePulse deployment and recovery</a></li></ol></details>
+<details open><summary>Final revision</summary><ul><li><a href="#cheat">One-page cheat sheet</a></li><li><a href="#decision">Decision table</a></li><li><a href="#troubleshoot">Troubleshooting table</a></li><li><a href="#labs">Five hands-on labs</a></li><li><a href="#run-status">Lab verification</a></li><li><a href="#rapid">15 rapid-fire questions</a></li><li><a href="#priority">Priority ranking</a></li><li><a href="#plan">30-minute revision plan</a></li><li><a href="#review">Review checklist</a></li><li><a href="#references">Official references</a></li></ul></details></nav></aside>
+<main>
+<header class="hero" id="top">
+<div class="eyebrow">Interview Preparation · Section 16</div>
+<h1>Docker &amp; Kubernetes Advanced Scenarios</h1>
+<p class="deck">25 first-person answers to practice in 60–90 seconds, with five hands-on labs from image build to rollout recovery.</p>
+<div class="context">
+<p><strong>Résumé context.</strong> Your résumé describes 4+ years at GlobalLogic India with Java and Spring Boot, including deploying backend services on GCP using Docker and CI/CD pipelines. It identifies DrivePulse test-drive booking and a Notification service, plus Tardis attendance and billing automation using Kafka and Spring Scheduler. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-d073744ce8a88191ba8e888edf1cd062_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Anand_Full_Stack_Resume.pdf</a></p>
+<p><strong>Hypothetical practice.</strong> The Kubernetes deployments, manifests, autoscaling policies, security settings and incidents in this guide are interview scenarios. Answers show how you would approach them.</p>
+</div>
+<nav class="jumps" aria-label="Guide shortcuts"><a class="pill" href="#q01">Start questions</a><a class="pill" href="#version">Version setup</a><a class="pill" href="#labs">Hands-on labs</a><a class="pill" href="#plan">30-minute plan</a><a class="pill" href="#review">Review checklist</a></nav>
+</header>
+<section class="card section-top" id="continuity"><h2>Connections to earlier sections</h2><ul><li>Apply independent deployment and service boundaries to booking and notification delivery in Q6, Q14 and Q24. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-7621c0289be081919ea6cbc298988ace_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 04 · Microservices &amp; Distributed Systems</a></li><li>Extend the image build and pipeline discussion to layered images, runtime evidence and digest promotion in Q1 and Q21. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-f7d42a56c1e48191a6511a241a26395e_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 08 · AWS, Docker &amp; CI/CD</a></li><li>Reuse symptom → evidence → mitigation → recovery in Q16–Q20. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-3770e7973ae88191902a583babe69a0f_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 11 · Production Troubleshooting Scenarios</a></li><li>Use required PR checks as a release gate. Reconcile the declared rollout source after a rollback in Q21 and Q25. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-ce9f5b8e61ec8191a44d4abec3090a5a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 13 · Git, GitHub &amp; Version Control</a></li><li>Test actual probe behavior, previous-version schema compatibility and crash-after-commit replay in Q8, Q14, Q15 and Q23. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-a1ab58b8a0e481919231f339e72ddbea_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 14 · JUnit 5, Mockito &amp; Integration Testing</a></li><li>Reuse Java 21 and Spring Boot 3.4.13. Keep booking and notification responsibilities separate in Q24. <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-8e6c7f2f09b88191936bf39bfbcba261_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 15 · Design Patterns, SOLID &amp; Clean Code</a></li></ul><details><summary>Sections 01–15 in Library</summary><p class="small"><a href="https://chatgpt.com/library?file_id=libfile_fde3_f-2e25ecb307ec8191bd3fbb10ea5c3d7d_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 01</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-c90d231524b881918220635e10831108_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 02</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-dc92edfd94788191b0c17379d1534f3a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 03</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-7621c0289be081919ea6cbc298988ace_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 04</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-10cb9f76a1308191be034346ddb7d962_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 05</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-e326dedb67488191abec6ddf62919071_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 06</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-2078efe0759c819181faa45f72fce314_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 07</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-f7d42a56c1e48191a6511a241a26395e_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 08</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-887c23f9f4088191a7ada4cc378a718f_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 09</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-8b1539a076608191b82b7d74e1db773c_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 10</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-3770e7973ae88191902a583babe69a0f_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 11</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-9ff7d32fe684819195f2dfb83fa3abba_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 12</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-ce9f5b8e61ec8191a44d4abec3090a5a_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 13</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-a1ab58b8a0e481919231f339e72ddbea_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 14</a> · <a href="https://chatgpt.com/library?file_id=libfile_fde3_f-8e6c7f2f09b88191936bf39bfbcba261_404b0f7fd6fc8191936cc357b3ea7b39&amp;account_id=personal">Section 15</a></p></details></section>
+<section class="card" id="version"><h2>Versions for the practice environment</h2>
+<p><strong>Lab target.</strong> Java 21 Temurin, Spring Boot 3.4.13 and Maven 3.9.12, matching Section 15. Docker Engine 28.5.2 with BuildKit and Dockerfile frontend 1.x, kind 0.30.0, Kubernetes 1.34.0 and kubectl 1.34.0. The billing and smoke client image uses Python 3.13.11. Host commands use Bash, curl and Python 3. The image tags in the lab are chosen for readability. The pinned kind node image and the release-by-digest example show the reproducible release approach.</p>
+<p class="refs">Official references · <a href="https://docs.spring.io/spring-boot/3.4/system-requirements.html">Spring Boot 3.4.13 system requirements</a> · <a href="https://docs.spring.io/spring-boot/3.4/reference/packaging/container-images/dockerfiles.html">Spring Boot 3.4 layered Dockerfiles</a> · <a href="https://github.com/kubernetes-sigs/kind/releases/tag/v0.30.0">kind 0.30.0 and Kubernetes 1.34.0 release</a> · <a href="https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster">kind quick start and image loading</a> · <a href="https://docs.docker.com/engine/release-notes/28/">Docker Engine 28 release notes</a> · <a href="https://docs.docker.com/reference/dockerfile/">Dockerfile reference</a></p></section>
+<section aria-labelledby="part-A"><header class="section-top" id="part-A"><p class="eyebrow">Part A</p><h2>Docker and Spring Boot Containers</h2></header><article class="question" id="q01" tabindex="-1" aria-labelledby="title-q01">
+<p class="eyebrow">Question 01</p><h3 id="title-q01">How would you write a multi-stage Dockerfile for a Spring Boot service?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d use a Java 21 Maven build stage and a Java 21 runtime stage. In the builder I copy pom.xml before the source, warm the dependency cache, and package the app after copying src. I’d let BuildKit retain the Maven repository across builds that use the same builder, and use the appropriate cache setup when CI workers are disposable. In the runtime image I copy the Spring Boot dependency, loader, snapshot and application layers separately, with the least frequently changed layers first. A code-only change can then reuse the dependency layers during a push or pull. The runtime stage needs only the Java runtime and app files.</p><p>I’d compare a cold build with a code-only rebuild and inspect the layer history, registry transfer size and startup time. If a multi-stage image with one runnable JAR already meets the release target, that’s the simpler choice. I’d consider a smaller base or custom runtime only when the measured benefit justifies maintaining and testing it.</p></div>
+<h4>Evidence and verification</h4><p>Run the Lab 1 cold build and repeat after changing only Java source. Look for reused dependency steps and unchanged dependency layer digests. Compare build time and transfer size separately.</p><div class="jumps"><a class="pill" href="#lab-1">Lab 1 · Build and stop a layered Spring Boot image</a></div><details class="code-file"><summary>Dockerfile excerpt</summary><p class="excerpt-note">Spring Boot layered JAR. The complete two-stage file is in Lab 1.</p><div class="code-wrap"><div class="code-head"><span>Dockerfile excerpt</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-1">Copy</button></span></div><pre tabindex="0"><code id="code-1">WORKDIR /workspace
+COPY pom.xml .
+RUN --mount=type=cache,target=/root/.m2 mvn -B -q dependency:go-offline
+COPY src ./src
+RUN --mount=type=cache,target=/root/.m2 mvn -B -q package
+RUN java -Djarmode=tools -jar target/drivepulse.jar extract --layers --destination /workspace/layers</code></pre></div></details>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>Why use both Maven caching and image layers?</summary><p>Maven caching speeds packaging. Runtime layer reuse speeds image distribution. Each helps a different step.</p></details><details><summary>What if dependency:go-offline misses something?</summary><p>Let the packaging step resolve remaining artifacts from the configured repository. Verify an actual offline build before promising one.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Copying the whole repository into the image before dependency resolution, so ordinary source changes invalidate the useful build layer.</p><p class="refs">Official references · <a href="https://docs.docker.com/build/cache/optimize/">Docker build cache</a> · <a href="https://docs.docker.com/build/building/best-practices/">Docker build best practices</a> · <a href="https://docs.spring.io/spring-boot/3.4/reference/packaging/container-images/dockerfiles.html">Spring Boot 3.4 layered Dockerfiles</a></p>
+<nav class="question-nav" aria-label="Question 1 navigation"><a class="pill" href="#top">↑ Guide start</a><button class="action" type="button" data-mark="q01" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q02">Question 02 →</a></nav>
+</article><article class="question" id="q02" tabindex="-1" aria-labelledby="title-q02">
+<p class="eyebrow">Question 02</p><h3 id="title-q02">How would you choose a Java base image, run as non-root, and manage image updates?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d start with a maintained Java 21 JRE from a trusted publisher and match the image architecture to the platforms I deploy on. I’d check TLS certificates, timezone data and any native library requirements before choosing a minimal image. I would run with a numeric, unprivileged UID and GID, keep the JAR and dependencies read-only to that UID, and give the process write access only where it needs it, such as a temporary directory. A basic JRE image with a known filesystem layout is a reasonable starting point.</p><p>For release builds I’d record the base digest, review updates through a pull request and rebuild against the new digest. That gives me a repeatable base and a deliberate patch process. I’d verify the published digest on the target architecture, confirm the effective user and file access, run a startup and TLS smoke test, and review the scan results. I’d adopt a more stripped-down image if it measurably helps delivery and I have a separate debugging path.</p></div>
+<h4>Evidence and verification</h4><p>Inspect image Config.User and run id when the base image includes it. Run smoke tests under the deployed UID with the intended mounts and filesystem permissions.</p><div class="jumps"><a class="pill" href="#lab-1">Lab 1 · Build and stop a layered Spring Boot image</a></div>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>Does a pinned digest automatically get security fixes?</summary><p>It keeps pointing to the same bytes. Update the pin and rebuild to pick up a patched base.</p></details><details><summary>Why a numeric UID?</summary><p>The runtime can verify a non-root UID directly and it keeps permissions predictable across images. Check whether dependencies require a username or writable home directory.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Setting USER but giving the application broad write access to its binaries or launching it as root to fix a writable-directory error.</p><p class="refs">Official references · <a href="https://docs.docker.com/build/building/best-practices/">Docker build best practices</a> · <a href="https://docs.docker.com/reference/dockerfile/">Dockerfile reference</a> · <a href="https://kubernetes.io/docs/tasks/configure-pod-container/security-context/">Kubernetes security context</a></p>
+<nav class="question-nav" aria-label="Question 2 navigation"><a class="pill" href="#q01">← Question 01</a><button class="action" type="button" data-mark="q02" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q03">Question 03 →</a></nav>
+</article><article class="question" id="q03" tabindex="-1" aria-labelledby="title-q03">
+<p class="eyebrow">Question 03</p><h3 id="title-q03">How do ENTRYPOINT and CMD interact, and how do you give Spring Boot time to shut down?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I use exec-form ENTRYPOINT for the Java command and reserve CMD for default arguments. With that combination, arguments after the image name replace CMD and get appended to ENTRYPOINT. The JVM runs as the main container process, so Docker’s default stop signal reaches it directly. If a shell wrapper has to prepare configuration, I end it with exec so the JVM replaces that wrapper. I use JVM options through a controlled setting such as JAVA_TOOL_OPTIONS, because arguments after the JAR name are application arguments.</p><p>For Spring Boot I confirm graceful shutdown and set a timeout for shutdown phases. I make the container stop budget long enough for the expected in-flight work and any Kubernetes drain delay. The trade-off is allowing slow requests another chance to finish while keeping the release bounded. I’d test with a deliberately slow request, stop the container during that request, and check that the request completes within budget and the JVM exits cleanly. For a straightforward app I omit the wrapper entirely.</p></div>
+<h4>Evidence and verification</h4><p>Run docker stop -t 35 drivepulse-lab and check shutdown logs. For a drain test add a controlled slow request and verify its response plus process exit before the timeout.</p><div class="jumps"><a class="pill" href="#lab-1">Lab 1 · Build and stop a layered Spring Boot image</a></div><details class="code-file"><summary>Dockerfile exec form</summary><p class="excerpt-note">A runnable JAR at /app/drivepulse.jar. CMD supplies a default argument to Spring Boot.</p><div class="code-wrap"><div class="code-head"><span>Dockerfile exec form</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-2">Copy</button></span></div><pre tabindex="0"><code id="code-2">ENTRYPOINT [&quot;java&quot;, &quot;-jar&quot;, &quot;/app/drivepulse.jar&quot;]
+CMD [&quot;--server.port=8080&quot;]</code></pre></div></details>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>What if the container creates child processes?</summary><p>Consider a small init process or runtime init support to forward signals and reap orphaned children. Verify who receives SIGTERM.</p></details><details><summary>Does a 15-second Spring timeout cap the whole Pod shutdown?</summary><p>It applies per shutdown phase. The Pod grace period is a separate overall budget that also includes preStop.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Using a shell-form entrypoint and assuming the shell forwards SIGTERM to Java.</p><p class="refs">Official references · <a href="https://docs.docker.com/reference/dockerfile/">Dockerfile reference</a> · <a href="https://docs.spring.io/spring-boot/3.4/reference/web/graceful-shutdown.html">Spring Boot 3.4 graceful shutdown</a> · <a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/">Kubernetes Pod lifecycle</a></p>
+<nav class="question-nav" aria-label="Question 3 navigation"><a class="pill" href="#q02">← Question 02</a><button class="action" type="button" data-mark="q03" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q04">Question 04 →</a></nav>
+</article><article class="question" id="q04" tabindex="-1" aria-labelledby="title-q04">
+<p class="eyebrow">Question 04</p><h3 id="title-q04">How would you size the JVM heap and distinguish Java OutOfMemoryError from OOMKilled?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I start with the container limit and leave room for everything outside the Java heap. That includes metaspace, direct buffers, code cache, GC structures, native allocations and thread stacks. With a 384 MiB limit I might try MaxRAMPercentage=60 in practice, leaving roughly 154 MiB beyond a roughly 230 MiB heap, subject to JVM ergonomics. I’d measure rather than apply that percentage to every service. I compare container memory, JVM heap trends, direct buffers and thread counts under representative load. I’d use Native Memory Tracking in a diagnostic build if the usual metrics are inconclusive.</p><p>For an incident, I check the previous instance’s logs and termination state. A Java heap OOM usually leaves a JVM exception such as Java heap space. A container OOM kill can terminate the process before Java logs anything. An exit code of 137 alone only tells me about a forced kill pattern, so I look for OOMKilled or runtime and kernel evidence. A fixed Xmx is simple for an intentionally fixed memory budget.</p></div>
+<h4>Evidence and verification</h4><p>Lab 4 contrasts Java heap OOM text with Docker State.OOMKilled and exit status. For Kubernetes use describe pod and logs --previous, then compare heap and container memory before retesting.</p><div class="jumps"><a class="pill" href="#lab-4">Lab 4 · Distinguish a Java heap OOM from a container OOM kill</a></div>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>Can increasing the limit fix a Java heap OOM?</summary><p>It can buy headroom if the heap ceiling rises too. I’d first check for retention, direct-buffer exhaustion or an undersized heap.</p></details><details><summary>Can you get a heap dump from a kernel kill?</summary><p>Usually the JVM has no chance to write one. For Java OOM enable dumps in a controlled test and budget secure storage.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Setting Xmx equal to the container limit and leaving no room for non-heap memory.</p><p class="refs">Official references · <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html">Java 21 JVM options</a> · <a href="https://docs.docker.com/engine/containers/resource_constraints/">Docker runtime resource constraints</a> · <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">Kubernetes requests and limits</a></p>
+<nav class="question-nav" aria-label="Question 4 navigation"><a class="pill" href="#q03">← Question 03</a><button class="action" type="button" data-mark="q04" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q05">Question 05 →</a></nav>
+</article><article class="question" id="q05" tabindex="-1" aria-labelledby="title-q05">
+<p class="eyebrow">Question 05</p><h3 id="title-q05">A Spring Boot container works locally but fails in CI. How would you investigate?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I start by identifying whether the failure happens during build, image startup or readiness checks. I use the first failing CI step, its image ID, the commit and the command to reproduce it on a clean runner. If I see an exec-format error, I check the image manifest and runner architecture. If COPY fails, I check the context argument, .dockerignore, filename case and whether the checkout actually has the expected files. If the application starts and exits, I compare configuration names and profiles without printing their values. I also verify the runtime UID, mount permissions and the actual writable path if the error says permission denied.</p><p>I prefer one matching architecture and a clean build before adding emulation or a build matrix. For ARM and x86 deployments I build and smoke-test both targets. I’d confirm the fix by rerunning the specific failed stage, then deploying the same artifact to a matching runtime and checking its health and logs.</p></div>
+<h4>Evidence and verification</h4><p>Check uname -m, docker buildx imagetools inspect for a pushed image, docker build --progress=plain ., and docker image inspect for OS, architecture and configured user. A clean-run smoke test is the recovery check.</p><details class="code-file"><summary>Compare the CI build and the published manifest</summary><p class="excerpt-note">Docker with Buildx and a shell. Set PUBLISHED_IMAGE to the registry reference before inspecting.</p><div class="code-wrap"><div class="code-head"><span>Compare the CI build and the published manifest</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-3">Copy</button></span></div><pre tabindex="0"><code id="code-3">uname -m
+docker buildx imagetools inspect &quot;$PUBLISHED_IMAGE&quot;
+docker build --progress=plain -t drivepulse-lab:v1 .
+docker image inspect -f &#x27;{{.Os}}/{{.Architecture}} user={{.Config.User}}&#x27; drivepulse-lab:v1</code></pre></div></details>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>When would you disable the cache?</summary><p>When I suspect a cached step masks a missing dependency or stale artifact. I use it for diagnosis and restore normal caching afterward.</p></details><details><summary>How would you supply a Maven repository credential in CI?</summary><p>Use the CI secret store and a BuildKit secret mount when it is needed during a build. Avoid image layers and build logs.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Debugging a locally rebuilt image with different arguments and architecture from the one that actually failed.</p><p class="refs">Official references · <a href="https://docs.docker.com/build/building/multi-platform/">Docker multi-platform builds</a> · <a href="https://docs.docker.com/reference/dockerfile/">Dockerfile reference</a> · <a href="https://docs.docker.com/build/building/best-practices/">Docker build best practices</a></p>
+<nav class="question-nav" aria-label="Question 5 navigation"><a class="pill" href="#q04">← Question 04</a><button class="action" type="button" data-mark="q05" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q06">Question 06 →</a></nav>
+</article></section><section aria-labelledby="part-B"><header class="section-top" id="part-B"><p class="eyebrow">Part B</p><h2>Kubernetes Deployment and Networking</h2></header><article class="question" id="q06" tabindex="-1" aria-labelledby="title-q06">
+<p class="eyebrow">Question 06</p><h3 id="title-q06">When would you choose a Deployment, StatefulSet, Job or CronJob?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d use a Deployment for the hypothetical DrivePulse booking API because identical replicas can serve traffic and persistent bookings live outside the Pods. A StatefulSet makes sense when the workload itself needs stable identities or per-replica volumes. I’d prefer an owned or managed database for the booking API unless the team has an explicit reason to operate one in the cluster. For Tardis, I’d use a Job for a one-time reconciliation or backfill and a CronJob for regularly creating those Jobs. I’d surface Job completion and failed runs alongside the billing record because a successful schedule does not tell me that an invoice was committed.</p><p>The trade-off in moving the résumé’s Spring Scheduler pattern to a hypothetical CronJob is isolating batch resources and failures while adding controller and application coordination. If one existing, safely coordinated scheduler meets the requirement I would keep it. I’d verify that the API stays available when replicas are replaced and that billing retries converge on one durable result.</p></div>
+<h4>Evidence and verification</h4><p>For the API inspect Deployment availability and EndpointSlices after a Pod replacement. For billing inspect Job completion and the durable ledger row for the period.</p><div class="jumps"><a class="pill" href="#lab-2">Lab 2 · Deploy the API and verify three probes</a><a class="pill" href="#lab-5">Lab 5 · Retry and race an idempotent billing CronJob</a></div>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>Does a StatefulSet automatically replicate or back up a database?</summary><p>It supplies stable identity and storage associations. The datastore and platform need to provide replication, backups and restore tests.</p></details><details><summary>Can I run a CronJob manually?</summary><p>Create a Job from its template. That manual Job can overlap the scheduled job, so preserve the application idempotency key.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Keeping a billing scheduler active in every API replica without a reliable deduplication mechanism.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes Deployments</a> · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/">Kubernetes StatefulSets</a> · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/job/">Kubernetes Jobs</a> · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/">Kubernetes CronJobs</a></p>
+<nav class="question-nav" aria-label="Question 6 navigation"><a class="pill" href="#q05">← Question 05</a><button class="action" type="button" data-mark="q06" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q07">Question 07 →</a></nav>
+</article><article class="question" id="q07" tabindex="-1" aria-labelledby="title-q07">
+<p class="eyebrow">Question 07</p><h3 id="title-q07">How does traffic flow from an Ingress to a Pod, and how do you diagnose zero ready endpoints?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I start at the ingress controller and confirm the requested host and path match the rule and backend Service port. The Service selector identifies Pods, and the EndpointSlice controller tracks matching endpoints and readiness. The data path depends on the controller. Some send traffic through the Service abstraction while others use endpoint addresses directly. For a Service with no ready endpoints I first read its selector, namespace and targetPort, then inspect matching Pod labels and the EndpointSlices for the Service. An empty selection suggests a label or namespace mismatch. Matching endpoints with ready=false suggest readiness, startup or termination. If endpoints are ready and traffic fails, I check targetPort, app binding, the protocol and connectivity.</p><p>I’d verify the fix by checking ready endpoints and repeating a real ingress request with the expected Host header. For an internal-only service, I’d start with ClusterIP and test from inside the cluster instead of installing an ingress controller.</p></div>
+<h4>Evidence and verification</h4><p>kubectl describe ingress, kubectl describe svc drivepulse, kubectl get pods -l app=drivepulse --show-labels, and kubectl get endpointslice -l kubernetes.io/service-name=drivepulse -o yaml in the workload namespace. Verify ready addresses, then service and ingress requests.</p><div class="jumps"><a class="pill" href="#lab-2">Lab 2 · Deploy the API and verify three probes</a></div><details class="code-file"><summary>Service and EndpointSlice diagnosis</summary><p class="excerpt-note">Lab 2 cluster, or point kubectl at the intended cluster and namespace.</p><div class="code-wrap"><div class="code-head"><span>Service and EndpointSlice diagnosis</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-4">Copy</button></span></div><pre tabindex="0"><code id="code-4">kubectl -n drivepulse describe svc drivepulse
+kubectl -n drivepulse get pods -l app=drivepulse --show-labels
+kubectl -n drivepulse get endpointslice -l kubernetes.io/service-name=drivepulse -o yaml</code></pre></div></details>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>Does defining an Ingress create a controller?</summary><p>A compatible controller must already be present and handle the Ingress class.</p></details><details><summary>Can a healthy Pod still fail behind a Service?</summary><p>Yes. A wrong targetPort, loopback binding, network policy or upstream TLS mismatch may fail even while local health is green.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Editing the ingress rules before checking whether any healthy backends exist.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/services-networking/ingress/">Kubernetes Ingress</a> · <a href="https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions">Kubernetes EndpointSlice conditions</a> · <a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/">Kubernetes debugging Services</a></p>
+<nav class="question-nav" aria-label="Question 7 navigation"><a class="pill" href="#q06">← Question 06</a><button class="action" type="button" data-mark="q07" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q08">Question 08 →</a></nav>
+</article><article class="question" id="q08" tabindex="-1" aria-labelledby="title-q08">
+<p class="eyebrow">Question 08</p><h3 id="title-q08">How would you configure startup, readiness and liveness for slow Spring Boot startup?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d use a startup probe to give the app time to initialize before Kubernetes starts running liveness and readiness. I base its budget on real cold starts under the intended CPU limit, including warm-up and class loading. I’d wire readiness to Spring Boot’s readiness state so a Pod joins Service traffic only when it can serve. Liveness should represent a local condition that a restart can fix. I avoid putting a shared database in liveness. Putting a dependency in readiness requires a choice about what happens when it fails for every replica at once. If a management port is separate, I consider making the probe paths available on the main application port to catch problems there.</p><p>Three probes with tuned thresholds add configuration, so for an app with reliable fast startup I may omit the startup probe. I’d prove the setup with a cold start, a failed readiness test where restart counts stay flat, and a simulated liveness failure after startup.</p></div>
+<h4>Evidence and verification</h4><p>Check kubectl describe pod for probe events, compare Pod Ready and restart counts, then watch EndpointSlice conditions and run the business smoke request.</p><div class="jumps"><a class="pill" href="#lab-2">Lab 2 · Deploy the API and verify three probes</a><a class="pill" href="#lab-3">Lab 3 · Break readiness and undo a rollout</a></div><details class="code-file"><summary>Readiness probe excerpt</summary><p class="excerpt-note">Actuator enabled on the application port. Add under the Deployment container. Lab 2 supplies all three probes.</p><div class="code-wrap"><div class="code-head"><span>Readiness probe excerpt</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-5">Copy</button></span></div><pre tabindex="0"><code id="code-5">readinessProbe:
+  httpGet:
+    path: /actuator/health/readiness
+    port: http
+  periodSeconds: 2
+  timeoutSeconds: 2</code></pre></div></details>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>What if readiness returns 503 for 20 seconds?</summary><p>The Pod becomes unready after the failure threshold. Its container can remain running and recover when readiness passes again.</p></details><details><summary>What if startup fails its threshold?</summary><p>The kubelet restarts the container under the workload restart policy. Check the path, port and actual start time before changing the budget.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Using a liveness check for a flaky shared service, causing otherwise healthy Pods to restart.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Kubernetes startup, readiness and liveness probes</a> · <a href="https://docs.spring.io/spring-boot/3.4/reference/actuator/endpoints.html#actuator.endpoints.kubernetes-probes">Spring Boot 3.4 Actuator probe groups</a> · <a href="https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions">Kubernetes EndpointSlice conditions</a></p>
+<nav class="question-nav" aria-label="Question 8 navigation"><a class="pill" href="#q07">← Question 07</a><button class="action" type="button" data-mark="q08" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q09">Question 09 →</a></nav>
+</article><article class="question" id="q09" tabindex="-1" aria-labelledby="title-q09">
+<p class="eyebrow">Question 09</p><h3 id="title-q09">How would you use ConfigMaps, Secrets and environment-specific settings, including updates?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I use the same image across environments and put ordinary settings in ConfigMaps and sensitive credentials in the team’s approved secret system. In Kubernetes I scope Secret access, avoid logging values, and confirm the platform has encryption at rest and a rotation process. Base64 in a Secret is an encoding. I choose environment variables when I want a simple rollout model. Existing container environment variables do not get refreshed after the source changes. Mounted ConfigMap and Secret files can update eventually, except for subPath mounts. Spring Boot still needs a supported reload mechanism or a controlled restart to apply changed values that it read on startup.</p><p>My normal default is versioned configuration and a deliberate Pod template change to roll out a new version. That costs a rollout but makes verification and rollback clearer. For an application that safely reloads credential files, I’d test rotation with old and new credentials overlapping, then verify application access and revoke the old credential.</p></div>
+<h4>Evidence and verification</h4><p>Compare Pod template references and application configuration version. Change a harmless setting in staging, perform the planned rollout or reload, and verify effective behavior in both old and new Pods during transition.</p>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>Does changing a ConfigMap automatically create a Deployment revision?</summary><p>A Deployment revision follows Pod template changes. Updating the ConfigMap in place does not itself change the template.</p></details><details><summary>How do you see that a Secret is current without exposing it?</summary><p>Check the expected reference or version, rotation timestamps, and a successful scoped authentication test.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Mounting a single settings file with subPath and expecting an in-place update to refresh it.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/configuration/configmap/">Kubernetes ConfigMaps and updates</a> · <a href="https://kubernetes.io/docs/concepts/configuration/secret/">Kubernetes Secrets</a> · <a href="https://docs.spring.io/spring-boot/3.4/reference/features/external-config.html">Spring Boot 3.4 external configuration</a> · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes Deployments</a></p>
+<nav class="question-nav" aria-label="Question 9 navigation"><a class="pill" href="#q08">← Question 08</a><button class="action" type="button" data-mark="q09" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q10">Question 10 →</a></nav>
+</article><article class="question" id="q10" tabindex="-1" aria-labelledby="title-q10">
+<p class="eyebrow">Question 10</p><h3 id="title-q10">How would you configure a rolling update, drain requests and verify rollback?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>For two practice replicas I’d start with maxSurge 1 and maxUnavailable 0. That buys readiness overlap but requires capacity for the extra Pod and can temporarily use more resources while an old Pod is terminating. I set a rollout progress deadline and a small minimum Ready duration. I verify startup and readiness before sending traffic, then check application latency, errors and synthetic requests. During termination, the endpoint starts draining with the Pod lifecycle. The proxy or ingress controller may take time to learn about the change, so I measure propagation and fit any preStop wait and graceful Spring shutdown into one Pod grace period.</p><p>If the new replica never becomes ready or breaks the smoke check, I capture its logs and events, check compatibility and restore the known-good revision. A plain rolling update is sufficient when both versions can coexist and risk is low. I’d use a weighted rollout when the failure could appear only under real traffic.</p></div>
+<h4>Evidence and verification</h4><p>Use kubectl rollout status deployment/drivepulse, rollout history, get rs and EndpointSlices before undo. After undo repeat status and check running image IDs, readiness and smoke traffic. See Lab 3.</p><div class="jumps"><a class="pill" href="#lab-3">Lab 3 · Break readiness and undo a rollout</a></div><details class="code-file"><summary>Rolling strategy excerpt</summary><p class="excerpt-note">Add under Deployment spec. Two replicas and capacity for surge are assumed.</p><div class="code-wrap"><div class="code-head"><span>Rolling strategy excerpt</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-6">Copy</button></span></div><pre tabindex="0"><code id="code-6">strategy:
+  type: RollingUpdate
+  rollingUpdate:
+    maxSurge: 1
+    maxUnavailable: 0</code></pre></div></details>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>Does ProgressDeadlineExceeded trigger automatic undo?</summary><p>The Deployment reports a failed progress condition. A person or separate release automation decides whether to roll back.</p></details><details><summary>How do you know the rollback worked?</summary><p>Confirm spec and runtime image digest, ready endpoints and business smoke tests. Also check latency, errors and any backlog return to baseline.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Treating rollout status as the only validation and assuming it confirms customer-visible recovery.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes Deployments</a> · <a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/">Kubernetes Pod lifecycle</a> · <a href="https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions">Kubernetes EndpointSlice conditions</a> · <a href="https://docs.spring.io/spring-boot/3.4/reference/web/graceful-shutdown.html">Spring Boot 3.4 graceful shutdown</a> · <a href="https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/">kubectl rollout undo</a></p>
+<nav class="question-nav" aria-label="Question 10 navigation"><a class="pill" href="#q09">← Question 09</a><button class="action" type="button" data-mark="q10" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q11">Question 11 →</a></nav>
+</article></section><section aria-labelledby="part-C"><header class="section-top" id="part-C"><p class="eyebrow">Part C</p><h2>Reliability and Scaling</h2></header><article class="question" id="q11" tabindex="-1" aria-labelledby="title-q11">
+<p class="eyebrow">Question 11</p><h3 id="title-q11">What do CPU and memory requests and limits affect, and how do you tune them?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I start with requests because the scheduler uses them to decide where a Pod fits. CPU requests also influence the workload’s relative share under contention. A CPU limit sets a quota and can throttle a busy service. A memory limit is enforced through the kernel and can result in an OOM kill. The memory request helps scheduling and is one factor relevant to behavior under node pressure. For a JVM I review memory as a mix of heap and native memory, and I use actual pod level observations through warm-up and peak demand.</p><p>I set initial requests from observed stable usage, reserve room for rollout surge, and validate limits with a representative concurrency test. I compare p95 and p99 latency, throttle metrics, GC pauses and memory peaks. The choice is balancing predictable resource sharing with enough burst room for the API. For a stable low-traffic service, one tested resource profile and a periodic review are often sufficient. If Pods stay Pending, I check scheduling events before I raise requests.</p></div>
+<h4>Evidence and verification</h4><p>Correlate kubectl describe pod with throttling, p99 and memory high-water metrics. kubectl top requires Metrics API support and reports sampled usage, so it cannot prove throttling on its own.</p><div class="jumps"><a class="pill" href="#lab-4">Lab 4 · Distinguish a Java heap OOM from a container OOM kill</a></div><details class="code-file"><summary>Resource settings excerpt</summary><p class="excerpt-note">Add under the container. These are the Lab 2 practice values; load-test production values.</p><div class="code-wrap"><div class="code-head"><span>Resource settings excerpt</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-7">Copy</button></span></div><pre tabindex="0"><code id="code-7">resources:
+  requests:
+    cpu: 150m
+    memory: 192Mi
+  limits:
+    cpu: &quot;1&quot;
+    memory: 384Mi</code></pre></div></details>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>Can CPU usage stay under a one-minute average limit and still throttle?</summary><p>Yes. Quota enforcement happens over shorter windows. Check throttled periods, time and request latency over the same interval.</p></details><details><summary>Can a Pod exceed its memory request?</summary><p>Yes, subject to available memory and its configured limit. A request is primarily a scheduling input.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Using memory and CPU limits as if they caused the same failure mode.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">Kubernetes requests and limits</a> · <a href="https://kubernetes.io/docs/concepts/workloads/pods/disruptions/">Kubernetes disruptions and eviction</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html">Java 21 JVM options</a></p>
+<nav class="question-nav" aria-label="Question 11 navigation"><a class="pill" href="#q10">← Question 10</a><button class="action" type="button" data-mark="q11" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q12">Question 12 →</a></nav>
+</article><article class="question" id="q12" tabindex="-1" aria-labelledby="title-q12">
+<p class="eyebrow">Question 12</p><h3 id="title-q12">How does HPA decide when to scale, and when is Kafka lag a better signal?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I choose a metric that moves with demand and improves when I add replicas. CPU utilization targets express usage relative to CPU requests. In the simple case four replicas averaging 75 percent against a 60 percent target give ceil(4 × 75/60), or five replicas. The controller also uses tolerance and handles missing metrics and not-yet-ready Pods conservatively. I need Metrics API support for resource metrics, and configured requests for CPU utilization to work. For Kafka consumers I consider lag or age of the oldest message when they reflect user-visible delay better than CPU, especially for I/O-bound work.</p><p>A Kafka group can only actively process as many partitions as it can assign, so I check partition count, skew, per-partition work and downstream capacity before setting a maximum replica count. I’d verify scaling with a burst and subsequent drain, while watching consumer rebalances and database headroom. A small fixed replica count is easier when demand is predictable and already meets latency targets.</p></div>
+<h4>Evidence and verification</h4><p>kubectl describe hpa exposes observed metrics, conditions and scaling events. Compare replica count with traffic, per-partition lag or age, ready capacity and business latency through a load cycle.</p>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>Why could an HPA show unknown CPU utilization?</summary><p>Check the Metrics API, HPA conditions, and requested CPU on the relevant containers before touching the target.</p></details><details><summary>What can make high Kafka lag persist after scaling?</summary><p>A hot partition or a saturated database can cap throughput. Check partition lag, assignment and processing duration.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Increasing replicas repeatedly while the true bottleneck is one partition or a constrained downstream system.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/#algorithm-details">Kubernetes HPA algorithm</a> · <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">Kubernetes requests and limits</a> · <a href="https://kafka.apache.org/40/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html">Apache Kafka consumer API and commits</a></p>
+<nav class="question-nav" aria-label="Question 12 navigation"><a class="pill" href="#q11">← Question 11</a><button class="action" type="button" data-mark="q12" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q13">Question 13 →</a></nav>
+</article><article class="question" id="q13" tabindex="-1" aria-labelledby="title-q13">
+<p class="eyebrow">Question 13</p><h3 id="title-q13">How would you combine a PodDisruptionBudget with topology spread?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>For a hypothetical three-replica API, I might select its Pods with a PDB that allows one voluntary eviction at a time, then use topology spread on node or zone labels to reduce correlated loss. A PDB limits disruptions that go through the Eviction API, such as a normal node drain. It does not protect against node failure or direct deletion. A Deployment rollout uses its own rolling update settings. I pick spread settings based on the actual number of eligible domains, available capacity and the consequence of leaving a replacement Pending. A stricter DoNotSchedule rule protects placement at the cost of flexibility, while ScheduleAnyway favors a spread placement without requiring it.</p><p>I’d test a drain on staging, confirm Pod distribution and endpoints, and verify the client still reaches the service with one replica unavailable. On a single-node lab I’d focus on the rollout and discuss node redundancy separately, because a spread rule cannot create extra failure domains.</p></div>
+<h4>Evidence and verification</h4><p>kubectl get pdb shows ALLOWED DISRUPTIONS. Compare kubectl get pods -o wide and node topology labels, then measure availability during a staged drain.</p>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>Why might a drain stall?</summary><p>Current healthy replicas may leave no allowed disruptions, or a replacement cannot schedule. Inspect the PDB, Pod status and scheduler events.</p></details><details><summary>Can a PDB promise availability during a zone outage?</summary><p>It controls evictions, so use sufficient replicas and independent placement to survive the outage itself.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Configuring a PDB that permits zero evictions and being surprised when planned maintenance stalls.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/workloads/pods/disruptions/">Kubernetes disruptions and eviction</a> · <a href="https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/">Kubernetes topology spread</a> · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes Deployments</a></p>
+<nav class="question-nav" aria-label="Question 13 navigation"><a class="pill" href="#q12">← Question 12</a><button class="action" type="button" data-mark="q13" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q14">Question 14 →</a></nav>
+</article><article class="question" id="q14" tabindex="-1" aria-labelledby="title-q14">
+<p class="eyebrow">Question 14</p><h3 id="title-q14">How would you roll out Kafka consumers safely?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I first verify that old and new consumers can read the same event versions and that the group can tolerate temporary rebalances. On shutdown I stop accepting more work and drain in-flight records within a measured budget. With explicit commits, I advance each partition’s committed offset only past contiguous records with durable effects. If a partition is revoked, I stop assigning new work for it and handle commits consistently with the listener and group protocol. A crash between the durable write and the commit can replay the record, so I use an application idempotency key and a durable unique claim for effects such as a booking notification. For an external provider I need its idempotency support or a separate reconciliation strategy.</p><p>The trade-off is coordinating clean termination without blocking rebalances indefinitely. A simple serial consumer and consistent commit policy is easier to reason about than parallel per-partition work. I’d run an integration test that terminates a consumer between the write and offset commit and verify that lag recovers without duplicate effects.</p></div>
+<h4>Evidence and verification</h4><p>Track consumer assignment and rebalance events, per-partition lag, retry and duplicate counters. Compare the final business output and offsets after an interrupted staging rollout.</p>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>What does cooperative rebalancing improve?</summary><p>When the configured clients and protocol support it, assignment can move incrementally. It still requires safe revocation and replay handling.</p></details><details><summary>Why commit the next offset?</summary><p>Kafka resumes at the committed position. For a last durably handled offset of 42, the next position is 43.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Committing as soon as a record is polled, before the database write or other durable effect succeeds.</p><p class="refs">Official references · <a href="https://kafka.apache.org/40/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html">Apache Kafka consumer API and commits</a> · <a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/">Kubernetes Pod lifecycle</a></p>
+<nav class="question-nav" aria-label="Question 14 navigation"><a class="pill" href="#q13">← Question 13</a><button class="action" type="button" data-mark="q14" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q15">Question 15 →</a></nav>
+</article><article class="question" id="q15" tabindex="-1" aria-labelledby="title-q15">
+<p class="eyebrow">Question 15</p><h3 id="title-q15">How would you prevent duplicate Tardis billing with a Kubernetes CronJob?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d define the billing period and time zone as business inputs. For a scheduled run I use a stable logical period derived from the intended schedule or an explicit backfill argument. I avoid recalculating it from wall-clock time on every retry. I’d use Forbid to avoid overlapping Jobs created by the same CronJob, add a bounded starting deadline and bound Job retries. Then I’d make the write idempotent at the database boundary with a unique key such as account and period. The claim and ledger write belong in the same transaction. With external invoice delivery I’d record an outbox item and carry the same key to the provider where supported.</p><p>I’d verify overlapping manual jobs and a crash immediately after commit. Exactly one business result should exist and the retried run should complete safely. One application scheduler can still be enough if the current operational model is simple and the idempotency rule already covers retries. Lab 5 uses a fixed explicit period and one shared practice database.</p></div>
+<h4>Evidence and verification</h4><p>Inspect schedule and Job events, verify retry logs, and query the ledger per account and period. Expect one committed result for replayed or overlapping runs.</p><div class="jumps"><a class="pill" href="#lab-5">Lab 5 · Retry and race an idempotent billing CronJob</a></div><details class="code-file"><summary>SQLite billing write excerpt</summary><p class="excerpt-note">Table ledger from Lab 5 with period as primary key. Execute with parameters in the transaction.</p><div class="code-wrap"><div class="code-head"><span>SQLite billing write excerpt</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-8">Copy</button></span></div><pre tabindex="0"><code id="code-8">INSERT INTO ledger (period, amount_cents) VALUES (?, ?)
+ON CONFLICT(period) DO NOTHING;</code></pre></div></details>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>What happens with Forbid when the previous scheduled Job is still running?</summary><p>That occurrence can be skipped, subject to the controller’s schedule and starting deadline behavior. Alert if the expected period was never processed.</p></details><details><summary>Why is a check-then-insert insufficient?</summary><p>Concurrent workers can both see no record. An atomic uniqueness constraint resolves the race at the write boundary.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Treating CronJob scheduling and retries as a guarantee of exactly-once billing.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/">Kubernetes CronJobs</a> · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/job/">Kubernetes Jobs</a></p>
+<nav class="question-nav" aria-label="Question 15 navigation"><a class="pill" href="#q14">← Question 14</a><button class="action" type="button" data-mark="q15" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q16">Question 16 →</a></nav>
+</article></section><section aria-labelledby="part-D"><header class="section-top" id="part-D"><p class="eyebrow">Part D</p><h2>Production Troubleshooting</h2></header><article class="question" id="q16" tabindex="-1" aria-labelledby="title-q16">
+<p class="eyebrow">Question 16</p><h3 id="title-q16">A Deployment is in CrashLoopBackOff. What do you inspect first and how do you confirm a fix?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I pick one affected Pod and container and check the restart count, last termination reason, exit code, event timestamps and previous logs. CrashLoopBackOff tells me Kubernetes is spacing repeated restarts. I use the last failure to distinguish an application exception, a bad entrypoint, a missing configuration value, a startup probe failure or an OOM kill. For example, if the previous logs show a Spring configuration binding error I verify the expected value source and repair the deployment configuration. If startup probe events appear before termination and the application eventually starts locally, I compare the probe path and cold-start timings. If I see OOMKilled, I shift to the memory investigation.</p><p>I change one likely cause first and keep the previous evidence. A direct config fix is appropriate when it is obvious and safe. If customer traffic is impacted, I consider restoring a compatible known-good release. I confirm recovery with rollout status, stable restart counts through several probe intervals and a business smoke request.</p></div>
+<h4>Evidence and verification</h4><p>kubectl describe pod POD and kubectl logs POD -c api --previous. If unchanged replicas are healthy, compare their image IDs and config references. Confirm stable Ready, no rising restarts and a working endpoint.</p><div class="jumps"><a class="pill" href="#lab-3">Lab 3 · Break readiness and undo a rollout</a></div><details class="code-file"><summary>Check the failed container</summary><p class="excerpt-note">Replace POD and select the intended cluster and namespace. The lab API container is api.</p><div class="code-wrap"><div class="code-head"><span>Check the failed container</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-9">Copy</button></span></div><pre tabindex="0"><code id="code-9">kubectl -n drivepulse describe pod POD
+kubectl -n drivepulse logs POD -c api --previous</code></pre></div></details>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>What if there are no previous logs?</summary><p>Use termination state and events, check whether the process launched and review the image command, configuration and runtime messages.</p></details><details><summary>Why examine timestamps?</summary><p>They tell me which event came first. Connection refusals after an application crash point to a different cause than repeated probe failures before a kill.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Deleting every failing Pod and losing the fastest path to the previous container’s logs.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/">Kubernetes debugging running Pods</a> · <a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/">Kubernetes Pod lifecycle</a> · <a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Kubernetes startup, readiness and liveness probes</a></p>
+<nav class="question-nav" aria-label="Question 16 navigation"><a class="pill" href="#q15">← Question 15</a><button class="action" type="button" data-mark="q16" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q17">Question 17 →</a></nav>
+</article><article class="question" id="q17" tabindex="-1" aria-labelledby="title-q17">
+<p class="eyebrow">Question 17</p><h3 id="title-q17">How would you distinguish scheduling Pending from ImagePullBackOff?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I first ask whether the Pod has been assigned to a node. Pending is a Pod phase that can cover scheduling and image setup. If PodScheduled is false and events say FailedScheduling, I follow the scheduler reason. I check requests versus allocatable capacity, node selectors, affinity, taints, topology rules and unbound PVCs. If the Pod already has a node and is in ImagePullBackOff, I check the image reference and event message for missing manifests, access denial, registry rate limits, connectivity, DNS or certificate problems. I also check the node architecture and the namespace-scoped pull secret reference. I verify the actual role or registry identity using approved credentials.</p><p>I fix the root cause in the declarative configuration or platform. Removing an accidental node selector is simpler than scaling a cluster that already has capacity. For a kind-only locally loaded image I’d check its local tag and IfNotPresent pull policy. After the fix, I confirm scheduling, image ID, Pod readiness and a successful service check.</p></div>
+<h4>Evidence and verification</h4><p>kubectl get pods -o wide, kubectl describe pod POD, kubectl describe node NODE and kubectl get pvc. For image failure look at pull events, then confirm the resolved imageID and Ready state after repair.</p><details class="code-file"><summary>Check scheduling and placement</summary><p class="excerpt-note">Replace POD and NODE with observed names. Only inspect a specific node once the Pod has one.</p><div class="code-wrap"><div class="code-head"><span>Check scheduling and placement</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-10">Copy</button></span></div><pre tabindex="0"><code id="code-10">kubectl -n drivepulse get pods -o wide
+kubectl -n drivepulse describe pod POD
+kubectl describe node NODE
+kubectl -n drivepulse get pvc</code></pre></div></details>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>Why do capacity dashboards show headroom while the Pod is unschedulable?</summary><p>Scheduling uses requests and constraints on eligible nodes. Total free CPU across the cluster cannot fit a Pod that needs a larger single node.</p></details><details><summary>What does ErrImagePull add?</summary><p>It reports an attempt failed. ImagePullBackOff indicates retry delay. The detailed event message usually identifies the direction to investigate.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Rotating registry credentials when scheduler events show the Pod has never been assigned to a node.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/">Kubernetes Pod lifecycle</a> · <a href="https://kubernetes.io/docs/concepts/containers/images/">Kubernetes image references and pull policy</a> · <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">Kubernetes requests and limits</a> · <a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/">Kubernetes debugging running Pods</a> · <a href="https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster">kind quick start and image loading</a></p>
+<nav class="question-nav" aria-label="Question 17 navigation"><a class="pill" href="#q16">← Question 16</a><button class="action" type="button" data-mark="q17" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q18">Question 18 →</a></nav>
+</article><article class="question" id="q18" tabindex="-1" aria-labelledby="title-q18">
+<p class="eyebrow">Question 18</p><h3 id="title-q18">A release causes intermittent HTTP 502 or 503. How would you isolate the source?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I take one failing request with a timestamp, host, path and request ID and trace it through the load balancer, ingress controller, Service backend and application. A 503 may mean an ingress has no ready upstreams or the app returned an error. A 502 may be an upstream reset or a protocol mismatch. I check the controller’s actual reason and upstream address. If endpoints disappear, I compare readiness events, Deployment counts and EndpointSlice states. If errors align with Pod termination and the controller still connects to an old endpoint, I measure how long endpoint changes take to reach the data plane and check the time available for graceful shutdown. If endpoints stay ready, I test a healthy Pod and Service directly, then check targetPort, TLS and timeouts.</p><p>I fix the smallest verified cause or roll back if the error budget is burning. The recovery evidence is a sustained request stream through the same external path, stable endpoints and baseline 5xx during another transition.</p></div>
+<h4>Evidence and verification</h4><p>Correlate ingress logs with kubectl get endpointslice -l kubernetes.io/service-name=drivepulse -w and kubectl describe pod. Compare in-cluster and external smoke results and time-align 5xx with rollout events.</p>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>What does a terminating EndpointSlice entry show?</summary><p>Check ready, serving and terminating separately. Terminating endpoints normally have ready=false, and serving can show whether the endpoint is still serving during drain.</p></details><details><summary>What if only one host is failing?</summary><p>Narrow to its path rule, backend, TLS settings and controller logs before touching the shared Deployment.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Treating every 502 as a readiness failure or every 503 as an application exception.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/services-networking/ingress/">Kubernetes Ingress</a> · <a href="https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions">Kubernetes EndpointSlice conditions</a> · <a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/">Kubernetes Pod lifecycle</a> · <a href="https://docs.spring.io/spring-boot/3.4/reference/web/graceful-shutdown.html">Spring Boot 3.4 graceful shutdown</a> · <a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/">Kubernetes debugging Services</a></p>
+<nav class="question-nav" aria-label="Question 18 navigation"><a class="pill" href="#q17">← Question 17</a><button class="action" type="button" data-mark="q18" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q19">Question 19 →</a></nav>
+</article><article class="question" id="q19" tabindex="-1" aria-labelledby="title-q19">
+<p class="eyebrow">Question 19</p><h3 id="title-q19">Latency spikes after CPU limits are reduced. How do you test competing diagnoses?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I correlate the first p95 and p99 change with the deployment revision and compare affected Pods with a baseline at the same traffic level. I check throttled periods and throttle time, runnable thread count, JVM GC pause time, DB pool waits, query latency and downstream trace spans. If usage bumps into the quota and request queues grow while dependency spans are stable, throttling is a leading explanation. If latency follows a long GC pause or starts in a dependency span, I test those causes directly. I also watch for changed JVM processor ergonomics or pool sizes after the limit change.</p><p>I’d run the same load against identical image and request settings with only the CPU limit changed. Reverting the limit can be an immediate mitigation if there is capacity. I confirm root cause when the controlled comparison shows both the suspected signal and tail latency move as predicted. A single baseline and one variation are enough before trying a larger matrix.</p></div>
+<h4>Evidence and verification</h4><p>Use workload metrics such as container_cpu_cfs_throttled_periods_total where your collector exposes them, plus GC logs, pool histograms and traces. Repeat at the same traffic and compare p99, error rate and throughput.</p>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>Does kubectl top prove throttling?</summary><p>It reports sampled usage. Use quota throttling counters from the runtime or metrics pipeline and correlate them with the request window.</p></details><details><summary>Why watch database pool waits separately from query time?</summary><p>Threads can starve waiting for a connection even when the queries themselves remain fast.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Raising CPU and the heap together, making it impossible to tell which change affected latency.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">Kubernetes requests and limits</a> · <a href="https://docs.docker.com/engine/containers/resource_constraints/">Docker runtime resource constraints</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html">Java 21 JVM options</a></p>
+<nav class="question-nav" aria-label="Question 19 navigation"><a class="pill" href="#q18">← Question 18</a><button class="action" type="button" data-mark="q19" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q20">Question 20 →</a></nav>
+</article><article class="question" id="q20" tabindex="-1" aria-labelledby="title-q20">
+<p class="eyebrow">Question 20</p><h3 id="title-q20">Pods restart under load. How do you distinguish memory, probes and application crashes?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I first preserve evidence from an affected Pod and note whether Kubernetes restarted its container or replaced the entire Pod. I read the last termination reason and exit code, previous logs, probe messages and node conditions. OOMKilled plus a memory peak near the container limit points to a cgroup kill. An Evicted Pod with node MemoryPressure points to node-level pressure. Probe Unhealthy and Killing events before a restart suggest the probe path or a bottleneck that makes it time out. If previous logs show a stack trace and exit with no preceding probe or resource event, I start with the application. A Java heap OOM can have its own log and exit behavior.</p><p>Once I have the timeline I reproduce with one controlled change. For the lab I can distinguish JVM heap exhaustion from a forced container limit. In production a measured resource adjustment may stabilize the service, followed by work on retention, pool growth or probe configuration. I verify recovery at the same load with stable restarts, memory and latency.</p></div>
+<h4>Evidence and verification</h4><p>kubectl describe pod, kubectl logs --previous and kubectl describe node. Compare lastState, Pod reason, node conditions and timed JVM and container metrics before a representative retest.</p><div class="jumps"><a class="pill" href="#lab-4">Lab 4 · Distinguish a Java heap OOM from a container OOM kill</a></div>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>How do you inspect the previous process?</summary><p>Use kubectl logs POD -c api --previous quickly. For a replaced Pod, look in centralized logs and retained events.</p></details><details><summary>Does a liveness failure always show an unhealthy app?</summary><p>CPU starvation or a slow external dependency in the probe can time it out. Look for the signal the probe actually checks.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Increasing every memory limit before determining whether the Pod was evicted, killed or restarted after a probe failure.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/">Kubernetes Pod lifecycle</a> · <a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Kubernetes startup, readiness and liveness probes</a> · <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">Kubernetes requests and limits</a> · <a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/">Kubernetes debugging running Pods</a> · <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html">Java 21 JVM options</a></p>
+<nav class="question-nav" aria-label="Question 20 navigation"><a class="pill" href="#q19">← Question 19</a><button class="action" type="button" data-mark="q20" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q21">Question 21 →</a></nav>
+</article></section><section aria-labelledby="part-E"><header class="section-top" id="part-E"><p class="eyebrow">Part E</p><h2>Delivery, Security and End-to-End Design</h2></header><article class="question" id="q21" tabindex="-1" aria-labelledby="title-q21">
+<p class="eyebrow">Question 21</p><h3 id="title-q21">How would you promote a single image through CI, staging and production?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d build the image once from a reviewed commit after its required PR checks pass. CI would run test and scan gates, then push the artifact and record its digest, commit and build metadata. If the image is multi-platform, I’d record the index digest and understand which platform digest runs at deployment. I’d deploy by digest in staging and production, with versioned environment configuration and independently managed credentials. The release record should include the config and migration versions alongside the image. I’d verify staging with integration and smoke tests and check readiness, errors and latency in production after promotion. If there’s a different registry in production, I’d verify that promotion preserved the expected digest.</p><p>This trades stricter release bookkeeping for a reproducible deployment and rollback. One registry and a versioned rollout manifest are sufficient for a small team. I’d restore the previous known-good digest and compatible config, then confirm the running image, endpoints and customer flow.</p></div>
+<h4>Evidence and verification</h4><p>Keep the PR check result and registry digest. Compare desired image in the Deployment with Pod imageID and confirm smoke, latency, errors and rollout history.</p><details class="code-file"><summary>Promote a digest</summary><p class="excerpt-note">Set IMAGE_BY_DIGEST to an approved registry reference ending in @sha256:… and use the authorized cluster context.</p><div class="code-wrap"><div class="code-head"><span>Promote a digest</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-11">Copy</button></span></div><pre tabindex="0"><code id="code-11">kubectl -n drivepulse set image deployment/drivepulse api=&quot;$IMAGE_BY_DIGEST&quot;
+kubectl -n drivepulse rollout status deployment/drivepulse --timeout=2m
+kubectl -n drivepulse get pods -l app=drivepulse \
+  -o custom-columns=NAME:.metadata.name,IMAGE_ID:.status.containerStatuses[0].imageID</code></pre></div></details>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>Why is a unique tag alone insufficient?</summary><p>A registry can allow a tag to be moved. A digest references immutable content.</p></details><details><summary>Why can imageID differ from my multi-platform index digest?</summary><p>The runtime can report the resolved platform artifact. Compare it to the index’s expected platform manifest or runtime output.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Rebuilding for production with different dependencies or build arguments after staging verified another artifact.</p><p class="refs">Official references · <a href="https://docs.docker.com/build/building/best-practices/">Docker build best practices</a> · <a href="https://docs.docker.com/build/building/multi-platform/">Docker multi-platform builds</a> · <a href="https://kubernetes.io/docs/concepts/containers/images/">Kubernetes image references and pull policy</a> · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes Deployments</a></p>
+<nav class="question-nav" aria-label="Question 21 navigation"><a class="pill" href="#q20">← Question 20</a><button class="action" type="button" data-mark="q21" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q22">Question 22 →</a></nav>
+</article><article class="question" id="q22" tabindex="-1" aria-labelledby="title-q22">
+<p class="eyebrow">Question 22</p><h3 id="title-q22">How would you restrict and verify a Spring Boot workload’s access?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I separate Kubernetes API permissions, process privileges and network access. I give the workload a dedicated service account. If it does not use the Kubernetes API, I disable token automounting and avoid granting API permissions. If it needs API access, I bind only required verbs and resources in its namespace. For the process I set a non-root UID, disable privilege escalation, drop Linux capabilities, use the runtime-default seccomp profile and add only necessary writable mounts before opting into a read-only root filesystem. For network access I start from the workload’s documented traffic paths and apply NetworkPolicies that allow the necessary ingress and egress, including DNS where required, using a CNI that actually enforces them.</p><p>For a simple internal workload with no API access, a tokenless service account is enough for API identity. I verify API checks and network paths separately, then exercise allowed booking-to-database traffic and confirm denied flows fail from a representative staging Pod.</p></div>
+<h4>Evidence and verification</h4><p>kubectl auth can-i list secrets --as=system:serviceaccount:drivepulse:booking -n drivepulse should say no for the intended role. Test allowed and denied connections and check effective Pod security settings.</p><details class="code-file"><summary>Least-privilege check</summary><p class="excerpt-note">Run as an operator permitted to impersonate the practice booking service account.</p><div class="code-wrap"><div class="code-head"><span>Least-privilege check</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-12">Copy</button></span></div><pre tabindex="0"><code id="code-12">kubectl auth can-i list secrets -n drivepulse \
+  --as=system:serviceaccount:drivepulse:booking</code></pre></div></details>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>How would you verify RBAC?</summary><p>From an identity authorized to impersonate, use kubectl auth can-i for expected allowed and denied verbs as the service account.</p></details><details><summary>Does NetworkPolicy alone authenticate the caller?</summary><p>It controls packet flows using supported selectors and rules. Application authentication and authorization still have their own role.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Confusing application RBAC in Keycloak with Kubernetes API RBAC or relying on a policy the CNI does not enforce.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/reference/access-authn-authz/rbac/">Kubernetes RBAC</a> · <a href="https://kubernetes.io/docs/concepts/security/service-accounts/">Kubernetes service accounts</a> · <a href="https://kubernetes.io/docs/tasks/configure-pod-container/security-context/">Kubernetes security context</a> · <a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/">Kubernetes NetworkPolicies</a></p>
+<nav class="question-nav" aria-label="Question 22 navigation"><a class="pill" href="#q21">← Question 21</a><button class="action" type="button" data-mark="q22" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q23">Question 23 →</a></nav>
+</article><article class="question" id="q23" tabindex="-1" aria-labelledby="title-q23">
+<p class="eyebrow">Question 23</p><h3 id="title-q23">How would you release a Kubernetes API change that needs a database migration?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d use expand, migrate and contract. First I add a schema change older Pods tolerate, such as a nullable column. I run the migration as a controlled release step using database migrations and a version or lock, rather than letting startup on every replica coordinate it ad hoc. Next I deploy code that can work with both shapes, backfill in bounded batches, and verify reads, writes, row counts, lock duration and replica lag. Once all consumers and the rollback window allow it, I remove the obsolete schema in a separate release. I check the database engine’s DDL and lock behavior before choosing the index or constraint sequence.</p><p>The trade-off is extra releases and temporary compatibility code. A compatible additive change may need just one controlled migration followed by the API rollout. If a release fails, I can usually revert the app while the expanded schema remains. After a destructive step I reassess and may favor a forward fix or a tested restore plan.</p></div>
+<h4>Evidence and verification</h4><p>Check migration Job logs, version history and backfill integrity. Compare old and new API tests, ready endpoints, error rate and database health before contracting.</p>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>How do you test old-code compatibility?</summary><p>Run the previous artifact and the new one against a migrated staging database and exercise both read and write contracts used during overlap.</p></details><details><summary>What if the migration fails partway?</summary><p>Check migration history and actual schema, inspect partial effects and locks, and follow the database-specific recovery procedure before retrying.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Dropping or renaming a field in the same release where older replicas still depend on it.</p><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/job/">Kubernetes Jobs</a> · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes Deployments</a></p>
+<nav class="question-nav" aria-label="Question 23 navigation"><a class="pill" href="#q22">← Question 22</a><button class="action" type="button" data-mark="q23" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q24">Question 24 →</a></nav>
+</article><article class="question" id="q24" tabindex="-1" aria-labelledby="title-q24">
+<p class="eyebrow">Question 24</p><h3 id="title-q24">How would you observe a DrivePulse booking failure across API and notification services?</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d start with the booking boundary. I want to know whether the API accepted the request, committed the booking, published the event and whether the notification service processed it. In structured logs I’d record timestamps, release identifier, request or trace ID, event ID and processing outcome while excluding sensitive data. I’d propagate trace context over HTTP and in Kafka headers where supported and link producer and consumer work appropriately for asynchronous processing. I use low-cardinality metric labels for request rate, errors and duration, plus publish failures, message age, lag and delivery outcomes. Booking IDs belong in controlled logs or traces rather than metric labels.</p><p>For one failure I find the HTTP trace, confirm the transaction or outbox state, then follow the event ID to receipt, retry or provider response. Correlated logs and a few tested metrics are enough for a small pipeline. I’d use traces when the production request path has enough hops to justify the overhead. I verify instrumentation by forcing known publish and consumer failures in staging.</p></div>
+<h4>Evidence and verification</h4><p>Run a synthetic booking or replay with a known event ID. Verify database commit, producer and consumer evidence, delivery outcome and alert behavior under injected failure.</p>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>What if the API succeeded but the customer got no message?</summary><p>Check the durable booking, publish or outbox state, consumer lag and delivery status independently. An API success may precede delivery.</p></details><details><summary>How do you handle sampling?</summary><p>Keep error and outcome counts in metrics, support targeted tracing where practical and keep a stable correlation ID available in logs.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Treating a successful API span as proof of successful asynchronous notification.</p><p class="refs">Official references · <a href="https://opentelemetry.io/docs/concepts/context-propagation/">OpenTelemetry context propagation</a> · <a href="https://kafka.apache.org/40/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html">Apache Kafka consumer API and commits</a></p>
+<nav class="question-nav" aria-label="Question 24 navigation"><a class="pill" href="#q23">← Question 23</a><button class="action" type="button" data-mark="q24" aria-pressed="false">Mark reviewed</button><a class="pill" href="#q25">Question 25 →</a></nav>
+</article><article class="question" id="q25" tabindex="-1" aria-labelledby="title-q25">
+<p class="eyebrow">Question 25</p><h3 id="title-q25">Walk through a DrivePulse deployment, a failed release and verified recovery.</h3>
+<div class="answer"><h4>Interview answer · 60–90 seconds</h4><p>I’d build the lab’s layered Java 21 image, run it as a numeric non-root user, and promote its digest in a real pipeline. In the hypothetical booking Deployment I use two replicas, 150m CPU and 192 MiB memory requests, and limits of one CPU and 384 MiB as starting values for load tests. A ClusterIP Service targets the app port. Startup checks protect cold starts, readiness gates service traffic and liveness checks the local JVM-backed application. I give the rolling update one surge Pod and require zero unavailable replicas. I watch rollout progress, ready endpoints and a smoke request through the intended path.</p><p>If a new Pod is running but readiness returns 404, I compare probe config and events to find the bad path. When a correction is riskier than a quick restore, I use the previous compatible revision and reconcile the source of truth. I confirm two Ready endpoints, the expected artifact, booking smoke success and baseline errors. With stable traffic, a controlled rollout is sufficient.</p></div>
+<h4>Evidence and verification</h4><p>Run Labs 1–3 for build, probe configuration and the bad readiness rollout. In production add ingress and authenticated booking checks, runtime digest verification, baseline p95 and errors and notification processing evidence.</p><div class="jumps"><a class="pill" href="#lab-1">Lab 1 · Build and stop a layered Spring Boot image</a><a class="pill" href="#lab-2">Lab 2 · Deploy the API and verify three probes</a><a class="pill" href="#lab-3">Lab 3 · Break readiness and undo a rollout</a></div><details class="code-file"><summary>End-to-end practice sequence</summary><p class="excerpt-note">Extract the embedded archive, enter its folder, and satisfy Labs 1–3 prerequisites.</p><div class="code-wrap"><div class="code-head"><span>End-to-end practice sequence</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-13">Copy</button></span></div><pre tabindex="0"><code id="code-13">bash lab1.sh
+bash lab2.sh
+bash lab3.sh</code></pre></div></details>
+<div class="followups"><h4>Likely follow-ups</h4><details><summary>What changes if a database migration already removed a field the old version needs?</summary><p>The previous app may be incompatible. Restore service with a compatible forward fix or the tested data recovery plan.</p></details><details><summary>Why use repeated smoke checks during a rollout?</summary><p>One request can hit an old replica and hide a failure. Correlate the response or runtime revision and sample through the transition.</p></details></div>
+<p class="mistake"><strong>Common mistake.</strong> Calling recovery complete when the kubectl rollout command exits successfully but the customer path still fails.</p><p class="refs">Official references · <a href="https://docs.spring.io/spring-boot/3.4/reference/packaging/container-images/dockerfiles.html">Spring Boot 3.4 layered Dockerfiles</a> · <a href="https://docs.spring.io/spring-boot/3.4/reference/actuator/endpoints.html#actuator.endpoints.kubernetes-probes">Spring Boot 3.4 Actuator probe groups</a> · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes Deployments</a> · <a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Kubernetes startup, readiness and liveness probes</a> · <a href="https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions">Kubernetes EndpointSlice conditions</a> · <a href="https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/">kubectl rollout undo</a></p>
+<nav class="question-nav" aria-label="Question 25 navigation"><a class="pill" href="#q24">← Question 24</a><button class="action" type="button" data-mark="q25" aria-pressed="false">Mark reviewed</button><a class="pill" href="#cheat">Final revision →</a></nav>
+</article></section>
+<section class="card section-top" id="cheat"><h2>One-page cheat sheet</h2><p class="no-print">Print this sheet for a quick review of decisions, commands and recovery checks.</p>
+<button type="button" class="action no-print" id="print-cheat">Print cheat sheet</button>
+<div class="sheet-grid"><section><h3>Docker &amp; Java</h3><dl><dt>Build</dt><dd>Cache pom.xml resolution first. Copy sources later. Separate runtime dependencies and application layers.</dd><dt>Run</dt><dd>Pin the base digest and redeploy patched builds. Use a numeric UID and exec-form ENTRYPOINT.</dd><dt>Memory</dt><dd>Budget heap plus native memory inside the limit. Check previous logs for Java OOM and runtime termination state for OOMKilled.</dd><dt>Stop</dt><dd>SIGTERM → Spring graceful shutdown. Budget for routing propagation, any preStop hook and in-flight work.</dd><dt>Inspect</dt><dd>docker image inspect • docker image history • docker logs • docker inspect .State</dd></dl></section><section><h3>Kubernetes decisions</h3><dl><dt>Workload</dt><dd>Deployment for interchangeable API Pods. StatefulSet for stable identity and storage. Job once. CronJob on a schedule.</dd><dt>Probes</dt><dd>Startup gates other probes. Readiness gates traffic. Liveness restarts the container.</dd><dt>Resources</dt><dd>Requests affect scheduling. CPU limits throttle. Memory limits can cause OOM kills.</dd><dt>Rollout</dt><dd>Two replicas, surge 1, unavailable 0 as a practice baseline. Verify capacity and application health.</dd><dt>Scaling and availability</dt><dd>Choose a demand metric that responds to scale. PDB controls voluntary evictions. Spread across failure domains.</dd></dl></section><section><h3>Incident &amp; release</h3><dl><dt>First evidence</dt><dd>get pods -o wide → describe pod → logs --previous → EndpointSlices and dependency traces.</dd><dt>Read the symptom</dt><dd>Pending covers scheduling or setup. ImagePullBackOff indicates a pull failure. CrashLoopBackOff signals repeated container failure.</dd><dt>Release gate</dt><dd>Promote one digest with versioned configuration. Test old and new against an expanded schema.</dd><dt>Restore and prove</dt><dd>Capture the failed revision. Undo if compatible. Verify runtime image, ready endpoints, business smoke and baseline metrics.</dd><dt>Billing and Kafka</dt><dd>Persist the effect before committing offsets. Use a unique business key so replay converges.</dd></dl></section></div></section>
+<section class="card section-top" id="decision"><h2>Decision table</h2><div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Family</th><th scope="col">Choice</th><th scope="col">Use when</th><th scope="col">What to verify</th></tr></thead><tbody><tr><td>Workload</td><td>Deployment</td><td>Replicas are interchangeable</td><td>DrivePulse booking API; externalize state.</td></tr><tr><td>Workload</td><td>StatefulSet</td><td>Stable identity or per-replica storage</td><td>Operated datastore; test replication and restore separately.</td></tr><tr><td>Workload</td><td>Job</td><td>Run a finite process to completion</td><td>One-off reconciliation; use an idempotency key for retries.</td></tr><tr><td>Workload</td><td>CronJob</td><td>Create Jobs periodically</td><td>Tardis billing; choose time zone, deadlines and concurrency policy.</td></tr><tr><td>Probe</td><td>Startup</td><td>Allow bounded initialization before other probes</td><td>Match cold starts under real CPU constraints.</td></tr><tr><td>Probe</td><td>Readiness</td><td>Decide when to receive Service traffic</td><td>Failure removes normal ready-endpoint eligibility without restarting the container.</td></tr><tr><td>Probe</td><td>Liveness</td><td>Restart a process that cannot recover locally</td><td>Keep shared dependencies out of liveness.</td></tr><tr><td>Resources</td><td>CPU request</td><td>Influence placement and relative CPU share</td><td>Utilization-based CPU HPA uses requests as a denominator.</td></tr><tr><td>Resources</td><td>CPU limit</td><td>Constrain CPU quota</td><td>Check cgroup throttling and p99 under burst.</td></tr><tr><td>Resources</td><td>Memory request</td><td>Account for memory in scheduling</td><td>Measure steady usage and peaks through realistic load.</td></tr><tr><td>Resources</td><td>Memory limit</td><td>Constrain container memory</td><td>Measure native memory as well as JVM heap; examine OOMKilled.</td></tr></tbody></table></div><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes Deployments</a> · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/">Kubernetes StatefulSets</a> · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/job/">Kubernetes Jobs</a> · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/">Kubernetes CronJobs</a> · <a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Kubernetes startup, readiness and liveness probes</a> · <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">Kubernetes requests and limits</a></p></section>
+<section class="card section-top" id="troubleshoot"><h2>Troubleshooting table</h2><p>Run the commands in the affected context and namespace. Replace POD with the affected Pod name.</p><div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Symptom</th><th scope="col">First commands</th><th scope="col">Evidence</th><th scope="col">Recovery check</th></tr></thead><tbody><tr><td><a href="#q16">CrashLoopBackOff</a></td><td><code>describe pod; logs POD -c api --previous</code></td><td>Last exit, Java error, Killing event or startup failure</td><td>Ready with flat restart count and working smoke response</td></tr><tr><td><a href="#q17">Pending; no node</a></td><td><code>get pods -o wide; describe pod; get pvc</code></td><td>FailedScheduling, taints, affinity, unbound storage or insufficient requests capacity</td><td>Pod scheduled on an eligible node and Ready</td></tr><tr><td><a href="#q17">ImagePullBackOff</a></td><td><code>describe pod; image manifest inspect in CI</code></td><td>Registry denial, missing digest or platform, TLS or DNS error</td><td>Expected imageID and successful startup</td></tr><tr><td><a href="#q07">Service has no ready backend</a></td><td><code>describe svc; get pods --show-labels; get endpointslice</code></td><td>Missing match, wrong port or readiness false</td><td>Ready endpoints and a real Service request</td></tr><tr><td><a href="#q18">HTTP 502 or 503 on release</a></td><td><code>ingress logs; get endpointslice -w; describe pod</code></td><td>Upstream response or reset, terminating endpoint, readiness change</td><td>Sustained successful external requests during transition</td></tr><tr><td><a href="#q19">Latency after lowering CPU limit</a></td><td><code>runtime throttle metrics; GC logs; traces</code></td><td>Throttling aligns with p99 or the delay starts in a dependency</td><td>Comparable load recovers p99 and error rate</td></tr><tr><td><a href="#q20">Restart or replacement under load</a></td><td><code>describe pod; logs --previous; describe node</code></td><td>OOMKilled, Evicted, probe timeout or app crash</td><td>Same-load test with steady memory and restart count</td></tr><tr><td><a href="#q10">Rollout stops progressing</a></td><td><code>rollout status; get rs; inspect events</code></td><td>New replica cannot become Available; reason and events identify the blocker</td><td>Correct revision, endpoints, smoke and metrics</td></tr><tr><td><a href="#q14">Kafka lag grows after rollout</a></td><td><code>consumer lag and partition assignments; deployment logs</code></td><td>Hot partition, rebalance churn, downstream bottleneck</td><td>Lag drains with no duplicate business effects</td></tr><tr><td><a href="#q15">Billing retries or misses a period</a></td><td><code>get jobs; describe cronjob; logs job</code></td><td>Schedule/deadline, Job error or duplicate period key</td><td>One committed ledger outcome for the expected period</td></tr></tbody></table></div><p class="refs">Official references · <a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/">Kubernetes debugging running Pods</a> · <a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/">Kubernetes debugging Services</a> · <a href="https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions">Kubernetes EndpointSlice conditions</a></p></section>
+<section class="card section-top" id="labs"><h2>Five hands-on labs</h2><p>Download the embedded ZIP or copy the complete files from each lab. Unzip it and run commands from the <code>section16-labs</code> directory. Labs 2 and 3 build on Lab 1. Lab 5 uses the cluster from Lab 2 and runs last. Lab 4 is independent.</p>
+<button type="button" class="action" id="download-labs">Download lab files (.zip)</button>
+<div class="code-wrap"><div class="code-head"><span>After downloading the lab ZIP</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-38">Copy</button></span></div><pre tabindex="0"><code id="code-38">unzip section16-labs.zip
+cd section16-labs</code></pre></div>
+<div class="jumps"><a class="pill" href="#lab-1">Lab 1</a><a class="pill" href="#lab-2">Lab 2</a><a class="pill" href="#lab-3">Lab 3</a><a class="pill" href="#lab-4">Lab 4</a><a class="pill" href="#lab-5">Lab 5</a></div></section>
+<article class="card" id="lab-1" aria-labelledby="lab-title-1">
+<p class="eyebrow">Lab 1</p><h3 id="lab-title-1">Build and stop a layered Spring Boot image</h3>
+<p>Build the lab API and inspect the image and actual process identity. The HTTP smoke endpoint returns an identifier without creating a booking.</p><p><strong>Prerequisites.</strong> Docker with BuildKit, Bash, curl, host Python 3, and free loopback port 18080. The build needs access to Docker Hub and Maven Central.</p>
+<h4>Run and verify</h4><div class="code-wrap"><div class="code-head"><span>Run from the extracted lab folder</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-20">Copy</button></span></div><pre tabindex="0"><code id="code-20">bash lab1.sh
+# Optional comparison with a warm builder
+bash lab1.sh</code></pre></div>
+<p><strong>Expected result.</strong> Readiness returns {&quot;status&quot;:&quot;UP&quot;}. The smoke request returns service drivepulse-booking and release v1. The script asserts UID 10001 and verifies a graceful shutdown log. On the repeat build, stable steps can report CACHED.</p><p><strong>Cleanup.</strong> The script removes its stopped container. Keep drivepulse-lab:v1 for Lab 2. When finished, remove it with docker image rm drivepulse-lab:v1. To remove a leftover named container, run bash lab1.sh cleanup.</p>
+<h4>Complete files</h4><details class="code-file"><summary>pom.xml</summary><div class="code-wrap"><div class="code-head"><span>pom.xml</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-14">Copy</button></span></div><pre tabindex="0"><code id="code-14">&lt;project xmlns=&quot;http://maven.apache.org/POM/4.0.0&quot;
+         xmlns:xsi=&quot;http://www.w3.org/2001/XMLSchema-instance&quot;
+         xsi:schemaLocation=&quot;http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd&quot;&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+  &lt;parent&gt;
+    &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+    &lt;artifactId&gt;spring-boot-starter-parent&lt;/artifactId&gt;
+    &lt;version&gt;3.4.13&lt;/version&gt;
+    &lt;relativePath/&gt;
+  &lt;/parent&gt;
+  &lt;groupId&gt;example&lt;/groupId&gt;
+  &lt;artifactId&gt;drivepulse-lab&lt;/artifactId&gt;
+  &lt;version&gt;1.0.0&lt;/version&gt;
+  &lt;properties&gt;
+    &lt;java.version&gt;21&lt;/java.version&gt;
+  &lt;/properties&gt;
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-web&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+      &lt;artifactId&gt;spring-boot-starter-actuator&lt;/artifactId&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+  &lt;build&gt;
+    &lt;finalName&gt;drivepulse&lt;/finalName&gt;
+    &lt;plugins&gt;
+      &lt;plugin&gt;
+        &lt;groupId&gt;org.springframework.boot&lt;/groupId&gt;
+        &lt;artifactId&gt;spring-boot-maven-plugin&lt;/artifactId&gt;
+      &lt;/plugin&gt;
+    &lt;/plugins&gt;
+  &lt;/build&gt;
+&lt;/project&gt;
+</code></pre></div></details><details class="code-file"><summary>src/main/java/example/drivepulse/DrivePulseApplication.java</summary><div class="code-wrap"><div class="code-head"><span>src/main/java/example/drivepulse/DrivePulseApplication.java</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-15">Copy</button></span></div><pre tabindex="0"><code id="code-15">package example.drivepulse;
+
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@SpringBootApplication
+@RestController
+public class DrivePulseApplication {
+
+    private final String release;
+
+    public DrivePulseApplication(@Value(&quot;${LAB_RELEASE:v1}&quot;) String release) {
+        this.release = release;
+    }
+
+    public static void main(String[] args) {
+        SpringApplication.run(DrivePulseApplication.class, args);
+    }
+
+    @GetMapping(&quot;/api/bookings/smoke&quot;)
+    public Map&lt;String, String&gt; smoke() {
+        return Map.of(&quot;service&quot;, &quot;drivepulse-booking&quot;, &quot;release&quot;, release);
+    }
+}
+</code></pre></div></details><details class="code-file"><summary>src/main/resources/application.properties</summary><div class="code-wrap"><div class="code-head"><span>src/main/resources/application.properties</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-16">Copy</button></span></div><pre tabindex="0"><code id="code-16">spring.application.name=drivepulse-lab
+server.shutdown=graceful
+spring.lifecycle.timeout-per-shutdown-phase=15s
+management.endpoints.web.exposure.include=health
+management.endpoint.health.probes.enabled=true
+</code></pre></div></details><details class="code-file"><summary>Dockerfile</summary><div class="code-wrap"><div class="code-head"><span>Dockerfile</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-17">Copy</button></span></div><pre tabindex="0"><code id="code-17"># syntax=docker/dockerfile:1
+FROM maven:3.9.12-eclipse-temurin-21 AS build
+WORKDIR /workspace
+COPY pom.xml .
+RUN --mount=type=cache,target=/root/.m2 mvn -B -q dependency:go-offline
+COPY src ./src
+RUN --mount=type=cache,target=/root/.m2 mvn -B -q package
+RUN java -Djarmode=tools -jar target/drivepulse.jar extract --layers --destination /workspace/layers
+
+FROM eclipse-temurin:21-jre-jammy AS runtime
+WORKDIR /app
+COPY --from=build /workspace/layers/dependencies/ ./
+COPY --from=build /workspace/layers/spring-boot-loader/ ./
+COPY --from=build /workspace/layers/snapshot-dependencies/ ./
+COPY --from=build /workspace/layers/application/ ./
+USER 10001:10001
+EXPOSE 8080
+ENTRYPOINT [&quot;java&quot;, &quot;-jar&quot;, &quot;/app/drivepulse.jar&quot;]
+</code></pre></div></details><details class="code-file"><summary>.dockerignore</summary><div class="code-wrap"><div class="code-head"><span>.dockerignore</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-18">Copy</button></span></div><pre tabindex="0"><code id="code-18">**
+!pom.xml
+!src/
+!src/**
+</code></pre></div></details><details class="code-file"><summary>lab1.sh</summary><div class="code-wrap"><div class="code-head"><span>lab1.sh</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-19">Copy</button></span></div><pre tabindex="0"><code id="code-19">#!/usr/bin/env bash
+set -euo pipefail
+
+cleanup() {
+  docker rm -f section16-drivepulse &gt;/dev/null 2&gt;&amp;1 || true
+}
+trap cleanup EXIT
+if [ &quot;${1:-}&quot; = cleanup ]; then
+  exit 0
+fi
+
+docker build --progress=plain -t drivepulse-lab:v1 .
+docker run -d --name section16-drivepulse -p 127.0.0.1:18080:8080 drivepulse-lab:v1
+curl --fail --silent --show-error --retry 30 --retry-connrefused \
+  --retry-delay 1 --retry-max-time 45 http://127.0.0.1:18080/actuator/health/readiness
+printf &#x27;\n&#x27;
+curl -fsS http://127.0.0.1:18080/api/bookings/smoke |
+  python3 -c &#x27;import json,sys; data=json.load(sys.stdin); assert data=={&quot;service&quot;:&quot;drivepulse-booking&quot;,&quot;release&quot;:&quot;v1&quot;}; print(data)&#x27;
+test &quot;$(docker exec section16-drivepulse id -u)&quot; = 10001
+docker image history --no-trunc drivepulse-lab:v1
+docker stop -t 35 section16-drivepulse &gt;/dev/null
+test &quot;$(docker inspect -f &#x27;{{.State.OOMKilled}}&#x27; section16-drivepulse)&quot; = false
+docker logs section16-drivepulse 2&gt;&amp;1 | grep -E &#x27;Graceful shutdown complete&#x27;
+</code></pre></div></details><p class="refs">Official references · <a href="https://docs.docker.com/build/cache/optimize/">Docker build cache</a> · <a href="https://docs.spring.io/spring-boot/3.4/reference/packaging/container-images/dockerfiles.html">Spring Boot 3.4 layered Dockerfiles</a> · <a href="https://docs.spring.io/spring-boot/3.4/reference/web/graceful-shutdown.html">Spring Boot 3.4 graceful shutdown</a></p>
+</article><article class="card" id="lab-2" aria-labelledby="lab-title-2">
+<p class="eyebrow">Lab 2</p><h3 id="lab-title-2">Deploy the API and verify three probes</h3>
+<p>Create a one-node kind cluster, deploy two API Pods and verify the ClusterIP through a temporary in-cluster client. Open drivepulse.yaml to compare the three probe budgets.</p><p><strong>Prerequisites.</strong> Lab 1 image, Docker, kind 0.30.0, kubectl 1.34.0, host Python 3, and network access to pull the pinned node image and Python image. Use a fresh lab cluster named section16.</p>
+<h4>Run and verify</h4><div class="code-wrap"><div class="code-head"><span>Run from the extracted lab folder</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-25">Copy</button></span></div><pre tabindex="0"><code id="code-25">bash lab2.sh
+kubectl --context kind-section16 -n drivepulse get endpointslice -l kubernetes.io/service-name=drivepulse
+kubectl --context kind-section16 -n drivepulse describe pods -l app=drivepulse</code></pre></div>
+<p><strong>Expected result.</strong> Deployment successfully rolled out, two Pods show 1/1 Ready, the check prints Ready endpoints: 2, and the in-cluster smoke returns release v1.</p><p><strong>Cleanup.</strong> Keep the cluster for Labs 3 and 5. When finished, run bash lab2.sh cleanup to delete the dedicated cluster. If Lab 5 was run, use its cleanup to remove its retained data as well.</p>
+<h4>Complete files</h4><details class="code-file"><summary>kind.yaml</summary><div class="code-wrap"><div class="code-head"><span>kind.yaml</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-21">Copy</button></span></div><pre tabindex="0"><code id="code-21">kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+nodes:
+  - role: control-plane
+</code></pre></div></details><details class="code-file"><summary>drivepulse.yaml</summary><div class="code-wrap"><div class="code-head"><span>drivepulse.yaml</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-22">Copy</button></span></div><pre tabindex="0"><code id="code-22">apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: drivepulse
+spec:
+  replicas: 2
+  revisionHistoryLimit: 3
+  minReadySeconds: 3
+  progressDeadlineSeconds: 60
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app: drivepulse
+  template:
+    metadata:
+      labels:
+        app: drivepulse
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 35
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: drivepulse-lab:v1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: JAVA_TOOL_OPTIONS
+              value: &quot;-XX:MaxRAMPercentage=60.0 -XX:+ExitOnOutOfMemoryError&quot;
+          ports:
+            - name: http
+              containerPort: 8080
+          resources:
+            requests:
+              cpu: 150m
+              memory: 192Mi
+            limits:
+              cpu: &quot;1&quot;
+              memory: 384Mi
+          securityContext:
+            runAsUser: 10001
+            runAsGroup: 10001
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [&quot;ALL&quot;]
+          startupProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 2
+            failureThreshold: 20
+            timeoutSeconds: 2
+          readinessProbe:
+            httpGet:
+              path: /actuator/health/readiness
+              port: http
+            periodSeconds: 2
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet:
+              path: /actuator/health/liveness
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 2
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: drivepulse
+spec:
+  selector:
+    app: drivepulse
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+</code></pre></div></details><details class="code-file"><summary>cluster-lib.sh</summary><div class="code-wrap"><div class="code-head"><span>cluster-lib.sh</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-23">Copy</button></span></div><pre tabindex="0"><code id="code-23">#!/usr/bin/env bash
+set -euo pipefail
+
+cluster=section16
+context=kind-section16
+
+k() {
+  kubectl --context &quot;$context&quot; &quot;$@&quot;
+}
+
+verify_ready_endpoints() {
+  k -n drivepulse get endpointslice \
+    -l kubernetes.io/service-name=drivepulse -o json |
+    python3 -c &#x27;
+import json, sys
+items = json.load(sys.stdin)[&quot;items&quot;]
+ready = {address for item in items for endpoint in item[&quot;endpoints&quot;]
+         if endpoint[&quot;conditions&quot;].get(&quot;ready&quot;) is True
+         for address in endpoint[&quot;addresses&quot;]}
+assert len(ready) == 2, ready
+print(&quot;Ready endpoints:&quot;, len(ready))
+&#x27;
+}
+
+smoke() {
+  k -n drivepulse run section16-smoke --rm -i --restart=Never \
+    --pod-running-timeout=90s --image=python:3.13.11-slim-bookworm \
+    --image-pull-policy=IfNotPresent --command -- python -c &#x27;
+import json
+from urllib.request import urlopen
+with urlopen(&quot;http://drivepulse/api/bookings/smoke&quot;, timeout=5) as response:
+    data = json.load(response)
+assert data == {&quot;service&quot;: &quot;drivepulse-booking&quot;, &quot;release&quot;: &quot;v1&quot;}, data
+print(data)
+&#x27;
+}
+</code></pre></div></details><details class="code-file"><summary>lab2.sh</summary><div class="code-wrap"><div class="code-head"><span>lab2.sh</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-24">Copy</button></span></div><pre tabindex="0"><code id="code-24">#!/usr/bin/env bash
+set -euo pipefail
+source ./cluster-lib.sh
+
+if [ &quot;${1:-}&quot; = cleanup ]; then
+  kind delete cluster --name &quot;$cluster&quot;
+  exit 0
+fi
+
+node_image=kindest/node:v1.34.0@sha256:7416a61b42b1662ca6ca89f02028ac133a309a2a30ba309614e8ec94d976dc5a
+kind create cluster --name &quot;$cluster&quot; --config kind.yaml --image &quot;$node_image&quot; --wait 120s
+docker image inspect drivepulse-lab:v1 &gt;/dev/null
+docker pull python:3.13.11-slim-bookworm
+kind load docker-image --name &quot;$cluster&quot; drivepulse-lab:v1 python:3.13.11-slim-bookworm
+k create namespace drivepulse
+k -n drivepulse apply -f drivepulse.yaml
+k -n drivepulse rollout status deployment/drivepulse --timeout=150s
+k -n drivepulse get pods -l app=drivepulse
+verify_ready_endpoints
+smoke
+</code></pre></div></details><p class="refs">Official references · <a href="https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster">kind quick start and image loading</a> · <a href="https://github.com/kubernetes-sigs/kind/releases/tag/v0.30.0">kind 0.30.0 and Kubernetes 1.34.0 release</a> · <a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Kubernetes startup, readiness and liveness probes</a> · <a href="https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions">Kubernetes EndpointSlice conditions</a> · <a href="https://docs.spring.io/spring-boot/3.4/reference/actuator/endpoints.html#actuator.endpoints.kubernetes-probes">Spring Boot 3.4 Actuator probe groups</a></p>
+</article><article class="card" id="lab-3" aria-labelledby="lab-title-3">
+<p class="eyebrow">Lab 3</p><h3 id="lab-title-3">Break readiness and undo a rollout</h3>
+<p>The strategic merge patch changes only the readiness path. Startup and liveness still succeed, so the bad replica stays Running but unready while the two old replicas continue serving.</p><p><strong>Prerequisites.</strong> Lab 2 deployed and healthy in kind-section16. Run on the disposable lab cluster. Allow about a minute for the progress deadline.</p>
+<h4>Run and verify</h4><div class="code-wrap"><div class="code-head"><span>Run from the extracted lab folder</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-28">Copy</button></span></div><pre tabindex="0"><code id="code-28">bash lab3.sh
+kubectl --context kind-section16 -n drivepulse rollout history deployment/drivepulse</code></pre></div>
+<p><strong>Expected result.</strong> Rollout progress fails with ProgressDeadlineExceeded. Events show readiness HTTP 404. Two ready endpoints and smoke traffic remain before undo. After undo, the script verifies the restored readiness path, two ready endpoints and successful smoke again.</p><p><strong>Cleanup.</strong> A successful run restores the previous Pod template. After an interrupted run, use bash lab3.sh cleanup to reapply the baseline. Keep the cluster for Lab 5.</p>
+<h4>Complete files</h4><details class="code-file"><summary>bad-readiness.json</summary><div class="code-wrap"><div class="code-head"><span>bad-readiness.json</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-26">Copy</button></span></div><pre tabindex="0"><code id="code-26">{
+  &quot;spec&quot;: {
+    &quot;template&quot;: {
+      &quot;spec&quot;: {
+        &quot;containers&quot;: [
+          {
+            &quot;name&quot;: &quot;api&quot;,
+            &quot;readinessProbe&quot;: {
+              &quot;httpGet&quot;: {&quot;path&quot;: &quot;/actuator/health/typo&quot;}
+            }
+          }
+        ]
+      }
+    }
+  }
+}
+</code></pre></div></details><details class="code-file"><summary>lab3.sh</summary><div class="code-wrap"><div class="code-head"><span>lab3.sh</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-27">Copy</button></span></div><pre tabindex="0"><code id="code-27">#!/usr/bin/env bash
+set -euo pipefail
+source ./cluster-lib.sh
+
+restore_lab_manifest() {
+  k -n drivepulse apply -f drivepulse.yaml
+  k -n drivepulse rollout status deployment/drivepulse --timeout=120s
+}
+
+if [ &quot;${1:-}&quot; = cleanup ]; then
+  restore_lab_manifest
+  exit 0
+fi
+
+k -n drivepulse rollout status deployment/drivepulse --timeout=30s
+k -n drivepulse patch deployment drivepulse --type=strategic --patch-file bad-readiness.json
+if k -n drivepulse rollout status deployment/drivepulse --timeout=100s; then
+  echo &quot;The deliberately bad release unexpectedly rolled out.&quot; &gt;&amp;2
+  exit 1
+fi
+k -n drivepulse get deployment drivepulse \
+  -o jsonpath=&#x27;{.status.conditions[?(@.type==&quot;Progressing&quot;)].reason}&#x27; |
+  grep -x ProgressDeadlineExceeded
+k -n drivepulse get events --field-selector reason=Unhealthy -o wide
+k -n drivepulse get events --field-selector reason=Unhealthy -o json |
+  python3 -c &#x27;import json,sys; assert any(&quot;404&quot; in i[&quot;message&quot;] for i in json.load(sys.stdin)[&quot;items&quot;])&#x27;
+k -n drivepulse get rs
+k -n drivepulse get pods -l app=drivepulse
+verify_ready_endpoints
+smoke
+
+k -n drivepulse rollout undo deployment/drivepulse
+k -n drivepulse rollout status deployment/drivepulse --timeout=120s
+path=$(k -n drivepulse get deployment drivepulse -o jsonpath=&#x27;{.spec.template.spec.containers[0].readinessProbe.httpGet.path}&#x27;)
+test &quot;$path&quot; = /actuator/health/readiness
+verify_ready_endpoints
+smoke
+</code></pre></div></details><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes Deployments</a> · <a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Kubernetes startup, readiness and liveness probes</a> · <a href="https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/">kubectl rollout undo</a></p>
+</article><article class="card" id="lab-4" aria-labelledby="lab-title-4">
+<p class="eyebrow">Lab 4</p><h3 id="lab-title-4">Distinguish a Java heap OOM from a container OOM kill</h3>
+<p>The Java program keeps allocating blocks until it reaches a memory limit. First impose a 40 MiB JVM heap under a 256 MiB container limit. Then allow a larger heap than the 160 MiB container budget and compare termination evidence.</p><p><strong>Prerequisites.</strong> Docker with BuildKit on a Linux engine or Linux VM whose cgroup memory and swap limits work. The matching memory-swap flag prevents additional swap capacity. Run the deliberately failing processes only in this isolated lab.</p>
+<h4>Run and verify</h4><div class="code-wrap"><div class="code-head"><span>Run from the extracted lab folder</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-33">Copy</button></span></div><pre tabindex="0"><code id="code-33">bash lab4.sh</code></pre></div>
+<p><strong>Expected result.</strong> The first JVM logs OutOfMemoryError for Java heap space while Docker records OOMKilled=false. The second process ends with oom=true exit=137. A Docker engine without memory enforcement cannot demonstrate the second case.</p><p><strong>Cleanup.</strong> Both containers are removed by the script. Run docker image rm drivepulse-pressure:v1 when finished. Use bash lab4.sh cleanup to remove containers left by an interrupted run.</p>
+<h4>Complete files</h4><details class="code-file"><summary>HeapPressure.java</summary><div class="code-wrap"><div class="code-head"><span>HeapPressure.java</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-29">Copy</button></span></div><pre tabindex="0"><code id="code-29">import java.util.ArrayList;
+import java.util.List;
+
+class HeapPressure {
+    public static void main(String[] args) {
+        List&lt;byte[]&gt; retained = new ArrayList&lt;&gt;();
+        while (true) {
+            byte[] block = new byte[4 * 1024 * 1024];
+            for (int page = 0; page &lt; block.length; page += 4096) {
+                block[page] = 1;
+            }
+            retained.add(block);
+        }
+    }
+}
+</code></pre></div></details><details class="code-file"><summary>Dockerfile.pressure</summary><div class="code-wrap"><div class="code-head"><span>Dockerfile.pressure</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-30">Copy</button></span></div><pre tabindex="0"><code id="code-30">FROM eclipse-temurin:21-jdk-jammy AS build
+WORKDIR /src
+COPY HeapPressure.java .
+RUN javac -d /compiled HeapPressure.java
+
+FROM eclipse-temurin:21-jre-jammy
+COPY --from=build /compiled/ /app/
+USER 10001:10001
+ENTRYPOINT [&quot;java&quot;, &quot;-cp&quot;, &quot;/app&quot;, &quot;HeapPressure&quot;]
+</code></pre></div></details><details class="code-file"><summary>Dockerfile.pressure.dockerignore</summary><div class="code-wrap"><div class="code-head"><span>Dockerfile.pressure.dockerignore</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-31">Copy</button></span></div><pre tabindex="0"><code id="code-31">**
+!HeapPressure.java
+</code></pre></div></details><details class="code-file"><summary>lab4.sh</summary><div class="code-wrap"><div class="code-head"><span>lab4.sh</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-32">Copy</button></span></div><pre tabindex="0"><code id="code-32">#!/usr/bin/env bash
+set -euo pipefail
+
+cleanup() {
+  docker rm -f section16-java-oom section16-cgroup-oom &gt;/dev/null 2&gt;&amp;1 || true
+}
+trap cleanup EXIT
+if [ &quot;${1:-}&quot; = cleanup ]; then
+  exit 0
+fi
+
+docker build -f Dockerfile.pressure -t drivepulse-pressure:v1 .
+docker run -d --name section16-java-oom --memory=256m --memory-swap=256m \
+  -e &#x27;JAVA_TOOL_OPTIONS=-Xmx40m -XX:+UseSerialGC -XX:+ExitOnOutOfMemoryError&#x27; \
+  drivepulse-pressure:v1 &gt;/dev/null
+docker wait section16-java-oom
+docker logs section16-java-oom 2&gt;&amp;1 | grep -E &#x27;OutOfMemoryError.*Java heap space&#x27;
+test &quot;$(docker inspect -f &#x27;{{.State.OOMKilled}}&#x27; section16-java-oom)&quot; = false
+
+docker run -d --name section16-cgroup-oom --memory=160m --memory-swap=160m \
+  -e &#x27;JAVA_TOOL_OPTIONS=-Xms16m -Xmx512m -XX:+UseSerialGC&#x27; \
+  drivepulse-pressure:v1 &gt;/dev/null
+test &quot;$(docker wait section16-cgroup-oom)&quot; = 137
+docker inspect -f &#x27;oom={{.State.OOMKilled}} exit={{.State.ExitCode}}&#x27; section16-cgroup-oom
+test &quot;$(docker inspect -f &#x27;{{.State.OOMKilled}}&#x27; section16-cgroup-oom)&quot; = true
+</code></pre></div></details><p class="refs">Official references · <a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html">Java 21 JVM options</a> · <a href="https://docs.docker.com/engine/containers/resource_constraints/">Docker runtime resource constraints</a> · <a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">Kubernetes requests and limits</a></p>
+</article><article class="card" id="lab-5" aria-labelledby="lab-title-5">
+<p class="eyebrow">Lab 5</p><h3 id="lab-title-5">Retry and race an idempotent billing CronJob</h3>
+<p>Keep the CronJob suspended while manual Jobs exercise its template. Then temporarily enable a minute schedule to verify that the controller creates a Job. SQLite storage is shared by the Jobs on the one-node lab cluster. The first worker commits and exits unsuccessfully, and the retry sees that period already billed. Two more Jobs are submitted together for a new period. The single unique row is the complete simulated billing effect.</p><p><strong>Prerequisites.</strong> Lab 2 cluster with Python image loaded. The manifest uses a disposable node-local hostPath volume because the cluster is single-node. The jobs use that lab directory with their image’s default user. For a shared production workload use a managed transactional database and scoped runtime identity.</p>
+<h4>Run and verify</h4><div class="code-wrap"><div class="code-head"><span>Run from the extracted lab folder</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-37">Copy</button></span></div><pre tabindex="0"><code id="code-37">bash lab5.sh
+kubectl --context kind-section16 -n billing-lab get cronjob,jobs,pods</code></pre></div>
+<p><strong>Expected result.</strong> The retry Job has a failed attempt containing Simulated failure after commit and a successful attempt printing ALREADY_APPLIED period=2026-11 rows=1. The two December Jobs produce one APPLIED and one ALREADY_APPLIED, each reporting one row. The scheduled Job has a CronJob owner reference, reports the existing November row and completes. The script restores the suspended monthly schedule.</p><p><strong>Cleanup.</strong> Run bash lab5.sh cleanup. This deletes the billing namespace, the static PersistentVolume object and the dedicated kind cluster, which removes the node-local ledger. It also removes the Lab 2 deployment, so do this last.</p>
+<h4>Complete files</h4><details class="code-file"><summary>billing.py</summary><div class="code-wrap"><div class="code-head"><span>billing.py</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-34">Copy</button></span></div><pre tabindex="0"><code id="code-34">import os
+import sqlite3
+from contextlib import closing
+from datetime import date
+
+period = os.environ[&quot;BILLING_PERIOD&quot;]
+period_date = date.fromisoformat(period + &quot;-01&quot;)
+if period_date.strftime(&quot;%Y-%m&quot;) != period:
+    raise ValueError(&quot;Expected a billing period in YYYY-MM format&quot;)
+
+with closing(sqlite3.connect(os.environ[&quot;BILLING_DB&quot;], timeout=20)) as db:
+    with db:
+        db.execute(&quot;&quot;&quot;
+            CREATE TABLE IF NOT EXISTS ledger (
+                period TEXT PRIMARY KEY,
+                amount_cents INTEGER NOT NULL CHECK(amount_cents &gt;= 0)
+            )
+        &quot;&quot;&quot;)
+        result = db.execute(&quot;&quot;&quot;
+            INSERT INTO ledger (period, amount_cents) VALUES (?, ?)
+            ON CONFLICT(period) DO NOTHING
+        &quot;&quot;&quot;, (period, 12500))
+        applied = result.rowcount == 1
+
+    if applied and os.getenv(&quot;SIMULATE_FAILURE_AFTER_COMMIT&quot;) == &quot;1&quot;:
+        raise SystemExit(&quot;Simulated failure after commit&quot;)
+
+    rows = db.execute(
+        &quot;SELECT COUNT(*) FROM ledger WHERE period = ?&quot;, (period,)
+    ).fetchone()[0]
+    status = &quot;APPLIED&quot; if applied else &quot;ALREADY_APPLIED&quot;
+    print(f&quot;{status} period={period} rows={rows}&quot;)
+</code></pre></div></details><details class="code-file"><summary>billing.yaml</summary><div class="code-wrap"><div class="code-head"><span>billing.yaml</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-35">Copy</button></span></div><pre tabindex="0"><code id="code-35">apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: section16-billing-lab
+spec:
+  capacity:
+    storage: 64Mi
+  accessModes: [ReadWriteOnce]
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: &quot;&quot;
+  claimRef:
+    namespace: billing-lab
+    name: billing-data
+  hostPath:
+    path: /var/local/section16-billing
+    type: DirectoryOrCreate
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: billing-data
+spec:
+  accessModes: [ReadWriteOnce]
+  storageClassName: &quot;&quot;
+  volumeName: section16-billing-lab
+  resources:
+    requests:
+      storage: 64Mi
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: tardis-billing
+spec:
+  schedule: &quot;0 1 1 * *&quot;
+  timeZone: Etc/UTC
+  suspend: true
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 600
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 120
+      template:
+        spec:
+          automountServiceAccountToken: false
+          restartPolicy: Never
+          containers:
+            - name: billing
+              image: python:3.13.11-slim-bookworm
+              imagePullPolicy: IfNotPresent
+              command: [&quot;python&quot;, &quot;-u&quot;, &quot;/scripts/billing.py&quot;]
+              env:
+                - name: BILLING_DB
+                  value: /data/billing.db
+                - name: BILLING_PERIOD
+                  value: &quot;2026-11&quot;
+              volumeMounts:
+                - name: code
+                  mountPath: /scripts
+                  readOnly: true
+                - name: data
+                  mountPath: /data
+          volumes:
+            - name: code
+              configMap:
+                name: billing-code
+            - name: data
+              persistentVolumeClaim:
+                claimName: billing-data
+</code></pre></div></details><details class="code-file"><summary>lab5.sh</summary><div class="code-wrap"><div class="code-head"><span>lab5.sh</span><span><span class="copy-feedback" role="status"></span><button type="button" class="action" data-copy="code-36">Copy</button></span></div><pre tabindex="0"><code id="code-36">#!/usr/bin/env bash
+set -euo pipefail
+source ./cluster-lib.sh
+
+if [ &quot;${1:-}&quot; = cleanup ]; then
+  k delete namespace billing-lab --ignore-not-found --wait=true --timeout=120s
+  k delete pv section16-billing-lab --ignore-not-found
+  kind delete cluster --name &quot;$cluster&quot;
+  exit 0
+fi
+
+k create namespace billing-lab
+k -n billing-lab create configmap billing-code --from-file=billing.py
+k -n billing-lab apply -f billing.yaml
+k -n billing-lab wait pvc/billing-data --for=jsonpath=&#x27;{.status.phase}&#x27;=Bound --timeout=60s
+
+job_for_period() {
+  local name=$1 period=$2 fail_after_commit=$3
+  k -n billing-lab create job &quot;$name&quot; --from=cronjob/tardis-billing --dry-run=client -o json |
+    python3 -c &#x27;
+import json, sys
+job = json.load(sys.stdin)
+env = job[&quot;spec&quot;][&quot;template&quot;][&quot;spec&quot;][&quot;containers&quot;][0][&quot;env&quot;]
+next(item for item in env if item[&quot;name&quot;] == &quot;BILLING_PERIOD&quot;)[&quot;value&quot;] = sys.argv[1]
+env.append({&quot;name&quot;: &quot;SIMULATE_FAILURE_AFTER_COMMIT&quot;, &quot;value&quot;: sys.argv[2]})
+print(json.dumps(job))
+&#x27; &quot;$period&quot; &quot;$fail_after_commit&quot; | k -n billing-lab create -f -
+}
+
+job_for_period billing-retry 2026-11 1
+k -n billing-lab wait --for=condition=complete job/billing-retry --timeout=125s
+retry_log=$(k -n billing-lab logs -l batch.kubernetes.io/job-name=billing-retry --prefix --max-log-requests=10)
+printf &#x27;%s\n&#x27; &quot;$retry_log&quot;
+grep -F &#x27;Simulated failure after commit&#x27; &lt;&lt;&lt; &quot;$retry_log&quot;
+grep -F &#x27;ALREADY_APPLIED period=2026-11 rows=1&#x27; &lt;&lt;&lt; &quot;$retry_log&quot;
+
+job_for_period billing-a 2026-12 0
+job_for_period billing-b 2026-12 0
+k -n billing-lab wait --for=condition=complete job/billing-a job/billing-b --timeout=125s
+race_log=$(k -n billing-lab logs job/billing-a; k -n billing-lab logs job/billing-b)
+printf &#x27;%s\n&#x27; &quot;$race_log&quot;
+test &quot;$(grep -xc &#x27;APPLIED period=2026-12 rows=1&#x27; &lt;&lt;&lt; &quot;$race_log&quot;)&quot; = 1
+test &quot;$(grep -xc &#x27;ALREADY_APPLIED period=2026-12 rows=1&#x27; &lt;&lt;&lt; &quot;$race_log&quot;)&quot; = 1
+
+restore_schedule() {
+  k -n billing-lab patch cronjob tardis-billing --type=merge \
+    -p &#x27;{&quot;spec&quot;:{&quot;schedule&quot;:&quot;0 1 1 * *&quot;,&quot;suspend&quot;:true,&quot;startingDeadlineSeconds&quot;:600}}&#x27;
+}
+
+trap restore_schedule EXIT
+k -n billing-lab patch cronjob tardis-billing --type=merge \
+  -p &#x27;{&quot;spec&quot;:{&quot;schedule&quot;:&quot;* * * * *&quot;,&quot;suspend&quot;:false,&quot;startingDeadlineSeconds&quot;:30}}&#x27;
+k -n billing-lab wait cronjob/tardis-billing --for=jsonpath=&#x27;{.status.lastScheduleTime}&#x27; --timeout=95s
+restore_schedule
+trap - EXIT
+scheduled_job=$(k -n billing-lab get jobs -o json | python3 -c &#x27;
+import json, sys
+jobs = [job[&quot;metadata&quot;] for job in json.load(sys.stdin)[&quot;items&quot;]
+        if any(ref[&quot;kind&quot;] == &quot;CronJob&quot; and ref[&quot;name&quot;] == &quot;tardis-billing&quot;
+               for ref in job[&quot;metadata&quot;].get(&quot;ownerReferences&quot;, []))]
+assert jobs, &quot;CronJob has no controller-owned Job&quot;
+print(max(jobs, key=lambda job: job[&quot;creationTimestamp&quot;])[&quot;name&quot;])
+&#x27;)
+k -n billing-lab wait --for=condition=complete &quot;job/$scheduled_job&quot; --timeout=125s
+k -n billing-lab logs &quot;job/$scheduled_job&quot; | grep -Fx &#x27;ALREADY_APPLIED period=2026-11 rows=1&#x27;
+</code></pre></div></details><p class="refs">Official references · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/">Kubernetes CronJobs</a> · <a href="https://kubernetes.io/docs/concepts/workloads/controllers/job/">Kubernetes Jobs</a> · <a href="https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster">kind quick start and image loading</a></p>
+</article>
+<section class="card section-top run-status" id="run-status"><h2>Lab verification</h2><p><strong>Live Docker / Kubernetes.</strong> Zero live lab runs. The workspace had no Docker daemon, cgroup filesystem or usable Kubernetes cluster. The checks below ran on the workspace host or against local files.</p>
+<table>
+<thead><tr><th scope="col">Lab</th><th scope="col">Verified results</th></tr></thead>
+<tbody>
+<tr><td>1 · Spring Boot image</td><td><strong>Host runtime passed.</strong> Compiled the Java 21 source with Spring Boot 3.4.13 dependencies, packaged it with Spring Boot’s Repackager, extracted all four Dockerfile layers, and launched the reconstructed JAR. The booking smoke request and graceful SIGTERM shutdown passed. The Docker build with its Maven stage, image caching and the container UID remain unverified at runtime.</td></tr>
+<tr><td>2 · Deployment and probes</td><td><strong>Static and host checks passed.</strong> Deployment and Service manifests validated against Kubernetes 1.34.0 OpenAPI. The host Spring Boot app returned UP at both configured Actuator probe paths. Cluster scheduling, Service routing and probe controller behavior remain unverified live.</td></tr>
+<tr><td>3 · Rollback</td><td><strong>Static and host checks passed.</strong> kubectl 1.34.0 applied the strategic merge patch locally. The bad path returned HTTP 404 on the host while liveness passed. Waiting for the rollout and undo require a live cluster.</td></tr>
+<tr><td>4 · Resource pressure</td><td><strong>Host JVM check passed.</strong> Retained allocations under a 40 MiB heap produced a Java heap OutOfMemoryError. The Docker cgroup OOMKilled path remains unverified live.</td></tr>
+<tr><td>5 · Billing CronJob</td><td><strong>Static and local application checks passed.</strong> The CronJob, PV and PVC validated against Kubernetes 1.34.0 OpenAPI. SQLite preserved one row after failure immediately following commit. Ten concurrent pairs each recorded exactly one insert. Cluster scheduling, Job retry and CronJob controller behavior remain unverified live.</td></tr>
+</tbody>
+</table>
+<p class="small">Host versions used for checks · OpenJDK 21.0.13.1, Spring Boot 3.4.13, kubectl 1.34.0, Bash 5.2.37, Python 3.12.16 and SQLite 3.55.0. All lab Bash files passed syntax checks.</p>
+<p class="small">Guide checks · Chromium verified all 25 questions, 50 collapsible follow-ups, internal navigation, clipboard copy, saved review state, the embedded archive and a one-page A4 print of the cheat sheet.</p>
+</section>
+<section class="card section-top" id="rapid"><h2>15 rapid-fire questions</h2><ol><li><details><summary>Where does Maven dependency caching help?</summary><p>Repeat builds reuse downloaded artifacts.</p></details></li><li><details><summary>How can an app-only change reduce image transfer?</summary><p>Put mostly stable dependencies in earlier image layers.</p></details></li><li><details><summary>What does a Docker digest identify?</summary><p>Immutable image content or an image index.</p></details></li><li><details><summary>What replaces CMD when arguments follow the image?</summary><p>Those arguments. Exec-form ENTRYPOINT still supplies the command.</p></details></li><li><details><summary>What Kubernetes object exposes ready backends?</summary><p>EndpointSlices track addresses, ports and endpoint conditions.</p></details></li><li><details><summary>Which probe gates the other probes?</summary><p>Startup, until it succeeds.</p></details></li><li><details><summary>Does failing readiness restart a container?</summary><p>It marks the Pod unready and normal Service traffic is withdrawn. Liveness handles restarts.</p></details></li><li><details><summary>What does 500m CPU mean?</summary><p>Half a CPU unit.</p></details></li><li><details><summary>Does Exit 137 prove OOMKilled?</summary><p>Check the termination reason and runtime or kernel evidence.</p></details></li><li><details><summary>What is CPU utilization relative to in HPA?</summary><p>The configured CPU request for the relevant workload containers.</p></details></li><li><details><summary>Does a ConfigMap update refresh existing environment variables?</summary><p>Start a new container to receive updated environment variables.</p></details></li><li><details><summary>Does a PDB control Deployment rollout availability?</summary><p>The Deployment strategy controls the rollout. The PDB governs voluntary evictions through the Eviction API.</p></details></li><li><details><summary>What does Kafka commit after processing offset 42?</summary><p>Commit 43 as the next position when prior required effects are durable.</p></details></li><li><details><summary>What does CronJob Forbid coordinate?</summary><p>It prevents overlapping scheduled Jobs from that CronJob. External and manual invocations still need idempotency.</p></details></li><li><details><summary>What must rollback preserve after a schema migration?</summary><p>Compatibility with the live schema and data.</p></details></li></ol></section>
+<section class="card section-top" id="priority"><h2>Priority ranking</h2><p>Start at rank 1. The ranking reflects this Java and Spring Boot interview and weights questions that combine design, diagnosis and recovery.</p><div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Rank</th><th scope="col">Question</th><th scope="col">What to practice</th></tr></thead><tbody><tr><td>1</td><td><a href="#q25">Q25 · DrivePulse deployment and recovery</a></td><td>Walk through the entire release and recovery</td></tr><tr><td>2</td><td><a href="#q18">Q18 · Intermittent 502 and 503</a></td><td>Attribute 502/503 to the correct hop</td></tr><tr><td>3</td><td><a href="#q16">Q16 · CrashLoopBackOff</a></td><td>Read previous logs and the last exit</td></tr><tr><td>4</td><td><a href="#q08">Q08 · Startup, readiness and liveness</a></td><td>Explain when each probe changes traffic or restarts</td></tr><tr><td>5</td><td><a href="#q10">Q10 · Rolling update and drain</a></td><td>Connect rollout capacity, drain and rollback</td></tr><tr><td>6</td><td><a href="#q04">Q04 · JVM heap and OOM</a></td><td>Separate JVM and container memory failure</td></tr><tr><td>7</td><td><a href="#q20">Q20 · Pod restarts under load</a></td><td>Recognize eviction, probe and application signals</td></tr><tr><td>8</td><td><a href="#q01">Q01 · Multi-stage builds</a></td><td>Explain build caching and runtime layers independently</td></tr><tr><td>9</td><td><a href="#q07">Q07 · Ingress and Service routing</a></td><td>Trace routing and test endpoints</td></tr><tr><td>10</td><td><a href="#q11">Q11 · Requests and limits</a></td><td>Use requests, quotas and observed headroom</td></tr><tr><td>11</td><td><a href="#q17">Q17 · Pending and ImagePullBackOff</a></td><td>Separate scheduler from registry troubleshooting</td></tr><tr><td>12</td><td><a href="#q21">Q21 · Promote by digest</a></td><td>Promote one artifact with release evidence</td></tr><tr><td>13</td><td><a href="#q23">Q23 · Database migration</a></td><td>Preserve schema compatibility</td></tr><tr><td>14</td><td><a href="#q14">Q14 · Kafka consumer rollout</a></td><td>Connect consumer shutdown to durable effects</td></tr><tr><td>15</td><td><a href="#q15">Q15 · Idempotent billing CronJob</a></td><td>Prove billing idempotency under retry and overlap</td></tr><tr><td>16</td><td><a href="#q12">Q12 · HPA and Kafka lag</a></td><td>Pick a scaling metric and a safe replica range</td></tr><tr><td>17</td><td><a href="#q22">Q22 · Least privilege</a></td><td>Verify least privilege at the API, process and network</td></tr><tr><td>18</td><td><a href="#q19">Q19 · CPU throttling and latency</a></td><td>Test throttling against competing latency causes</td></tr><tr><td>19</td><td><a href="#q09">Q09 · ConfigMaps and Secrets</a></td><td>Explain configuration and credential refresh</td></tr><tr><td>20</td><td><a href="#q03">Q03 · ENTRYPOINT and shutdown</a></td><td>Explain signals and graceful shutdown</td></tr><tr><td>21</td><td><a href="#q06">Q06 · Workload controllers</a></td><td>Select the workload controller</td></tr><tr><td>22</td><td><a href="#q24">Q24 · Booking observability</a></td><td>Trace booking through asynchronous delivery</td></tr><tr><td>23</td><td><a href="#q13">Q13 · PDB and topology spread</a></td><td>Explain eviction and placement together</td></tr><tr><td>24</td><td><a href="#q02">Q02 · Base image and non-root</a></td><td>Update pinned, non-root images</td></tr><tr><td>25</td><td><a href="#q05">Q05 · Local versus CI</a></td><td>Reproduce architecture, context and permission failures</td></tr></tbody></table></div></section>
+<section class="card section-top" id="plan"><h2>30-minute revision plan</h2><div class="table-wrap" tabindex="0"><table><thead><tr><th scope="col">Time</th><th scope="col">Questions</th><th scope="col">Activity</th></tr></thead><tbody><tr><td>0–5 min</td><td>Q1, Q3, Q4</td><td>Describe the build, shutdown and heap budget aloud. Check the first cheat-sheet column.</td></tr><tr><td>5–11 min</td><td>Q7, Q8, Q10</td><td>Draw the request path. Explain the three probes, then say what makes rollback safe.</td></tr><tr><td>11–17 min</td><td>Q16–Q20</td><td>Read each symptom. Say the first command, one piece of evidence and the recovery check.</td></tr><tr><td>17–23 min</td><td>Q14, Q15, Q21, Q23</td><td>Explain a replay-safe write, image promotion and expand–migrate–contract.</td></tr><tr><td>23–28 min</td><td>Q25</td><td>Deliver the full answer in 90 seconds. Repeat it with a failed readiness check and verify the rollback.</td></tr><tr><td>28–30 min</td><td>Rapid-fire 6, 9, 12, 14</td><td>Answer from memory and mark the review checklist only for items you can explain.</td></tr></tbody></table></div></section>
+<section class="card section-top" id="review"><h2>Review checklist</h2><noscript>Enable JavaScript to save your checklist and use the copy and download buttons.</noscript>
+<div id="skill-progress" role="status">0 of 7 skills checked</div>
+<progress id="skill-meter" max="7" value="0" aria-label="Skills reviewed"></progress>
+<p id="storage-note" class="storage-note">Progress is saved on this browser when local storage is available.</p>
+<label class="check-row"><input type="checkbox" data-skill="skill-1"><span>Build and explain the non-root Spring Boot image and its dependency layers.</span></label><label class="check-row"><input type="checkbox" data-skill="skill-2"><span>Explain why each probe can fail and predict the effect on traffic and restarts.</span></label><label class="check-row"><input type="checkbox" data-skill="skill-3"><span>Distinguish scheduling, pull, crash and memory failures using commands and evidence.</span></label><label class="check-row"><input type="checkbox" data-skill="skill-4"><span>Show a failed rollout, decide whether rollback is safe and verify customer recovery.</span></label><label class="check-row"><input type="checkbox" data-skill="skill-5"><span>Explain why both Kafka replay and CronJob retries require durable idempotency.</span></label><label class="check-row"><input type="checkbox" data-skill="skill-6"><span>Explain digest promotion, configuration rotation and migration compatibility.</span></label><label class="check-row"><input type="checkbox" data-skill="skill-7"><span>Practice Q25 aloud within 90 seconds and answer both follow-ups.</span></label><details class="review-all"><summary>All 25 question checkboxes</summary><label class="check-row"><input type="checkbox" data-question-check="q01"><span>Q01 · <a href="#q01">Multi-stage builds</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q02"><span>Q02 · <a href="#q02">Base image and non-root</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q03"><span>Q03 · <a href="#q03">ENTRYPOINT and shutdown</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q04"><span>Q04 · <a href="#q04">JVM heap and OOM</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q05"><span>Q05 · <a href="#q05">Local versus CI</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q06"><span>Q06 · <a href="#q06">Workload controllers</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q07"><span>Q07 · <a href="#q07">Ingress and Service routing</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q08"><span>Q08 · <a href="#q08">Startup, readiness and liveness</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q09"><span>Q09 · <a href="#q09">ConfigMaps and Secrets</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q10"><span>Q10 · <a href="#q10">Rolling update and drain</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q11"><span>Q11 · <a href="#q11">Requests and limits</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q12"><span>Q12 · <a href="#q12">HPA and Kafka lag</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q13"><span>Q13 · <a href="#q13">PDB and topology spread</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q14"><span>Q14 · <a href="#q14">Kafka consumer rollout</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q15"><span>Q15 · <a href="#q15">Idempotent billing CronJob</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q16"><span>Q16 · <a href="#q16">CrashLoopBackOff</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q17"><span>Q17 · <a href="#q17">Pending and ImagePullBackOff</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q18"><span>Q18 · <a href="#q18">Intermittent 502 and 503</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q19"><span>Q19 · <a href="#q19">CPU throttling and latency</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q20"><span>Q20 · <a href="#q20">Pod restarts under load</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q21"><span>Q21 · <a href="#q21">Promote by digest</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q22"><span>Q22 · <a href="#q22">Least privilege</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q23"><span>Q23 · <a href="#q23">Database migration</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q24"><span>Q24 · <a href="#q24">Booking observability</a></span></label><label class="check-row"><input type="checkbox" data-question-check="q25"><span>Q25 · <a href="#q25">DrivePulse deployment and recovery</a></span></label></details>
+</section>
+<section class="card section-top" id="references"><h2>Official references</h2><ul id="reference-list"><li><a href="https://docs.docker.com/engine/release-notes/28/">Docker Engine 28 release notes</a></li><li><a href="https://docs.docker.com/build/cache/optimize/">Docker build cache</a></li><li><a href="https://docs.docker.com/build/building/best-practices/">Docker build best practices</a></li><li><a href="https://docs.docker.com/reference/dockerfile/">Dockerfile reference</a></li><li><a href="https://docs.docker.com/engine/containers/resource_constraints/">Docker runtime resource constraints</a></li><li><a href="https://docs.docker.com/build/building/multi-platform/">Docker multi-platform builds</a></li><li><a href="https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html">Java 21 JVM options</a></li><li><a href="https://docs.spring.io/spring-boot/3.4/system-requirements.html">Spring Boot 3.4.13 system requirements</a></li><li><a href="https://docs.spring.io/spring-boot/3.4/reference/packaging/container-images/dockerfiles.html">Spring Boot 3.4 layered Dockerfiles</a></li><li><a href="https://docs.spring.io/spring-boot/3.4/reference/actuator/endpoints.html#actuator.endpoints.kubernetes-probes">Spring Boot 3.4 Actuator probe groups</a></li><li><a href="https://docs.spring.io/spring-boot/3.4/reference/web/graceful-shutdown.html">Spring Boot 3.4 graceful shutdown</a></li><li><a href="https://docs.spring.io/spring-boot/3.4/reference/features/external-config.html">Spring Boot 3.4 external configuration</a></li><li><a href="https://kind.sigs.k8s.io/docs/user/quick-start/#loading-an-image-into-your-cluster">kind quick start and image loading</a></li><li><a href="https://github.com/kubernetes-sigs/kind/releases/tag/v0.30.0">kind 0.30.0 and Kubernetes 1.34.0 release</a></li><li><a href="https://raw.githubusercontent.com/kubernetes/kubernetes/v1.34.0/api/openapi-spec/swagger.json">Kubernetes 1.34.0 OpenAPI definitions</a></li><li><a href="https://kubernetes.io/docs/concepts/workloads/controllers/deployment/">Kubernetes Deployments</a></li><li><a href="https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/">Kubernetes Pod lifecycle</a></li><li><a href="https://kubernetes.io/docs/concepts/workloads/pods/probes/">Kubernetes startup, readiness and liveness probes</a></li><li><a href="https://kubernetes.io/docs/concepts/services-networking/endpoint-slices/#conditions">Kubernetes EndpointSlice conditions</a></li><li><a href="https://kubernetes.io/docs/concepts/services-networking/ingress/">Kubernetes Ingress</a></li><li><a href="https://kubernetes.io/docs/concepts/configuration/configmap/">Kubernetes ConfigMaps and updates</a></li><li><a href="https://kubernetes.io/docs/concepts/configuration/secret/">Kubernetes Secrets</a></li><li><a href="https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/">Kubernetes requests and limits</a></li><li><a href="https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/#algorithm-details">Kubernetes HPA algorithm</a></li><li><a href="https://kubernetes.io/docs/concepts/workloads/pods/disruptions/">Kubernetes disruptions and eviction</a></li><li><a href="https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/">Kubernetes topology spread</a></li><li><a href="https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/">Kubernetes CronJobs</a></li><li><a href="https://kubernetes.io/docs/concepts/workloads/controllers/job/">Kubernetes Jobs</a></li><li><a href="https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/">Kubernetes StatefulSets</a></li><li><a href="https://kubernetes.io/docs/reference/access-authn-authz/rbac/">Kubernetes RBAC</a></li><li><a href="https://kubernetes.io/docs/tasks/configure-pod-container/security-context/">Kubernetes security context</a></li><li><a href="https://kubernetes.io/docs/concepts/security/service-accounts/">Kubernetes service accounts</a></li><li><a href="https://kubernetes.io/docs/concepts/services-networking/network-policies/">Kubernetes NetworkPolicies</a></li><li><a href="https://kubernetes.io/docs/concepts/containers/images/">Kubernetes image references and pull policy</a></li><li><a href="https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_undo/">kubectl rollout undo</a></li><li><a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/">Kubernetes debugging running Pods</a></li><li><a href="https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/">Kubernetes debugging Services</a></li><li><a href="https://kafka.apache.org/40/javadoc/org/apache/kafka/clients/consumer/KafkaConsumer.html">Apache Kafka consumer API and commits</a></li><li><a href="https://opentelemetry.io/docs/concepts/context-propagation/">OpenTelemetry context propagation</a></li></ul></section>
+<footer><a class="pill" href="#top">↑ Back to top</a></footer>
+</main></div>
+<script type="application/octet-stream" id="lab-archive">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</script><script>(() => {
+  'use strict';
+  const key = 'interview-preparation-section-16-v1';
+  const questionButtons = [...document.querySelectorAll('[data-mark]')];
+  const questionBoxes = [...document.querySelectorAll('[data-question-check]')];
+  const skillBoxes = [...document.querySelectorAll('[data-skill]')];
+  const knownQuestions = new Set(questionButtons.map(button => button.dataset.mark));
+  const knownSkills = new Set(skillBoxes.map(box => box.dataset.skill));
+  const storageNote = document.querySelector('#storage-note');
+  let state = { questions: {}, skills: {} };
+
+  function normalize(saved, keys) {
+    return Object.fromEntries([...keys].filter(id => saved?.[id] === true).map(id => [id, true]));
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) || '{}');
+    state = {questions: normalize(saved.questions, knownQuestions), skills: normalize(saved.skills, knownSkills)};
+  } catch {
+    storageNote.textContent = 'Saved progress could not be read in this browser.';
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(state));
+      storageNote.textContent = 'Progress is saved in this browser.';
+    } catch {
+      storageNote.textContent = 'This browser blocks local storage. Progress lasts until you close or reload the guide.';
+    }
+  }
+
+  function refresh() {
+    for (const button of questionButtons) {
+      const id = button.dataset.mark;
+      const done = Boolean(state.questions[id]);
+      button.textContent = done ? 'Reviewed ✓' : 'Mark reviewed';
+      button.setAttribute('aria-pressed', String(done));
+      document.getElementById(id).classList.toggle('is-reviewed', done);
+      document.querySelector('[data-toc="' + id + '"]').toggleAttribute('data-reviewed', done);
+    }
+    for (const box of questionBoxes) box.checked = Boolean(state.questions[box.dataset.questionCheck]);
+    for (const box of skillBoxes) box.checked = Boolean(state.skills[box.dataset.skill]);
+    const questions = questionBoxes.filter(box => box.checked).length;
+    const skills = skillBoxes.filter(box => box.checked).length;
+    document.querySelector('#question-meter').value = questions;
+    document.querySelector('#question-progress').textContent = questions + ' of 25 questions reviewed';
+    document.querySelector('#skill-meter').value = skills;
+    document.querySelector('#skill-progress').textContent = skills + ' of ' + skillBoxes.length + ' skills checked';
+  }
+
+  function update(group, id, done) {
+    if (done) state[group][id] = true;
+    else delete state[group][id];
+    refresh();
+    save();
+  }
+
+  for (const button of questionButtons) {
+    button.addEventListener('click', () => update('questions', button.dataset.mark, !state.questions[button.dataset.mark]));
+  }
+  for (const box of questionBoxes) {
+    box.addEventListener('change', () => update('questions', box.dataset.questionCheck, box.checked));
+  }
+  for (const box of skillBoxes) {
+    box.addEventListener('change', () => update('skills', box.dataset.skill, box.checked));
+  }
+
+  function highlightLocation() {
+    const hash = location.hash || '#top';
+    for (const link of document.querySelectorAll('#toc a')) {
+      if (link.getAttribute('href') === hash) {
+        link.setAttribute('aria-current', 'location');
+        const part = link.closest('details');
+        if (part) part.open = true;
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    }
+  }
+
+  async function copy(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      const box = document.createElement('textarea');
+      box.value = text;
+      box.style.position = 'fixed';
+      box.style.top = '0';
+      box.style.opacity = '0';
+      document.body.append(box);
+      box.select();
+      const copied = document.execCommand('copy');
+      box.remove();
+      if (!copied) throw new Error('Clipboard unavailable');
+    }
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(button => {
+    button.addEventListener('click', async () => {
+      const status = button.closest('.code-head').querySelector('[role="status"]');
+      try {
+        await copy(document.getElementById(button.dataset.copy).textContent);
+        status.textContent = 'Copied';
+      } catch {
+        status.textContent = 'Select the code to copy';
+      }
+      button.focus({preventScroll: true});
+    });
+  });
+
+  const print = document.querySelector('#print-cheat');
+  print.addEventListener('click', () => {
+    document.body.classList.add('print-cheat');
+    window.print();
+  });
+  window.addEventListener('afterprint', () => document.body.classList.remove('print-cheat'));
+
+  const download = document.querySelector('#download-labs');
+  download.addEventListener('click', () => {
+    const encoded = document.querySelector('#lab-archive').textContent.trim();
+    const bytes = Uint8Array.from(atob(encoded), character => character.charCodeAt(0));
+    const url = URL.createObjectURL(new Blob([bytes], {type: 'application/zip'}));
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'section16-labs.zip';
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 30000);
+  });
+
+  window.addEventListener('hashchange', highlightLocation);
+  refresh();
+  highlightLocation();
+})();
+</script>
+</body></html>
