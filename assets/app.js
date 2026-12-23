@@ -183,13 +183,65 @@ handleRoute();if(!storageAvailable)notice('Browser storage is unavailable. Progr
   el("rate").value = prefs.rate;
   el("auto").checked = prefs.auto;
   el("code").checked = prefs.skip;
-  function voices() {
+  
+function voices() {
     const list = synth.getVoices();
-    el("voice").replaceChildren(new Option("Device default", ""),
-      ...list.map(v => new Option(v.name + " (" + v.lang + ")", v.voiceURI)));
-    el("voice").value = prefs.voice;
-    if (el("voice").selectedIndex < 0) el("voice").value = "";
-  }
+
+    const select = el("voice");
+
+    select.replaceChildren(
+        new Option("Device default", "")
+    );
+
+    const countries = [
+        ["en-in", "English (India)", 2],
+        ["en-gb", "English (UK)", 1],
+        ["en-us", "English (US)", 1]
+    ];
+
+    countries.forEach(([locale, label, limit]) => {
+
+        const matches = list.filter(v =>
+            v.lang.toLowerCase()
+                .replace(/_/g, "-") === locale
+        );
+
+        matches.slice(0, limit).forEach((voice, i) => {
+
+            const name = voice.name.toLowerCase();
+
+            let suffix = "";
+
+            if (/\bfemale\b/.test(name)) {
+                suffix = " – Female";
+            } else if (/\bmale\b/.test(name)) {
+                suffix = " – Male";
+            } else if (
+                Math.min(matches.length, limit) > 1
+            ) {
+                suffix = " – Voice " + (i + 1);
+            }
+
+            select.add(
+                new Option(
+                    label + suffix,
+                    voice.voiceURI
+                )
+            );
+        });
+    });
+
+    select.value = prefs.voice;
+
+    if (select.selectedIndex < 0) {
+        select.value = "";
+
+        if (list.length) {
+            prefs.voice = "";
+            write("settings", prefs);
+        }
+    }
+ }
   voices();
   synth.addEventListener("voiceschanged", voices);
 
