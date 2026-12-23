@@ -72,3 +72,56 @@ document.documentElement.classList.toggle('dark',get('dark',false));$('query').a
 window.addEventListener('hashchange',handleRoute);window.addEventListener('storage',()=>{render();updateReader()});window.addEventListener('pagehide',rememberPosition);
 handleRoute();if(!storageAvailable)notice('Browser storage is unavailable. Progress will not persist.');
 })();
+/* Revisit Section Navigation Fix */
+(function () {
+    const frame = document.getElementById("guide");
+
+    if (!frame) return;
+
+    frame.addEventListener("load", function () {
+        try {
+            const doc = frame.contentDocument;
+            if (!doc) return;
+
+            doc.querySelectorAll("a[href]").forEach(function (link) {
+                const url = new URL(link.href);
+
+                if (
+                    url.hostname === "chatgpt.com" &&
+                    url.pathname === "/library"
+                ) {
+                    const match = link.textContent.trim()
+                        .match(/^Section\s+(\d{1,2})\b/i);
+
+                    if (match) {
+                        const section = Number(match[1]);
+
+                        if (section < 1 || section > 20) return;
+
+                        const route = "#s" +
+                            String(section).padStart(2, "0");
+
+                        const destination = new URL(
+                            ".", window.location.href
+                        );
+
+                        destination.hash = route;
+                        link.href = destination.href;
+                        link.target = "_top";
+
+                        link.addEventListener("click", function (event) {
+                            event.preventDefault();
+                            event.stopImmediatePropagation();
+                            window.location.hash = route;
+                        }, true);
+                    } else {
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                    }
+                }
+            });
+        } catch (error) {
+            console.warn("Guide navigation:", error);
+        }
+    });
+})();
