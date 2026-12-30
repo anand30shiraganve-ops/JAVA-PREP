@@ -499,3 +499,367 @@ function voices() {
   });
   syncGuide();
 })();
+/* JAVA-PREP: Reading Layout v1 — append once, after existing app.js code */
+(function () {
+  const reader = document.getElementById("reader");
+  const frame = document.getElementById("guide");
+
+  if (!reader || !frame ||
+      document.getElementById("jp-reading-controls")) return;
+
+  const key = "java-prep-reading-layout:v1:" +
+    new URL(".", location.href).pathname;
+
+  let prefs = {
+    sidebarHidden: true,
+    headerHidden: false
+  };
+
+  let previous = { ...prefs };
+
+  try {
+    const stored = JSON.parse(localStorage.getItem(key));
+
+    if (stored &&
+        typeof stored.sidebarHidden === "boolean" &&
+        typeof stored.headerHidden === "boolean") {
+
+      prefs = {
+        sidebarHidden: stored.sidebarHidden,
+        headerHidden: stored.headerHidden
+      };
+
+      if (stored.previous &&
+          typeof stored.previous.sidebarHidden === "boolean" &&
+          typeof stored.previous.headerHidden === "boolean") {
+        previous = stored.previous;
+      }
+    }
+  } catch (_) {}
+
+  function save() {
+    try {
+      localStorage.setItem(
+        key,
+        JSON.stringify({ ...prefs, previous })
+      );
+    } catch (_) {}
+  }
+
+  const style = document.createElement("style");
+
+  style.textContent = `
+    body.jp-reading {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    body.jp-reading > header {
+      flex: none;
+    }
+
+    body.jp-reading #reader:not([hidden]) {
+      height: auto !important;
+      flex: 1 1 0;
+      min-height: 0;
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+    }
+
+    #reader > :not(#guide) {
+      flex-shrink: 0;
+    }
+
+    #guide {
+      flex: 1 1 0 !important;
+      min-height: 120px;
+    }
+
+    #jp-reading-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 7px 10px;
+      background: var(--surface, white);
+      border-bottom: 1px solid var(--border, #ddd);
+      position: sticky;
+      top: 0;
+      z-index: 5;
+    }
+
+    #jp-reading-controls button {
+      min-height: 40px;
+      padding: 6px 9px;
+      font-size: 13px;
+    }
+
+    #jp-focus {
+      background: var(--accent, #116e72);
+      color: var(--surface, white);
+      font-weight: 700;
+    }
+
+    body.jp-reading.jp-header-hidden > header,
+    body.jp-reading.jp-header-hidden #reader >
+      :not(#jp-reading-controls):not(#guide) {
+      display: none !important;
+    }
+  `;
+
+  document.head.appendChild(style);
+
+  const bar = document.createElement("div");
+  bar.id = "jp-reading-controls";
+
+  bar.innerHTML = `
+    <button type="button" id="jp-sidebar">
+      Show sidebar
+    </button>
+
+    <button type="button" id="jp-header">
+      Hide header
+    </button>
+
+    <button type="button" id="jp-focus">
+      Focus mode
+    </button>
+  `;
+
+  reader.prepend(bar);
+
+  const sidebarButton = bar.querySelector("#jp-sidebar");
+  const headerButton = bar.querySelector("#jp-header");
+  const focusButton = bar.querySelector("#jp-focus");
+
+  function guideDoc() {
+    try {
+      const doc = frame.contentDocument;
+
+      return doc && doc.querySelector(".shell > .sidebar")
+        ? doc
+        : null;
+
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function apply() {
+    const doc = guideDoc();
+    const win = doc && frame.contentWindow;
+
+    // Preserve the current reading position.
+    const main = doc && doc.querySelector(".shell > main");
+
+    let anchor = null;
+    let offset = 0;
+
+    if (main) {
+      const r = main.getBoundingClientRect();
+
+      const x = Math.max(
+        1,
+        Math.min(win.innerWidth - 2, r.left + r.width / 2)
+      );
+
+      const node = doc.elementFromPoint(
+        x,
+        Math.min(48, win.innerHeight - 1)
+      );
+
+      if (node && main.contains(node)) {
+        anchor = node.closest(
+          "p, li, h1, h2, h3, h4, pre, summary, article"
+        );
+
+        if (anchor) {
+          offset = anchor.getBoundingClientRect().top;
+        }
+      }
+    }
+
+    document.body.classList.toggle(
+      "jp-reading",
+      !reader.hidden
+    );
+
+    document.body.classList.toggle(
+      "jp-header-hidden",
+      prefs.headerHidden
+    );
+
+    if (doc) {
+
+      if (!doc.getElementById("jp-guide-layout")) {
+
+        const css = doc.createElement("style");
+        css.id = "jp-guide-layout";
+
+        css.textContent = `
+          html.jp-sidebar-hidden .shell > .sidebar {
+            display: none !important;
+          }
+
+          html.jp-sidebar-hidden .shell {
+            display: block !important;
+            max-width: none !important;
+          }
+
+          html.jp-sidebar-hidden .shell > main {
+            width: 100% !important;
+            max-width: 78rem !important;
+            margin-inline: auto !important;
+            min-width: 0;
+            padding: clamp(12px, 3vw, 36px) !important;
+          }
+
+          html.jp-sidebar-hidden .shell > main > * {
+            max-width: 100% !important;
+          }
+
+          @media (max-width: 760px) {
+
+            html:not(.jp-sidebar-hidden) .shell {
+              display: block !important;
+            }
+
+            html:not(.jp-sidebar-hidden) .shell > .sidebar {
+              position: fixed !important;
+              z-index: 1000;
+              top: 0 !important;
+              left: 0 !important;
+              bottom: 0 !important;
+              width: min(85%, 320px) !important;
+              max-height: none !important;
+              overflow-y: auto !important;
+              box-shadow: 4px 0 18px #0003;
+            }
+          }
+        `;
+
+        doc.head.appendChild(css);
+
+        // Automatically close the mobile sidebar
+        // after selecting an internal question.
+        doc.addEventListener("click", function (event) {
+
+          const link = event.target.closest?.(
+            ".sidebar a[href^='#']"
+          );
+
+          if (link &&
+              win.innerWidth <= 760 &&
+              !prefs.sidebarHidden) {
+
+            prefs.sidebarHidden = true;
+
+            save();
+            apply();
+          }
+        });
+      }
+
+      doc.documentElement.classList.toggle(
+        "jp-sidebar-hidden",
+        prefs.sidebarHidden
+      );
+
+      if (anchor && anchor.isConnected) {
+        win.scrollBy({
+          top: anchor.getBoundingClientRect().top - offset,
+          behavior: "instant"
+        });
+      }
+    }
+
+    sidebarButton.disabled = !doc;
+
+    sidebarButton.textContent = prefs.sidebarHidden
+      ? "Show sidebar"
+      : "Hide sidebar";
+
+    headerButton.textContent = prefs.headerHidden
+      ? "Show header"
+      : "Hide header";
+
+    const focused =
+      prefs.sidebarHidden && prefs.headerHidden;
+
+    focusButton.textContent = focused
+      ? "Exit focus"
+      : "Focus mode";
+
+    sidebarButton.setAttribute(
+      "aria-pressed",
+      String(!prefs.sidebarHidden)
+    );
+
+    headerButton.setAttribute(
+      "aria-pressed",
+      String(!prefs.headerHidden)
+    );
+
+    focusButton.setAttribute(
+      "aria-pressed",
+      String(focused)
+    );
+  }
+
+  // Sidebar toggle
+  sidebarButton.onclick = function () {
+
+    prefs.sidebarHidden = !prefs.sidebarHidden;
+
+    save();
+    apply();
+  };
+
+  // Upper header toggle
+  headerButton.onclick = function () {
+
+    prefs.headerHidden = !prefs.headerHidden;
+
+    save();
+    apply();
+  };
+
+  // Focus mode toggle
+  focusButton.onclick = function () {
+
+    if (prefs.sidebarHidden && prefs.headerHidden) {
+
+      prefs = { ...previous };
+
+      if (prefs.sidebarHidden && prefs.headerHidden) {
+        prefs.headerHidden = false;
+      }
+
+    } else {
+
+      previous = { ...prefs };
+
+      prefs = {
+        sidebarHidden: true,
+        headerHidden: true
+      };
+    }
+
+    save();
+    apply();
+  };
+
+  // Apply the layout whenever a new section loads.
+  frame.addEventListener("load", apply);
+
+  new MutationObserver(apply).observe(reader, {
+    attributes: true,
+    attributeFilter: ["hidden"]
+  });
+
+  apply();
+
+})();
