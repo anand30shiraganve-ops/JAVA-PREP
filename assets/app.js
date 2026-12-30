@@ -114,6 +114,7 @@ document.documentElement.classList.toggle('dark',get('dark',false));$('query').a
 window.addEventListener('hashchange',handleRoute);window.addEventListener('storage',()=>{render();updateReader()});window.addEventListener('pagehide',rememberPosition);
 handleRoute();if(!storageAvailable)notice('Browser storage is unavailable. Progress will not persist.');
 })();
+
 /* JAVA-PREP: Reading Layout v1 — append once, after existing app.js code */
 (function () {
   const reader = document.getElementById("reader");
